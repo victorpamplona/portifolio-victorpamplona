@@ -17,8 +17,8 @@ jobs:
           curl --fail --silent --show-error --max-time 20 "$url" -o "$RUNNER_TEMP/vanessa.html"
           grep -q 'o <em>direito</em> e pode' "$RUNNER_TEMP/vanessa.html"
           grep -q 'img/vanessa-antunes.webp' "$RUNNER_TEMP/vanessa.html"
-          google-chrome --headless=new --disable-gpu --hide-scrollbars --disable-background-networking \
-            --window-size=1905,949 --virtual-time-budget=7000 \
+          google-chrome --headless=new --force-prefers-reduced-motion --disable-gpu --hide-scrollbars --disable-background-networking \
+            --window-size=1905,949 --virtual-time-budget=9000 \
             --user-data-dir="$RUNNER_TEMP/vx-chrome" --screenshot="$RUNNER_TEMP/vx-vanessa.png" "$url"
           test -s "$RUNNER_TEMP/vx-vanessa.png"
       - name: Verificar dimensões e converter para WebP
