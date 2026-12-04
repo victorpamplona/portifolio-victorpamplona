@@ -222,66 +222,6 @@ document.addEventListener('DOMContentLoaded', () => {
     revealEls.forEach(el => el.classList.add('is-visible'));
   }
 
-  /* ---- Projects carousel ---- */
-  const projectsCarousel = document.querySelector('[data-projects-carousel]');
-  if (projectsCarousel) {
-    const viewport = projectsCarousel.querySelector('.projects-carousel__viewport');
-    const slides = Array.from(projectsCarousel.querySelectorAll('.project-card--carousel'));
-    const prev = projectsCarousel.querySelector('[data-project-prev]');
-    const next = projectsCarousel.querySelector('[data-project-next]');
-    const current = projectsCarousel.querySelector('[data-project-current]');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let index = -1;
-
-    const positionFor = (slide) => Math.min(
-      slide.offsetLeft - slides[0].offsetLeft,
-      Math.max(0, viewport.scrollWidth - viewport.clientWidth)
-    );
-
-    const syncControls = () => {
-      const left = viewport.scrollLeft;
-      let nearestDistance = Infinity;
-      let nearestIndex = 0;
-      slides.forEach((slide, slideIndex) => {
-        const distance = Math.abs(positionFor(slide) - left);
-        if (distance < nearestDistance) {
-          nearestIndex = slideIndex;
-          nearestDistance = distance;
-        }
-      });
-      if (nearestIndex === index) return;
-      slides[index]?.removeAttribute('data-project-active');
-      index = nearestIndex;
-      slides[index]?.setAttribute('data-project-active', '');
-      if (current) current.textContent = String(index + 1).padStart(2, '0');
-      if (prev) prev.disabled = index === 0;
-      if (next) next.disabled = index >= slides.length - 1;
-    };
-
-    const goTo = (nextIndex) => {
-      const slide = slides[nextIndex];
-      if (!slide) return;
-      viewport.scrollTo({
-        left: positionFor(slide),
-        behavior: reducedMotion.matches ? 'instant' : 'smooth',
-      });
-    };
-
-    prev?.addEventListener('click', () => goTo(index - 1));
-    next?.addEventListener('click', () => goTo(index + 1));
-    viewport.addEventListener('scroll', syncControls, { passive: true });
-    window.addEventListener('resize', syncControls);
-
-    projectsCarousel.addEventListener('keydown', (event) => {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-      event.preventDefault();
-      goTo(index + (event.key === 'ArrowRight' ? 1 : -1));
-    });
-
-    syncControls();
-  }
-
   /* ---- Optional contact form -> redirects to WhatsApp with prefilled context ---- */
   const form = document.querySelector('#contact-form');
   if (form) {
