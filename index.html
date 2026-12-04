@@ -86,46 +86,44 @@
         <h1 id="vx-opening-title"><span>Sites à altura</span> <span class="vx-opening__accent">da sua marca.</span></h1>
         <p class="vx-opening__description">A VX Creative cria sites e landing pages sob medida para apresentar seu trabalho e facilitar o contato com seus clientes.</p>
         <div class="vx-opening__actions">
-          <a href="#projetos" class="vx-editorial-button vx-editorial-button--solid">Explorar projetos</a>
+          <a href="#projetos" class="vx-editorial-button vx-editorial-button--solid vx-editorial-button--dot">Explorar projetos</a>
           <a href="https://wa.me/5591981601528?text=Ol%C3%A1!%20Conheci%20a%20VX%20Creative%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." data-whatsapp target="_blank" rel="noopener noreferrer" class="vx-editorial-button">Conversar sobre um projeto</a>
         </div>
       </div>
       <div class="vx-opening__art">
         <div class="vx-opening__print" aria-hidden="true">
-          <div class="vx-opening__ink"></div>
-          <img src="assets/branding/monograma-vx.svg" width="240" height="108" alt="" fetchpriority="high">
+          <canvas class="vx-opening__shader" data-vx-hero-shader></canvas>
+          <img src="assets/branding/vx-monograma-mono-branco.svg" width="546" height="268" alt="" fetchpriority="high">
         </div>
         <p class="vx-opening__signature" lang="en">Your brand. Our digital vision.</p>
       </div>
     </div>
   </section>
 
-  <!-- Manifesto e case em destaque -->
+  <!-- Manifesto e projetos selecionados -->
   <section class="vx-selected" id="projetos" aria-labelledby="vx-selected-title">
-    <div class="vx-feature" data-vx-feature>
-      <div class="vx-feature__stage">
-        <div class="vx-manifesto">
-          <div class="container vx-manifesto__inner">
-            <h2 id="vx-selected-title" class="vx-editorial-label">Projetos selecionados</h2>
-            <p class="vx-manifesto__statement">Cada marca pede <em>uma experiência própria.</em></p>
-            <p class="vx-manifesto__description">A identidade de cada cliente orienta o que a gente mostra, como organiza a informação e o caminho até o contato.</p>
-          </div>
-        </div>
-        <div class="vx-feature__cover">
-          <div class="vx-feature__wordmark" aria-hidden="true"><span>AS Beauty</span><span>Center</span></div>
-          <img src="https://as-beauty-two.vercel.app/aline-schewtizer-hero.png" alt="Dra. Aline Schweitzer, da AS Beauty Center" width="800" height="1000" loading="lazy" decoding="async">
-        </div>
+    <div class="vx-manifesto" data-vx-enter>
+      <div class="container vx-manifesto__inner">
+        <h2 id="vx-selected-title" class="vx-editorial-label">Projetos selecionados</h2>
+        <p class="vx-manifesto__statement"><span>Cada marca pede</span> <em>uma experiência própria.</em></p>
+        <p class="vx-manifesto__description">A identidade de cada cliente orienta o que a gente mostra, como organiza a informação e o caminho até o contato.</p>
+        <a class="vx-manifesto__link" href="#case-as-beauty">Ver os cases</a>
       </div>
     </div>
 
     <div class="container vx-selected__inner">
-      <article class="vx-case vx-case--beauty" aria-labelledby="vx-case-beauty">
-        <div>
+      <article class="vx-case vx-case--beauty" id="case-as-beauty" aria-labelledby="vx-case-beauty" data-vx-enter>
+        <a class="vx-case__portrait" href="as-beauty.html" aria-label="Conhecer o case AS Beauty Center">
+          <img src="https://as-beauty-two.vercel.app/aline-schewtizer-hero.png" alt="Dra. Aline Schweitzer, da AS Beauty Center" width="800" height="1000" loading="lazy" decoding="async">
+        </a>
+        <div class="vx-case__summary">
           <p class="vx-editorial-label">Site institucional · Estética avançada</p>
           <h3 id="vx-case-beauty">AS Beauty Center</h3>
-        </div>
-        <div class="vx-case__summary">
-          <p>Organizamos os tratamentos em páginas próprias e criamos um caminho claro para agendar uma consulta com a Dra. Aline.</p>
+          <p>Para o primeiro site da clínica, organizamos os tratamentos em páginas próprias e ligamos cada uma delas ao agendamento de consulta.</p>
+          <ul class="vx-case__scope" aria-label="O que desenvolvemos para a AS Beauty">
+            <li>Páginas por tratamento</li>
+            <li>Agendamento via WhatsApp</li>
+          </ul>
           <div class="vx-case__links">
             <a class="vx-editorial-button vx-editorial-button--solid" href="as-beauty.html">Conhecer o case</a>
             <a class="vx-editorial-button" href="https://as-beauty-two.vercel.app/" target="_blank" rel="noopener">Visitar o site</a>
@@ -133,14 +131,18 @@
         </div>
       </article>
 
-      <article class="vx-case vx-case--siglena" aria-labelledby="vx-case-siglena">
-        <div class="vx-case__portrait">
+      <article class="vx-case vx-case--siglena" id="case-dra-siglena" aria-labelledby="vx-case-siglena" data-vx-enter>
+        <a class="vx-case__portrait" href="dra-siglena.html" aria-label="Conhecer o case Dra. Siglena Pantoja">
           <img src="https://dra-siglena.vercel.app/foto-da-dra.webp" alt="Dra. Siglena Pantoja" width="800" height="1000" loading="lazy" decoding="async">
-        </div>
+        </a>
         <div class="vx-case__summary">
           <p class="vx-editorial-label">Site institucional · Estética</p>
           <h3 id="vx-case-siglena">Dra. Siglena Pantoja</h3>
-          <p>O site apresenta a trajetória da profissional, reúne os procedimentos e facilita o agendamento.</p>
+          <p>O site apresenta a trajetória da profissional e reúne os procedimentos e as unidades de atendimento para orientar quem quer agendar em Belém.</p>
+          <ul class="vx-case__scope" aria-label="O que desenvolvemos para a Dra. Siglena">
+            <li>Apresentação profissional</li>
+            <li>Procedimentos e unidades</li>
+          </ul>
           <div class="vx-case__links">
             <a class="vx-editorial-button vx-editorial-button--solid" href="dra-siglena.html">Conhecer o case</a>
             <a class="vx-editorial-button" href="https://dra-siglena.vercel.app/" target="_blank" rel="noopener">Visitar o site</a>
@@ -153,7 +155,7 @@
   <!-- ============ PROJETOS ============ -->
   <section class="section vx-projects" id="mais-projetos" aria-labelledby="vx-gallery-title">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head vx-gallery-heading" data-vx-enter>
         <h2 id="vx-gallery-title">Mais projetos</h2>
       </div>
 
@@ -270,6 +272,7 @@
           <a href="https://wa.me/5591981601528?text=Ol%C3%A1!%20Conheci%20a%20VX%20Creative%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." data-whatsapp target="_blank" rel="noopener noreferrer" class="vx-service__action" aria-label="Falar sobre uma ideia — WhatsApp"><span>Falar sobre uma ideia</span><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
         </article>
       </div>
+      <p class="vx-services__pricing"><a href="https://vxcreative-lp.vercel.app/#solucoes">Ver planos e investimento</a></p>
     </div>
   </section>
 
@@ -412,5 +415,3 @@
 <script src="assets/js/portfolio.js" defer></script>
 </body>
 </html>
-
-

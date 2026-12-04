@@ -273,7 +273,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const next = projectsCarousel.querySelector('[data-project-next]');
     const current = projectsCarousel.querySelector('[data-project-current]');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let index = 0;
+    let index = -1;
 
     const positionFor = (slide) => Math.min(
       slide.offsetLeft - slides[0].offsetLeft,
@@ -283,13 +283,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const syncControls = () => {
       const left = viewport.scrollLeft;
       let nearestDistance = Infinity;
+      let nearestIndex = 0;
       slides.forEach((slide, slideIndex) => {
         const distance = Math.abs(positionFor(slide) - left);
         if (distance < nearestDistance) {
-          index = slideIndex;
+          nearestIndex = slideIndex;
           nearestDistance = distance;
         }
       });
+      if (nearestIndex === index) return;
+      slides[index]?.removeAttribute('data-project-active');
+      index = nearestIndex;
+      slides[index]?.setAttribute('data-project-active', '');
       if (current) current.textContent = String(index + 1).padStart(2, '0');
       if (prev) prev.disabled = index === 0;
       if (next) next.disabled = index >= slides.length - 1;
@@ -356,4 +361,3 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
-
