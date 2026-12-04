@@ -16,8 +16,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sora:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/portfolio.css">
 <link rel="canonical" href="https://vxcreative.vercel.app/">
 <meta property="og:url" content="https://vxcreative.vercel.app/">
 <meta property="og:site_name" content="VX Creative">
@@ -32,7 +33,7 @@
 }
 </script>
 </head>
-<body>
+<body class="vx-portfolio">
 <a class="vx-skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
 <div class="vx-scroll-progress" aria-hidden="true"></div>
 
@@ -45,8 +46,8 @@
 
     <nav class="navbar__links" aria-label="Navegação principal">
       <a href="#topo">Início</a>
-      <a href="#servicos">Serviços</a>
       <a href="#projetos">Projetos</a>
+      <a href="#servicos">Serviços</a>
       <a href="#processo">Processo</a>
       <a href="#sobre">Sobre</a>
       <a href="#faq">FAQ</a>
@@ -58,7 +59,8 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
       <button class="navbar__burger" id="burger" type="button" aria-controls="mobileMenu" aria-label="Abrir menu" aria-expanded="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg class="vx-burger-open" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg class="vx-burger-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </div>
   </div>
@@ -66,8 +68,8 @@
 
 <nav class="mobile-menu" id="mobileMenu" aria-label="Navegação mobile" inert>
   <a href="#topo">Início</a>
-  <a href="#servicos">Serviços</a>
   <a href="#projetos">Projetos</a>
+  <a href="#servicos">Serviços</a>
   <a href="#processo">Processo</a>
   <a href="#sobre">Sobre</a>
   <a href="#faq">FAQ</a>
@@ -76,106 +78,90 @@
 
 <main id="conteudo-principal">
 
-  <!-- ============ HERO ============ -->
-  <section class="hero vx-atmosphere-host" id="topo">
-    <div class="container hero__grid">
-      <div class="hero__content">
-        <span class="eyebrow hero__eyebrow">Agência de design e desenvolvimento web</span>
-        <h1>Design que valoriza <span class="hero__title-accent">sua marca.</span><br>Digital que gera <span class="hero__title-accent">presença.</span></h1>
-        <p class="hero__sub body-lg">Criamos sites sob medida e experiências digitais que traduzem a identidade de cada negócio em uma presença online marcante.</p>
-
-        <div class="hero__actions">
-          <a href="https://wa.me/5591981601528?text=Ol%C3%A1!%20Conheci%20a%20VX%20Creative%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." data-whatsapp target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            Iniciar um projeto
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a href="#projetos" class="btn btn-secondary">Explorar projetos</a>
+  <!-- Abertura do portfólio -->
+  <section class="vx-opening" id="topo" aria-labelledby="vx-opening-title">
+    <div class="container vx-opening__inner">
+      <div class="vx-opening__copy">
+        <p class="vx-editorial-label">Design e desenvolvimento web</p>
+        <h1 id="vx-opening-title"><span>Sites à altura</span> <span class="vx-opening__accent">da sua marca.</span></h1>
+        <p class="vx-opening__description">A VX Creative cria sites e landing pages sob medida para apresentar seu trabalho e facilitar o contato com seus clientes.</p>
+        <div class="vx-opening__actions">
+          <a href="#projetos" class="vx-editorial-button vx-editorial-button--solid">Explorar projetos</a>
+          <a href="https://wa.me/5591981601528?text=Ol%C3%A1!%20Conheci%20a%20VX%20Creative%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." data-whatsapp target="_blank" rel="noopener noreferrer" class="vx-editorial-button">Conversar sobre um projeto</a>
         </div>
-
-        <ul class="hero__scope" aria-label="Especialidades da VX Creative">
-          <li>Sites institucionais</li>
-          <li>Landing pages</li>
-          <li>Portfólios digitais</li>
-        </ul>
-
-        <div class="hero__micro small"><span class="hero__micro-line" aria-hidden="true"></span><span>Estratégia, design e código em uma só direção.</span></div>
-
       </div>
-
-      <div class="hero__visual vx-hero-mark">
-        <svg class="vx-hero-symbol" viewBox="0 0 240 108" width="240" height="108" aria-hidden="true" focusable="false">
-          <defs>
-            <clipPath id="vx-hero-outline">
-              <path d="M106 104 191 4h37l-85 100z"/>
-              <path d="M131 4h21l84 100h-37L121 12z"/>
-              <path d="M4 4h37l41 50 42-50h28L82 104z"/>
-            </clipPath>
-            <linearGradient id="vx-hero-sheen">
-              <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-              <stop offset=".5" stop-color="#dceaff" stop-opacity=".82"/>
-              <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <g class="vx-hero-symbol__x"><path fill="#246BFD" d="M106 104 191 4h37l-85 100z"/><path fill="#246BFD" d="M131 4h21l84 100h-37L121 12z"/></g>
-          <g class="vx-hero-symbol__v"><path fill="#F5F7FA" d="M4 4h37l41 50 42-50h28L82 104z"/></g>
-          <g clip-path="url(#vx-hero-outline)">
-            <rect class="vx-hero-symbol__sheen" x="-80" y="0" width="68" height="108" fill="url(#vx-hero-sheen)"/>
-          </g>
-        </svg>
-        <p class="vx-signature" lang="en">Your brand. Our digital vision.</p>
+      <div class="vx-opening__art">
+        <div class="vx-opening__print" aria-hidden="true">
+          <div class="vx-opening__ink"></div>
+          <img src="assets/branding/monograma-vx.svg" width="240" height="108" alt="" fetchpriority="high">
+        </div>
+        <p class="vx-opening__signature" lang="en">Your brand. Our digital vision.</p>
       </div>
     </div>
-    <div class="container hero__bottom"><span lang="en">Your brand. Our digital vision.</span><a href="#projetos">Role para explorar <span aria-hidden="true">↓</span></a></div>
+  </section>
+
+  <!-- Manifesto e case em destaque -->
+  <section class="vx-selected" id="projetos" aria-labelledby="vx-selected-title">
+    <div class="vx-feature" data-vx-feature>
+      <div class="vx-feature__stage">
+        <div class="vx-manifesto">
+          <div class="container vx-manifesto__inner">
+            <h2 id="vx-selected-title" class="vx-editorial-label">Projetos selecionados</h2>
+            <p class="vx-manifesto__statement">Cada marca pede <em>uma experiência própria.</em></p>
+            <p class="vx-manifesto__description">A identidade de cada cliente orienta o que a gente mostra, como organiza a informação e o caminho até o contato.</p>
+          </div>
+        </div>
+        <div class="vx-feature__cover">
+          <div class="vx-feature__wordmark" aria-hidden="true"><span>AS Beauty</span><span>Center</span></div>
+          <img src="https://as-beauty-two.vercel.app/aline-schewtizer-hero.png" alt="Dra. Aline Schweitzer, da AS Beauty Center" width="800" height="1000" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+
+    <div class="container vx-selected__inner">
+      <article class="vx-case vx-case--beauty" aria-labelledby="vx-case-beauty">
+        <div>
+          <p class="vx-editorial-label">Site institucional · Estética avançada</p>
+          <h3 id="vx-case-beauty">AS Beauty Center</h3>
+        </div>
+        <div class="vx-case__summary">
+          <p>Organizamos os tratamentos em páginas próprias e criamos um caminho claro para agendar uma consulta com a Dra. Aline.</p>
+          <div class="vx-case__links">
+            <a class="vx-editorial-button vx-editorial-button--solid" href="as-beauty.html">Conhecer o case</a>
+            <a class="vx-editorial-button" href="https://as-beauty-two.vercel.app/" target="_blank" rel="noopener">Visitar o site</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="vx-case vx-case--siglena" aria-labelledby="vx-case-siglena">
+        <div class="vx-case__portrait">
+          <img src="https://dra-siglena.vercel.app/foto-da-dra.webp" alt="Dra. Siglena Pantoja" width="800" height="1000" loading="lazy" decoding="async">
+        </div>
+        <div class="vx-case__summary">
+          <p class="vx-editorial-label">Site institucional · Estética</p>
+          <h3 id="vx-case-siglena">Dra. Siglena Pantoja</h3>
+          <p>O site apresenta a trajetória da profissional, reúne os procedimentos e facilita o agendamento.</p>
+          <div class="vx-case__links">
+            <a class="vx-editorial-button vx-editorial-button--solid" href="dra-siglena.html">Conhecer o case</a>
+            <a class="vx-editorial-button" href="https://dra-siglena.vercel.app/" target="_blank" rel="noopener">Visitar o site</a>
+          </div>
+        </div>
+      </article>
+    </div>
   </section>
 
   <!-- ============ PROJETOS ============ -->
-  <section class="section vx-projects" id="projetos">
+  <section class="section vx-projects" id="mais-projetos" aria-labelledby="vx-gallery-title">
     <div class="container">
-      <div class="section-head" data-reveal>
-        <span class="eyebrow">01 / Nosso trabalho</span>
-        <h2>Projetos que falam <em>por si.</em></h2>
-        <p class="body-lg">Marcas reais, desafios diferentes e experiências digitais construídas com intenção. Explore os trabalhos e visite os sites.</p>
+      <div class="section-head">
+        <h2 id="vx-gallery-title">Mais projetos</h2>
       </div>
 
       <div class="projects-carousel" data-projects-carousel>
-        <div class="projects-carousel__viewport" tabindex="0" role="region" aria-label="Projetos selecionados">
+        <div class="projects-carousel__viewport" tabindex="0" role="region" aria-label="Mais projetos">
           <div class="projects-carousel__track">
 
-            <article class="project-card project-card--carousel" data-reveal aria-label="Projeto 01 de 06"><span class="project-card__number" aria-hidden="true">01 / 06</span>
-              <div class="project-card__visual">
-                <div class="vx-project-cover vx-project-cover--beauty">
-                  <span aria-hidden="true">AS Beauty Center</span>
-                  <img width="800" height="1000" decoding="async" src="https://as-beauty-two.vercel.app/aline-schewtizer-hero.png" alt="Retrato da Dra. Aline Schweitzer" loading="lazy" draggable="false">
-                </div>
-              </div>
-              <div class="project-card__body">
-                <div class="project-card__meta"><span class="project-tag project-tag--blue">Website</span><span class="project-tag">Estética avançada</span></div>
-                <h3>AS Beauty Center</h3>
-                <p class="project-card__desc body">Uma presença digital sofisticada para destacar tratamentos, confiança e cuidado.</p>
-                <div class="project-card__footer">
-                  <a href="as-beauty.html" class="project-card__link">Conhecer o case</a>
-                  <a href="https://as-beauty-two.vercel.app/" target="_blank" rel="noopener" class="project-card__link">Visitar o site</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card project-card--carousel" data-reveal aria-label="Projeto 02 de 06"><span class="project-card__number" aria-hidden="true">02 / 06</span>
-              <div class="project-card__visual">
-                <div class="vx-project-cover vx-project-cover--siglena">
-                  <span aria-hidden="true">Dra. Siglena Pantoja</span>
-                  <img width="800" height="1000" decoding="async" src="https://dra-siglena.vercel.app/foto-da-dra.webp" alt="Retrato da Dra. Siglena Pantoja" loading="lazy" draggable="false">
-                </div>
-              </div>
-              <div class="project-card__body">
-                <div class="project-card__meta"><span class="project-tag project-tag--blue">Website</span><span class="project-tag">Estética</span></div>
-                <h3>Dra. Siglena Pantoja</h3>
-                <p class="project-card__desc body">Uma experiência clara e elegante para apresentar a profissional e facilitar agendamentos.</p>
-                <div class="project-card__footer">
-                  <a href="dra-siglena.html" class="project-card__link">Conhecer o case</a>
-                  <a href="https://dra-siglena.vercel.app/" target="_blank" rel="noopener" class="project-card__link">Visitar o site</a>
-                </div>
-              </div>
-            </article>
-            <article class="project-card project-card--carousel" data-reveal aria-label="Projeto 03 de 06"><span class="project-card__number" aria-hidden="true">03 / 06</span>
+            <article class="project-card project-card--carousel" aria-label="Projeto 1 de 4">
               <div class="project-card__visual">
                 <div class="vx-project-cover vx-project-cover--marcelo">
                   <span aria-hidden="true">Marcelo Neto Advocacia</span>
@@ -192,7 +178,7 @@
               </div>
             </article>
 
-            <article class="project-card project-card--carousel" data-reveal aria-label="Projeto 04 de 06"><span class="project-card__number" aria-hidden="true">04 / 06</span>
+            <article class="project-card project-card--carousel" aria-label="Projeto 2 de 4">
               <div class="project-card__visual">
                 <div class="vx-project-cover vx-project-cover--vanessa">
                   <span aria-hidden="true">Dra. Vanessa Antunes</span>
@@ -209,7 +195,7 @@
               </div>
             </article>
 
-            <article class="project-card project-card--carousel" data-reveal aria-label="Projeto 05 de 06"><span class="project-card__number" aria-hidden="true">05 / 06</span>
+            <article class="project-card project-card--carousel" aria-label="Projeto 3 de 4">
               <div class="project-card__visual">
                 <div class="vx-project-cover vx-project-cover--vitoria">
                   <span aria-hidden="true">Vitória Pamplona</span>
@@ -221,14 +207,12 @@
                 <h3>Vitória Pamplona</h3>
                 <p class="project-card__desc body">Identidade delicada e navegação simples para conhecer serviços e agendar.</p>
                 <div class="project-card__footer">
-                  <a href="https://www.vitoriapamplona.com.br/" target="_blank" rel="noopener" class="project-card__link">Ver projeto</a>
+                  <a href="https://www.vitoriapamplona.com.br/" target="_blank" rel="noopener" class="project-card__link">Visitar o site</a>
                 </div>
               </div>
             </article>
 
-            
-
-            <article class="project-card project-card--carousel" data-reveal aria-label="Projeto 06 de 06"><span class="project-card__number" aria-hidden="true">06 / 06</span>
+            <article class="project-card project-card--carousel" aria-label="Projeto 4 de 4">
               <div class="project-card__visual">
                 <div class="vx-project-cover vx-project-cover--volei">
                   <span aria-hidden="true">Escola CP Vôlei</span>
@@ -249,35 +233,10 @@
         </div>
         <div class="projects-carousel__controls" aria-label="Controles de projetos">
           <button type="button" class="carousel-control" data-project-prev aria-label="Projeto anterior"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
-          <div class="projects-carousel__status" aria-live="polite"><span data-project-current>01</span><span aria-hidden="true">/</span><span class="sr-only">de</span><span>06</span></div>
+          <div class="projects-carousel__status" aria-live="polite"><span data-project-current>01</span><span aria-hidden="true">/</span><span class="sr-only">de</span><span>04</span></div>
           <button type="button" class="carousel-control" data-project-next aria-label="Próximo projeto"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
         </div>
         <div class="projects-carousel__hint small">Deslize para os lados ou use as setas para conhecer os projetos.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PROBLEMA / OPORTUNIDADE ============ -->
-  <section class="section section--tight">
-    <div class="container problem__grid">
-      <div data-reveal>
-        <span class="eyebrow">Por que isso importa</span>
-        <h2>A primeira impressão da sua marca também acontece na internet.</h2>
-      </div>
-      <div data-reveal style="transition-delay:.1s;">
-        <p class="body-lg">Seu cliente pesquisa. Compara. Avalia.</p>
-        <p class="body-lg" style="margin-top:14px;">Antes mesmo de enviar uma mensagem, muitas vezes ele já teve contato com a sua marca através da internet. Por isso, ter apenas uma presença digital não é suficiente. É preciso ter uma presença que represente a qualidade do seu trabalho.</p>
-        <p class="body-lg" style="margin-top:14px;">Um site bem construído organiza sua comunicação, apresenta seus serviços com clareza e cria um espaço próprio para que sua marca seja percebida de forma mais profissional.</p>
-
-        <div class="problem__highlight">
-          <p class="text-title" style="font-family:var(--font-display); font-weight:600; font-size:18px;">Seu site deve fazer mais do que existir.</p>
-          <p class="body">Ele deve comunicar quem você é, o que você oferece e por que vale a pena conhecer seu trabalho.</p>
-        </div>
-
-        <a href="https://wa.me/5591981601528?text=Ol%C3%A1!%20Conheci%20a%20VX%20Creative%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." data-whatsapp target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="margin-top:32px;">
-          Quero melhorar minha presença digital
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
       </div>
     </div>
   </section>
@@ -286,7 +245,7 @@
   <section class="section vx-services" id="servicos">
     <div class="container">
       <div class="vx-services__heading" data-reveal>
-        <div><span class="eyebrow">02 / O que fazemos</span><h2>O digital da sua marca, <em>sem fórmulas prontas.</em></h2></div>
+        <div><span class="eyebrow">O que fazemos</span><h2>O digital da sua marca, <em>sem fórmulas prontas.</em></h2></div>
         <p class="body-lg">Cada negócio tem uma identidade. Nossa missão é transformar essa identidade em experiências digitais que fazem sentido.</p>
       </div>
       <div class="vx-services__list" data-reveal-group>
@@ -314,75 +273,11 @@
     </div>
   </section>
 
-  <!-- ============ DIFERENCIAIS ============ -->
-  <section class="section">
-    <div class="container">
-      <div class="section-head" data-reveal>
-        <span class="eyebrow">Diferenciais</span>
-        <h2>Tecnologia é apenas o começo.</h2>
-        <p class="body-lg" style="margin-top:18px;">Um bom projeto não depende apenas de código. Ele precisa entender o negócio, respeitar a identidade da marca e oferecer uma experiência que faça sentido para quem está do outro lado da tela.</p>
-      </div>
-
-      <div class="diff__grid">
-        <div class="card diff-card" data-reveal>
-          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-11M12 6V3M20 21v-5M20 12V3M1 14h6M9 6h6M17 16h6"/></svg></div>
-          <h3>Desenvolvimento personalizado</h3>
-          <p class="body">Seu projeto não precisa parecer com todos os outros. Cada solução é estruturada considerando as necessidades, objetivos e características da sua marca.</p>
-        </div>
-        <div class="card diff-card" data-reveal style="transition-delay:.05s;">
-          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div>
-          <h3>Atendimento direto</h3>
-          <p class="body">Você conversa diretamente com quem desenvolve. Sem camadas desnecessárias de comunicação.</p>
-        </div>
-        <div class="card diff-card" data-reveal style="transition-delay:.1s;">
-          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.586 7.586M11 13a2 2 0 104 0 2 2 0 00-4 0z"/></svg></div>
-          <h3>Design + desenvolvimento</h3>
-          <p class="body">Uma boa experiência começa antes do primeiro clique.</p>
-        </div>
-        <div class="card diff-card" data-reveal style="transition-delay:.15s;">
-          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
-          <h3>Agilidade</h3>
-          <p class="body">Processos organizados para tirar sua ideia do papel.</p>
-        </div>
-        <div class="card diff-card" data-reveal style="transition-delay:.2s;">
-          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
-          <h3>Responsividade</h3>
-          <p class="body">Uma experiência preparada para qualquer tela.</p>
-        </div>
-        <div class="card diff-card" data-reveal style="transition-delay:.25s;">
-          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M11 3L8 9l4 12 4-12-3-6M2 9h20"/></svg></div>
-          <h3>Atenção aos detalhes</h3>
-          <p class="body">Porque são os detalhes que transformam uma interface comum em uma experiência memorável.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ BENEFÍCIOS ============ -->
-  <section class="section benefits">
-    <div class="container benefits__grid">
-      <div data-reveal>
-        <span class="eyebrow">Benefícios</span>
-        <h2>Mais do que um site. Uma presença digital profissional.</h2>
-      </div>
-      <ul class="benefits__list" data-reveal style="transition-delay:.1s;">
-        <li class="benefits__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Mais credibilidade</li>
-        <li class="benefits__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Mais clareza</li>
-        <li class="benefits__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Mais autoridade</li>
-        <li class="benefits__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Mais facilidade de contato</li>
-        <li class="benefits__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Melhor experiência em diferentes dispositivos</li>
-        <li class="benefits__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Espaço próprio para sua marca</li>
-        <li class="benefits__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Estrutura preparada para crescer</li>
-        <li class="benefits__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Comunicação alinhada ao posicionamento da empresa</li>
-      </ul>
-    </div>
-  </section>
-
   <!-- ============ PROCESSO ============ -->
   <section class="section vx-process" id="processo">
     <div class="container">
       <div class="vx-process__intro" data-reveal>
-        <div><span class="eyebrow">03 / Nosso processo</span><h2>Da primeira conversa <em>ao lançamento.</em></h2></div>
+        <div><span class="eyebrow">Nosso processo</span><h2>Da primeira conversa <em>ao lançamento.</em></h2></div>
         <p class="body-lg">Um caminho claro, colaborativo e pensado para levar a ideia até uma experiência digital pronta para o público.</p>
       </div>
       <div class="vx-process__steps" data-reveal-group>
@@ -399,7 +294,7 @@
   <section class="section vx-about" id="sobre">
     <div class="container">
       <div class="vx-about__heading" data-reveal>
-        <span class="eyebrow">04 / Quem somos</span>
+        <span class="eyebrow">Quem somos</span>
         <h2>Ideias merecem uma <em>presença à altura.</em></h2>
       </div>
       <div class="vx-about__grid">
@@ -462,8 +357,8 @@
   <!-- ============ CTA FINAL ============ -->
   <section class="cta-final vx-final" id="contato">
     <div class="container vx-final__inner" data-reveal>
-      <div class="vx-final__top"><span class="eyebrow">05 / Seu próximo projeto</span><span class="vx-final__index">VX — CREATIVE STUDIO</span></div>
-      <h2>Sua próxima grande ideia <em>começa aqui.</em></h2>
+      <div class="vx-final__top"><span class="eyebrow">Seu próximo projeto</span></div>
+      <h2>Vamos conversar <em>sobre seu projeto?</em></h2>
       <div class="vx-final__bottom">
         <p>Conte o que você tem em mente. Vamos entender seu negócio e descobrir juntos o melhor caminho para sua presença digital.</p>
         <div class="vx-final__actions">
@@ -490,8 +385,8 @@
       <div class="footer__col">
         <h4>Navegação</h4>
         <a href="#topo">Início</a>
-        <a href="#servicos">Serviços</a>
         <a href="#projetos">Projetos</a>
+        <a href="#servicos">Serviços</a>
         <a href="#processo">Processo</a>
         <a href="#sobre">Sobre</a>
         <a href="#faq">FAQ</a>
@@ -513,9 +408,9 @@
   </div>
 </footer>
 
-<!-- ============ WHATSAPP FLUTUANTE ============ -->
-
 <script src="assets/js/script.js" defer></script>
+<script src="assets/js/portfolio.js" defer></script>
 </body>
 </html>
+
 

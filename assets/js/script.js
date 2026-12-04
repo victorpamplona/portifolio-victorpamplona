@@ -66,26 +66,52 @@ document.addEventListener('DOMContentLoaded', () => {
   const burger = document.querySelector('.navbar__burger');
   const mobileMenu = document.querySelector('.mobile-menu');
   if (burger && mobileMenu) {
-    burger.addEventListener('click', () => {
-      const isOpen = mobileMenu.classList.toggle('is-open');
+    const desktopNavigation = window.matchMedia('(min-width: 901px)');
+    const menuLinks = Array.from(mobileMenu.querySelectorAll('a[href]'));
+    const focusOrder = [burger, ...menuLinks];
+    let previousOverflow = '';
+
+    function setMenuOpen(isOpen, restoreFocus = false) {
+      if (mobileMenu.classList.contains('is-open') === isOpen) return;
+      if (isOpen) previousOverflow = document.body.style.overflow;
+      mobileMenu.classList.toggle('is-open', isOpen);
       mobileMenu.inert = !isOpen;
       burger.setAttribute('aria-expanded', String(isOpen));
       burger.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
-      document.body.style.overflow = isOpen ? 'hidden' : '';
-      if (isOpen) mobileMenu.querySelector('a')?.focus();
+      document.body.style.overflow = isOpen ? 'hidden' : previousOverflow;
+      if (isOpen) menuLinks[0]?.focus();
+      else if (restoreFocus) burger.focus();
+    }
+
+    burger.addEventListener('click', () => {
+      setMenuOpen(!mobileMenu.classList.contains('is-open'));
     });
-    const closeMobileMenu = () => {
-      mobileMenu.classList.remove('is-open');
-      mobileMenu.inert = true;
-      burger.setAttribute('aria-expanded', 'false');
-      burger.setAttribute('aria-label', 'Abrir menu');
-      document.body.style.overflow = '';
-    };
-    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileMenu));
+
+    menuLinks.forEach(link => link.addEventListener('click', () => {
+      const href = link.getAttribute('href');
+      const destination = href.startsWith('#') && document.getElementById(href.slice(1));
+      setMenuOpen(false, !destination);
+      if (destination) {
+        destination.setAttribute('tabindex', '-1');
+        destination.focus({ preventScroll: true });
+      }
+    }));
+
+    desktopNavigation.addEventListener('change', () => {
+      if (desktopNavigation.matches) setMenuOpen(false);
+    });
+
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
-        closeMobileMenu();
-        burger.focus();
+      if (!mobileMenu.classList.contains('is-open')) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setMenuOpen(false, true);
+      } else if (event.key === 'Tab') {
+        const focusIndex = focusOrder.indexOf(document.activeElement);
+        if (focusIndex === -1 || (event.shiftKey ? focusIndex === 0 : focusIndex === focusOrder.length - 1)) {
+          event.preventDefault();
+          focusOrder[event.shiftKey ? focusOrder.length - 1 : 0].focus();
+        }
       }
     });
   }
@@ -330,3 +356,4 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
