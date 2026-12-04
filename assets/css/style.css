@@ -816,7 +816,7 @@ h3, .h3{
 @media (max-width: 900px){ .hidden-mobile{ display:none; } .hidden-desktop{ display:block; } }
 
 /* ---------- Site previews ---------- */
-.case-visual img{ aspect-ratio:16 / 10; object-fit:cover; object-position:center; }
+.case-visual img{ height:auto; }
 .case-visual{ padding:clamp(16px, 4vw, 48px); }
 @media (max-width:560px){ .case-visual{ padding:14px; } }
 
