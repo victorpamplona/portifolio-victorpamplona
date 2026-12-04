@@ -8,11 +8,8 @@ precision mediump float;
 `
 
 const PALETTE = /* glsl */ `
-const vec3 BG    = vec3(0.031, 0.043, 0.071); // #080B12
 const vec3 DEEP  = vec3(0.063, 0.106, 0.188); // #101B30
 const vec3 BLUE  = vec3(0.141, 0.420, 0.992); // #246BFD
-const vec3 ICE   = vec3(0.961, 0.969, 0.980); // #F5F7FA
-const vec3 PAPER = vec3(0.941, 0.933, 0.906); // #F0EEE7
 // normal da diagonal do X (perpendicular ao traço 188,204)
 const vec2 VX_N  = vec2(0.7354, -0.6777);
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -70,21 +67,13 @@ void main(){
   float tile = 1.0 - smoothstep(0.42 - px, 0.42 + px, d);
   float edge = 1.0 - smoothstep(0.4 * px, 1.4 * px, 0.5 - d);
 
-  vec3 col = BG;
-  vec3 lineCol = mix(DEEP * 1.55, BLUE, clamp(band * 0.85 + pg * 0.35, 0.0, 1.0));
-  col = mix(col, lineCol, edge * (0.38 + 0.62 * band));
-
-  vec3 tileCol = mix(DEEP, BLUE, fill);
-  tileCol *= 1.0 + 0.12 * smoothstep(0.0, 0.42, d) * fill;
-  col = mix(col, tileCol, tile * smoothstep(0.02, 0.3, fill));
-  col = mix(col, ICE, tile * band * band * band * 0.16 * wake);
-
   vec2 uv = gl_FragCoord.xy / u_res;
-  float vig = 1.0 - smoothstep(0.3, 1.3, length((uv - vec2(0.6, 0.52)) * vec2(1.0, 1.25)));
-  col = mix(BG, col, vig);
-
-  col += (hash(gl_FragCoord.xy + fract(u_time)) - 0.5) / 255.0;
-  gl_FragColor = vec4(col, 1.0);
+  float field = mix(.26, 1.0, smoothstep(.08, .91, uv.x));
+  float outline = edge * (.09 + .17 * band);
+  float tint = tile * smoothstep(.01, .79, fill) * .31;
+  float opacity = min(.46, outline + tint) * field;
+  vec3 ink = mix(DEEP, BLUE, clamp(.28 + band * .65 + tint, 0.0, 1.0));
+  gl_FragColor = vec4(ink, opacity);
 }
 `
 
@@ -103,9 +92,10 @@ function compileShader(gl, type, source) {
 
 export function mountHeroShader(canvas, motionReduced) {
   const host = canvas.parentElement;
+  const interactionSurface = host?.parentElement ?? host;
   if (motionReduced.matches || !host || !('IntersectionObserver' in window)) return;
 
-  const gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
+  const gl = canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: false, powerPreference: 'low-power' });
   if (!gl) return;
 
   const vertex = compileShader(gl, gl.VERTEX_SHADER, vertexSource);
@@ -147,7 +137,7 @@ export function mountHeroShader(canvas, motionReduced) {
   const pointerStrength = gl.getUniformLocation(program, 'u_pointerOn');
 
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const interval = 1000 / (finePointer ? 36 : 24);
+  const interval = 1000 / (finePointer ? 30 : 20);
   const events = new AbortController();
   const signal = events.signal;
   const target = { x: .5, y: .5, strength: 0 };
@@ -160,10 +150,16 @@ export function mountHeroShader(canvas, motionReduced) {
   let pixelRatio = 1;
 
   function resize() {
-    pixelRatio = Math.min(window.devicePixelRatio || 1, finePointer ? 1.5 : 1);
-    canvas.width = Math.max(1, Math.round(canvas.clientWidth * pixelRatio));
-    canvas.height = Math.max(1, Math.round(canvas.clientHeight * pixelRatio));
-    gl.viewport(0, 0, canvas.width, canvas.height);
+    const width = Math.max(1, canvas.clientWidth);
+    const height = Math.max(1, canvas.clientHeight);
+    pixelRatio = Math.min(window.devicePixelRatio || 1, finePointer ? 1 : .8, 1440 / width);
+    const nextWidth = Math.ceil(width * pixelRatio);
+    const nextHeight = Math.ceil(height * pixelRatio);
+    if (canvas.width !== nextWidth || canvas.height !== nextHeight) {
+      canvas.width = nextWidth;
+      canvas.height = nextHeight;
+    }
+    gl.viewport(0, 0, nextWidth, nextHeight);
   }
 
   function draw(now) {
@@ -214,14 +210,14 @@ export function mountHeroShader(canvas, motionReduced) {
   motionReduced.addEventListener('change', syncPlayback, { signal });
 
   if (finePointer) {
-    host.addEventListener('pointermove', (event) => {
+    interactionSurface.addEventListener('pointermove', (event) => {
       const bounds = host.getBoundingClientRect();
       target.x = (event.clientX - bounds.left) / bounds.width;
       target.y = 1 - (event.clientY - bounds.top) / bounds.height;
       target.strength = .6;
     }, { passive: true, signal });
 
-    host.addEventListener('pointerleave', () => { target.strength = 0; }, { signal });
+    interactionSurface.addEventListener('pointerleave', () => { target.strength = 0; }, { signal });
   }
 
   canvas.addEventListener('webglcontextlost', () => {

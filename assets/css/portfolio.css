@@ -101,25 +101,49 @@
 }
 
 .vx-opening {
-  padding-block: clamp(122px, 14vw, 198px) clamp(56px, 7vw, 104px);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(118px, 12vw, 166px) clamp(54px, 8vw, 96px);
   background: var(--vx-paper);
   color: var(--vx-ink);
 }
 
 .vx-opening__inner {
+  position: relative;
+  z-index: 1;
+  min-height: clamp(380px, 62svh, 670px);
   display: grid;
-  min-height: min(53svh, 580px);
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(26px, 5vw, 84px);
+  align-content: center;
+}
+
+.vx-opening__copy {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 750px);
+  padding-block: .4rem 1rem;
+}
+
+.vx-opening__copy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -8% -8% -8% -22%;
+  background: radial-gradient(ellipse at 34% 52%, rgb(240 238 231 / .84), rgb(240 238 231 / .68) 41%, transparent 76%);
+  pointer-events: none;
+}
+
+.vx-opening__brand {
+  display: block;
+  width: clamp(135px, 17vw, 215px);
+  height: auto;
 }
 
 .vx-opening h1 {
-  margin-block: clamp(20px, 3vw, 37px) 1.6rem;
+  margin-block: clamp(20px, 3vw, 37px) 1.55rem;
   color: inherit;
-  font: 700 clamp(2.85rem, 5.65vw, 6.45rem)/1.01 var(--font-display);
+  font: 700 clamp(2.85rem, 7vw, 7.4rem)/1.01 var(--font-display);
   letter-spacing: -.085em;
-  text-wrap: balance;
 }
 
 .vx-opening h1 span {
@@ -145,32 +169,8 @@
   margin-top: 1.65rem;
 }
 
-.vx-opening__art {
-  min-width: 0;
-}
-
-.vx-opening__print {
-  position: relative;
-  isolation: isolate;
-  aspect-ratio: 1 / 1.04;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  clip-path: polygon(0 0, 100% 0, 100% 78%, 82% 100%, 0 100%);
-  background: #0e172b;
-}
-
-/* O shader e a assinatura têm camadas próprias. */
-.vx-opening__print {
-  background-color: #080b12;
-  background-image:
-    radial-gradient(ellipse at 72% 14%, rgb(36 107 253 / .17), transparent 58%),
-    radial-gradient(circle at 1px 1px, #26395a 1px, transparent 1.8px);
-  background-size: auto, 18px 18px;
-}
-
-.vx-opening__shader,
-.vx-opening__print::after {
+.vx-opening__layers,
+.vx-opening__shader {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -178,8 +178,13 @@
   pointer-events: none;
 }
 
+.vx-opening__layers {
+  background:
+    radial-gradient(ellipse at 86% 60%, rgb(36 107 253 / .13), transparent 55%),
+    radial-gradient(ellipse at 92% 8%, rgb(36 107 253 / .08), transparent 48%);
+}
+
 .vx-opening__shader {
-  z-index: 0;
   display: block;
   opacity: 0;
   transition: opacity .55s ease;
@@ -189,21 +194,20 @@
   opacity: 1;
 }
 
-.vx-opening__print::after {
-  content: "";
-  z-index: 1;
-  background: radial-gradient(ellipse 66% 56% at 50% 50%, rgb(8 11 18 / .66), transparent 88%);
-}
-
-.vx-opening__print img {
-  z-index: 2;
-  position: relative;
-  width: 62%;
-  height: auto;
+.vx-opening__watermark {
+  position: absolute;
+  inset: 50% clamp(-100px, -5vw, -18px) auto auto;
+  width: clamp(480px, 69vw, 1200px);
+  aspect-ratio: 546 / 268;
+  transform: translateY(-49%);
+  background: linear-gradient(129deg, #173e93, #246bfd 55%, #2456ae);
+  opacity: .19;
+  mask: url("../branding/vx-monograma-mono-branco.svg") center / contain no-repeat;
 }
 
 .vx-opening__signature {
-  margin-top: .95rem;
+  justify-self: end;
+  margin-top: clamp(38px, 6vw, 84px);
   color: var(--vx-muted);
   text-align: right;
   font-size: .85rem;
@@ -284,7 +288,7 @@
 
 .vx-case {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.58fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(24px, 6vw, 82px);
 }
@@ -324,34 +328,35 @@
   color: var(--vx-muted);
 }
 
-.vx-case__portrait {
+.vx-project-shot {
   display: block;
-  position: relative;
+  align-self: center;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgb(16 27 48 / .18);
+  border-radius: 5px;
+  background: #e7e5df;
+  box-shadow: 0 15px 31px rgb(16 27 48 / .09);
+}
+
+.vx-project-shot:focus-visible {
+  outline: 2px solid var(--vx-blue);
+  outline-offset: 4px;
+}
+
+.vx-project-shot img {
+  display: block;
   width: 100%;
-  aspect-ratio: 1.21;
-  background: #d3dcd0;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: contain;
 }
 
-.vx-case--beauty .vx-case__portrait {
-  background: #e4d8cb;
-}
-
-.vx-case__portrait img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 29%;
-  clip-path: polygon(0 0, 100% 0, 100% 80%, 82% 100%, 0 100%);
-}
-
-.vx-case__portrait::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-color: var(--vx-blue);
-  opacity: .66;
-  clip-path: polygon(100% 88%, 100% 100%, 88% 100%);
-  pointer-events: none;
+.vx-projects .vx-project-shot {
+  margin: clamp(14px, 2.2vw, 26px);
+  border-color: rgb(207 225 255 / .17);
+  background: #080b12;
+  box-shadow: none;
 }
 
 .vx-services__pricing {
@@ -372,20 +377,8 @@
 }
 
 .vx-portfolio .vx-projects .project-card--carousel {
-  flex-basis: min(86%, 780px);
-}
-
-.vx-portfolio .vx-projects .project-card__visual {
-  min-height: 330px;
-}
-
-.vx-portfolio .vx-projects .vx-project-cover img {
-  min-height: 330px;
-}
-
-.vx-portfolio .vx-projects .vx-project-cover span {
-  font-size: clamp(1.35rem, 2.25vw, 2.4rem);
-  padding: clamp(12px, 2.35vw, 36px);
+  flex-basis: min(88%, 980px);
+  grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
 }
 
 .vx-portfolio .vx-projects .project-card__body h3 {
@@ -430,19 +423,8 @@
   display: block;
 }
 
-@media (min-width: 900px) {
-  /* O CSS compartilhado alterna a ordem nos cards pares. A vitrine segue um só eixo. */
-  .vx-portfolio .vx-projects .project-card--carousel:nth-child(even) .project-card__visual,
-  .vx-portfolio .vx-projects .project-card--carousel:nth-child(even) .project-card__body {
-    order: 0;
-  }
-}
 
 @media (prefers-reduced-motion: no-preference) {
-  .vx-opening__print img {
-    animation: vx-signature-in .92s var(--vx-ease) both;
-  }
-
   .vx-portfolio .vx-process__step {
     position: relative;
   }
@@ -486,12 +468,8 @@
     animation-delay: .09s;
   }
 
-  .vx-case.is-entered .vx-case__portrait img {
-    animation: vx-portrait-in .85s var(--vx-ease) both;
-  }
-
-  .vx-case.is-entered .vx-case__portrait::after {
-    animation: vx-corner-in .8s var(--vx-ease) both;
+  .vx-case.is-entered .vx-project-shot {
+    animation: vx-case-in .78s var(--vx-ease) both;
   }
 
   .vx-portfolio .vx-projects .project-card--carousel[data-project-active] .project-card__body h3 {
@@ -507,15 +485,7 @@
     to { transform: translateX(0); opacity: .28; }
   }
 
-  @keyframes vx-portrait-in {
-    from { clip-path: polygon(0 0, 96% 0, 92% 77%, 76% 100%, 0 100%); transform: translateY(8px); }
-    to { clip-path: polygon(0 0, 100% 0, 100% 80%, 82% 100%, 0 100%); transform: translateY(0); }
-  }
 
-  @keyframes vx-corner-in {
-    from { opacity: .08; transform: translate(-3%, -3%); }
-    to { opacity: .66; transform: translate(0); }
-  }
 
   @keyframes vx-case-in {
     from { transform: translateY(12px); }
@@ -530,20 +500,10 @@
     animation-delay: .1s;
   }
 
-  @keyframes vx-signature-in {
-    from { transform: translateX(9%) scale(.94); opacity: .65; }
-    to { transform: translateX(0) scale(1); opacity: 1; }
-  }
 
   @keyframes vx-line-in {
     from { transform: translateY(.19em); clip-path: inset(0 0 24%); }
     to { transform: translateY(0); clip-path: inset(-14% -14% -22%); }
-  }
-}
-
-@media (max-width: 1024px) {
-  .vx-opening__inner {
-    gap: 30px;
   }
 }
 
@@ -578,30 +538,30 @@
     padding-block: 110px 42px;
   }
 
-  .vx-opening__inner,
   .vx-case {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .vx-opening__inner {
-    gap: 34px;
+    min-height: 0;
+  }
+
+  .vx-opening__watermark {
+    top: 35%;
+    right: -28%;
+    width: 116%;
+    opacity: .13;
+  }
+
+  .vx-opening__signature {
+    justify-self: start;
+    text-align: left;
   }
 
   .vx-opening h1 {
     font-size: clamp(2.1rem, 10vw, 4.6rem);
   }
 
-  .vx-opening__print {
-    aspect-ratio: 1.85;
-  }
-
-  .vx-opening__print img {
-    width: min(48%, 220px);
-  }
-
-  .vx-case__portrait {
-    aspect-ratio: 1.29;
-  }
 
   .vx-manifesto::after {
     display: none;
@@ -611,10 +571,7 @@
     flex-basis: 100%;
   }
 
-  .vx-portfolio .vx-projects .project-card__visual,
-  .vx-portfolio .vx-projects .vx-project-cover img {
-    min-height: 230px;
-  }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
