@@ -263,7 +263,7 @@
 .studio-hero__lede {
   max-width: 37ch;
   margin-bottom: 25px;
-  color: var(--studio-secondary);
+  color: var(--studio-ink);
   font-size: clamp(1.03rem, 1.35vw, 1.2rem);
   line-height: 1.55;
 }
