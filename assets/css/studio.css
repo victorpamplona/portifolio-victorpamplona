@@ -10,6 +10,8 @@
   --studio-accent-strong: #173aa9;
   --studio-accent-tint: #dce4fc;
   --studio-accent-ink: #fbfcff;
+  --studio-gallery-blue: #e2e7f3;
+  --studio-gallery-rule: #adb9d2;
   --studio-focus: #2449be;
   --studio-sans: "DM Sans", Arial, sans-serif;
   --studio-serif: "Instrument Serif", Georgia, serif;
@@ -301,7 +303,10 @@
 .studio-approach p { max-width: 40ch; color: var(--studio-secondary); }
 .studio-approach .studio-text-link { margin-top: 7px; color: var(--studio-accent-strong); }
 
-.studio-work { padding-block: var(--studio-section); background: var(--studio-paper-deep); }
+.studio-work {
+  padding-block: var(--studio-section) clamp(22px, 4.5vw, 62px);
+  background: var(--studio-paper-deep);
+}
 .studio-section-intro {
   display: flex;
   align-items: end;
@@ -355,8 +360,13 @@
   .studio-media:hover::after { border-color: var(--studio-ink); }
 }
 
-.studio-more { margin-top: clamp(30px, 6vw, 86px); }
-.studio-home main > .studio-work .studio-more > h2 { margin-bottom: 27px; font-size: clamp(2.65rem, 4.4vw, 4.8rem); }
+.studio-more {
+  padding-block: clamp(49px, 6.5vw, 96px);
+  border-top: 1px solid var(--studio-gallery-rule);
+  background-color: var(--studio-paper-deep);
+}
+.studio-more[data-tone="blue"] { background-color: var(--studio-gallery-blue); }
+.studio-home main > .studio-more h2 { margin-bottom: 22px; font-size: clamp(2.85rem, 5.4vw, 5.4rem); }
 .studio-project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 58px) clamp(18px, 3vw, 36px); }
 .studio-project-list .studio-label { margin-top: 15px; }
 .studio-project-list h3 { margin-block: 3px 0; font-size: clamp(1.24rem, 2.5vw, 1.85rem); letter-spacing: -.035em; line-height: 1.17; }
@@ -369,7 +379,7 @@
   align-items: flex-start;
   gap: var(--studio-slide-gap);
   overflow-x: auto;
-  padding-block: 6px 5px;
+  padding-block: 13px 9px;
   scroll-snap-type: x mandatory;
   overscroll-behavior-inline: contain;
   scrollbar-width: none;
@@ -383,6 +393,24 @@
 }
 .studio-project-list[data-ready] > article[data-duplicate] { pointer-events: none; }
 .studio-project-list[data-ready] > article:not([data-project-active], :focus-within) > :not(.studio-media) { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .studio-more { transition: background-color 850ms var(--studio-ease); }
+  .studio-project-list[data-ready] .studio-media {
+    transform: perspective(720px)
+      translate3d(0, calc(var(--project-distance, 0) * 9px), calc(var(--project-distance, 0) * -45px))
+      rotateY(calc(var(--project-offset, 0) * -17deg))
+      scale(calc(1 - var(--project-distance, 0) * .025));
+    box-shadow: 0 12px 22px -15px #2536546b;
+  }
+  .studio-project-list[data-ready] .studio-media img { opacity: calc(1 - var(--project-distance, 0) * .12); }
+  .studio-project-list[data-ready] > article > :not(.studio-media) {
+    transition: opacity 200ms var(--studio-ease), transform 250ms var(--studio-ease);
+  }
+  .studio-project-list[data-ready] > article:not([data-project-active], :focus-within) > :not(.studio-media) {
+    transform: translateY(5px);
+  }
+}
 .studio-project-controls {
   display: flex;
   align-items: center;
@@ -539,12 +567,19 @@
 }
 
 @media (max-width: 760px) {
-  .studio-hero { padding-block: calc(var(--studio-header) + 48px) 0; }
+  .studio-hero { padding-block: calc(var(--studio-header) + 48px) 30px; }
   .studio-hero__inner { min-height: 0; }
   .studio-hero__copy { max-width: 100%; }
   .studio-hero h1 { max-width: 14ch; margin-block: 18px 22px; font-size: clamp(3.5rem, 11.8vw, 5.7rem); }
   .studio-hero__lede { margin-bottom: 16px; }
-  .studio-hero__art { position: relative; inset: auto; margin-block: -7px -36px; margin-inline-start: auto; width: min(86%, 490px); transform: translateX(9%); opacity: .43; }
+  .studio-hero__art {
+    position: relative;
+    inset: auto;
+    margin: clamp(19px, 5vw, 32px) auto 0;
+    width: min(62%, 302px);
+    transform: none;
+    opacity: .46;
+  }
   .studio-approach__inner { grid-template-columns: minmax(0, 1fr); }
   .studio-approach__inner > div + div { border-top: 1px solid var(--studio-rule); padding-top: 26px; }
   .studio-section-intro { align-items: start; flex-direction: column; gap: 13px; }
@@ -558,7 +593,7 @@
 
 @media (max-width: 610px) {
   .studio-project-list { grid-template-columns: minmax(0, 1fr); }
-  .studio-project-list[data-ready] > article { flex-basis: 76%; }
+  .studio-project-list[data-ready] > article { flex-basis: 73%; }
   .studio-footer p { flex: 1 0 100%; order: 1; }
 }
 

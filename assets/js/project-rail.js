@@ -14,6 +14,7 @@ function mountProjectRail(viewport) {
   let active = -1;
   let requested = null;
   let settleTimer = 0;
+  let depthFrame = 0;
 
   function duplicate(card) {
     const copy = card.cloneNode(true);
@@ -61,10 +62,31 @@ function mountProjectRail(viewport) {
     return index;
   }
 
+  function paintDepth() {
+    depthFrame = 0;
+    const centerPoint = midpoint(viewport);
+    const spacing = Math.max(1, midpoint(slides[1]) - midpoint(slides[0]));
+    // Measure the untransformed cards so the visual depth cannot shift a snap point.
+    const offsets = slides.map((slide) =>
+      Math.max(-1, Math.min(1, (midpoint(slide) - centerPoint) / spacing)),
+    );
+
+    slides.forEach((slide, index) => {
+      const offset = offsets[index];
+      slide.style.setProperty('--project-offset', offset.toFixed(3));
+      slide.style.setProperty('--project-distance', Math.abs(offset).toFixed(3));
+    });
+  }
+
+  function requestDepth() {
+    if (!reducedMotion.matches && !depthFrame) depthFrame = window.requestAnimationFrame(paintDepth);
+  }
+
   function updateCount(index) {
     if (index === active) return;
     active = index;
     count.textContent = `${index + 1} de ${cards.length}`;
+    section.dataset.tone = index % 2 === 0 ? 'blue' : 'neutral';
     slides.forEach((slide, position) => {
       slide.toggleAttribute('data-project-active', logical(position) === index);
     });
@@ -98,8 +120,12 @@ function mountProjectRail(viewport) {
 
   previous.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => move(1));
-  viewport.addEventListener('scroll', deferSettle, { passive: true });
+  viewport.addEventListener('scroll', () => {
+    requestDepth();
+    deferSettle();
+  }, { passive: true });
   viewport.addEventListener('scrollend', settle);
+  reducedMotion.addEventListener('change', requestDepth);
   viewport.addEventListener('pointerdown', () => { requested = null; }, { passive: true });
   viewport.addEventListener('keydown', (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -122,6 +148,7 @@ function mountProjectRail(viewport) {
       width = viewport.clientWidth;
       requested = null;
       center(active + buffer);
+      requestDepth();
     }).observe(viewport);
   }
 
@@ -134,5 +161,6 @@ function mountProjectRail(viewport) {
 
   updateCount(0);
   center(buffer);
+  requestDepth();
   controls.hidden = false;
 }
