@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@800&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/studio.css">
   <script type="application/ld+json">
@@ -53,10 +53,14 @@
 
   <main id="conteudo-principal">
     <section class="studio-hero" id="topo" aria-labelledby="hero-title">
+      <div class="studio-hero__visual" aria-hidden="true">
+        <canvas class="studio-hero__shader" data-studio-hero-shader></canvas>
+        <div class="studio-hero__art"></div>
+      </div>
       <div class="container studio-hero__inner">
         <div class="studio-hero__copy">
           <p class="studio-label">Estúdio de design e desenvolvimento web</p>
-          <h1 id="hero-title">Dê ao seu trabalho <em><span>um lugar próprio.</span></em></h1>
+          <h1 id="hero-title">Dê ao seu trabalho <em>um lugar próprio.</em></h1>
           <p class="studio-hero__lede">Criamos sites, landing pages e portfólios para apresentar o que você faz, explicar por que importa e facilitar o próximo contato.</p>
           <div class="studio-actions">
             <a class="studio-button" href="#projetos">Ver projetos <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 3v9m-4-4 4 4 4-4"/></svg></a>
@@ -64,7 +68,6 @@
           </div>
         </div>
       </div>
-      <div class="studio-hero__art" aria-hidden="true"></div>
     </section>
 
     <section class="studio-approach" aria-labelledby="approach-heading">
@@ -242,6 +245,7 @@
     </div>
   </footer>
   <script src="assets/js/script.js" defer></script>
+  <script type="module" src="assets/js/studio-hero.js"></script>
   <script type="module" src="assets/js/project-rail.js"></script>
 </body>
 </html>
