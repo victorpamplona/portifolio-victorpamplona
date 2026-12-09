@@ -1,414 +1,234 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>VX Creative | Design e Desenvolvimento Web</title>
-<meta name="description" content="Criação de sites, landing pages e experiências digitais modernas para empresas e profissionais. A VX Creative cria sites sob medida para sua marca.">
-<meta name="theme-color" content="#080B12">
-<link rel="icon" type="image/svg+xml" href="assets/branding/favicon-vx.svg">
-<meta name="author" content="VX Creative">
-
-<meta property="og:type" content="website">
-<meta property="og:title" content="VX Creative | Design e Desenvolvimento Web">
-<meta property="og:description" content="Sites institucionais, landing pages e experiências digitais para empresas e profissionais que querem uma presença digital à altura do seu trabalho.">
-<meta property="og:locale" content="pt_BR">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sora:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/portfolio.css">
-<link rel="canonical" href="https://vxcreative.vercel.app/">
-<meta property="og:url" content="https://vxcreative.vercel.app/">
-<meta property="og:site_name" content="VX Creative">
-<meta name="twitter:card" content="summary">
-<script type="application/ld+json">
-{
- "@context":"https://schema.org",
- "@graph":[
-  {"@type":"Organization","@id":"https://vxcreative.vercel.app/#organization","name":"VX Creative","url":"https://vxcreative.vercel.app/","logo":"https://vxcreative.vercel.app/assets/branding/monograma-vx.svg","telephone":"+55-91-98160-1528","sameAs":["https://www.instagram.com/vxcreative_/"]},
-  {"@type":"WebSite","@id":"https://vxcreative.vercel.app/#website","name":"VX Creative","url":"https://vxcreative.vercel.app/","publisher":{"@id":"https://vxcreative.vercel.app/#organization"}}
- ]
-}
-</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>VX Creative | Estúdio de design e desenvolvimento web</title>
+  <meta name="description" content="Estúdio independente de design e desenvolvimento web. Criamos sites, landing pages e portfólios sob medida, da direção visual à publicação.">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="icon" type="image/svg+xml" href="assets/branding/favicon-vx.svg">
+  <link rel="canonical" href="https://vxcreative.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="VX Creative">
+  <meta property="og:title" content="VX Creative | Estúdio de design e desenvolvimento web">
+  <meta property="og:description" content="Sites, landing pages e portfólios, da direção visual à publicação. Conheça o trabalho da VX Creative.">
+  <meta property="og:url" content="https://vxcreative.vercel.app/">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/studio.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"Organization","@id":"https://vxcreative.vercel.app/#organization","name":"VX Creative","url":"https://vxcreative.vercel.app/","logo":"https://vxcreative.vercel.app/assets/branding/monograma-vx.svg","telephone":"+55-91-98160-1528","sameAs":["https://www.instagram.com/vxcreative_/"]},
+    {"@type":"WebSite","@id":"https://vxcreative.vercel.app/#website","name":"VX Creative","url":"https://vxcreative.vercel.app/","publisher":{"@id":"https://vxcreative.vercel.app/#organization"}}
+  ]}
+  </script>
 </head>
-<body class="vx-portfolio">
-<a class="vx-skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
-<div class="vx-scroll-progress" aria-hidden="true"></div>
-
-<!-- ============ NAVBAR ============ -->
-<header class="navbar" id="navbar">
-  <div class="container navbar__inner">
-    <a href="#topo" class="navbar__logo" aria-label="VX Creative, início">
-      <img decoding="async" src="assets/branding/monograma-vx.svg" alt="" width="48" height="22"><span>VX <strong>Creative</strong></span>
-    </a>
-
-    <nav class="navbar__links" aria-label="Navegação principal">
-      <a href="#topo">Início</a>
-      <a href="#projetos">Projetos</a>
-      <a href="#servicos">Serviços</a>
-      <a href="#processo">Processo</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-
-    <div class="navbar__cta">
-      <a href="https://wa.me/5591981601528?text=Ol%C3%A1!%20Conheci%20a%20VX%20Creative%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." data-whatsapp target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-        <span>Conversar sobre um projeto</span>
+<body class="vx-studio studio-home">
+  <a class="vx-skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+  <header class="navbar studio-nav" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#topo" class="navbar__logo studio-brand" aria-label="VX Creative, início">
+        <img src="assets/branding/vx-assinatura-clara.svg" width="909" height="264" alt="">
       </a>
-      <button class="navbar__burger" id="burger" type="button" aria-controls="mobileMenu" aria-label="Abrir menu" aria-expanded="false">
-        <svg class="vx-burger-open" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-        <svg class="vx-burger-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
+      <nav class="navbar__links" aria-label="Navegação principal">
+        <a href="#projetos">Projetos</a><a href="#servicos">Serviços</a><a href="#processo">Processo</a><a href="#sobre">Sobre</a>
+      </nav>
+      <div class="navbar__cta">
+        <a href="https://wa.me/5591981601528?text=Ol%C3%A1!%20Conheci%20a%20VX%20Creative%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." data-whatsapp class="studio-nav__contact" target="_blank" rel="noopener">Vamos conversar</a>
+        <button class="navbar__burger" id="burger" type="button" aria-controls="mobileMenu" aria-label="Abrir menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
     </div>
-  </div>
-</header>
+  </header>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Navegação mobile" inert>
+    <a href="#topo">Início</a><a href="#projetos">Projetos</a><a href="#servicos">Serviços</a><a href="#processo">Processo</a><a href="#sobre">Sobre</a><a href="#faq">Perguntas frequentes</a>
+    <a href="https://wa.me/5591981601528" data-whatsapp class="studio-button" target="_blank" rel="noopener">Vamos conversar</a>
+  </nav>
 
-<nav class="mobile-menu" id="mobileMenu" aria-label="Navegação mobile" inert>
-  <a href="#topo">Início</a>
-  <a href="#projetos">Projetos</a>
-  <a href="#servicos">Serviços</a>
-  <a href="#processo">Processo</a>
-  <a href="#sobre">Sobre</a>
-  <a href="#faq">FAQ</a>
-  <a href="https://wa.me/5591981601528?text=Ol%C3%A1!%20Conheci%20a%20VX%20Creative%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." data-whatsapp target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">Conversar sobre um projeto</a>
-</nav>
-
-<main id="conteudo-principal">
-
-  <!-- Abertura do portfólio -->
-  <section class="vx-opening" id="topo" aria-labelledby="vx-opening-title">
-    <div class="vx-opening__layers" aria-hidden="true">
-      <canvas class="vx-opening__shader" data-vx-hero-shader></canvas>
-      <div class="vx-opening__watermark"></div>
-    </div>
-    <div class="container vx-opening__inner">
-      <div class="vx-opening__copy">
-        <h1 id="vx-opening-title"><span>Sites à altura</span> <span class="vx-opening__accent">da sua marca.</span></h1>
-        <p class="vx-opening__description">Criamos sites e landing pages sob medida para apresentar seu trabalho e facilitar o contato com seus clientes.</p>
-        <div class="vx-opening__actions">
-          <a href="#projetos" class="vx-editorial-button vx-editorial-button--solid vx-editorial-button--dot">Explorar projetos</a>
-          <a href="https://wa.me/5591981601528?text=Ol%C3%A1!%20Conheci%20a%20VX%20Creative%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." data-whatsapp target="_blank" rel="noopener noreferrer" class="vx-editorial-button">Conversar sobre um projeto</a>
+  <main id="conteudo-principal">
+    <section class="container journey-grid" data-studio-world aria-label="O estúdio VX Creative">
+      <div class="journey-intro" id="topo" data-scene-step>
+        <p class="studio-label">Estúdio de design e desenvolvimento web</p>
+        <h1>Dê ao seu trabalho <em>um lugar próprio.</em></h1>
+        <p class="journey-intro__lede">Criamos sites, landing pages e portfólios para apresentar o que você faz, explicar por que importa e facilitar o próximo contato.</p>
+        <div class="studio-actions">
+          <a class="studio-button" href="#projetos">Ver projetos <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 3v9m-4-4 4 4 4-4"/></svg></a>
+          <a class="studio-text-link" href="#direcao">Explorar o estúdio</a>
         </div>
       </div>
-      <p class="vx-opening__signature" lang="en">Your brand. Our digital vision.</p>
-    </div>
-  </section>
 
-  <!-- Manifesto e projetos selecionados -->
-  <section class="vx-selected" id="projetos" aria-labelledby="vx-selected-title">
-    <div class="vx-manifesto" data-vx-enter>
-      <div class="container vx-manifesto__inner">
-        <h2 id="vx-selected-title" class="vx-editorial-label">Projetos selecionados</h2>
-        <p class="vx-manifesto__statement"><span>Cada marca pede</span> <em>uma experiência própria.</em></p>
-        <p class="vx-manifesto__description">A identidade de cada cliente orienta o que a gente mostra, como organiza a informação e o caminho até o contato.</p>
-        <a class="vx-manifesto__link" href="#case-as-beauty">Ver os cases</a>
+      <aside class="world-stage" aria-label="Percurso visual do estúdio">
+        <div class="world-frame">
+          <div class="world-poster" aria-hidden="true">
+            <div class="world-poster__portal"></div>
+            <img src="assets/branding/vx-monograma-mono-branco.svg" width="546" height="268" alt="">
+          </div>
+          <canvas data-world-canvas aria-hidden="true"></canvas>
+        </div>
+        <nav class="world-nav" aria-label="Cenas do estúdio">
+          <a href="#topo" aria-current="location">Entrada</a>
+          <a href="#direcao">Direção</a>
+          <a href="#entrega">Projeto</a>
+        </nav>
+      </aside>
+
+      <div class="journey-chapter" id="direcao" data-scene-step>
+        <h2>O que seu cliente precisa entender primeiro?</h2>
+        <p>Essa pergunta define a ordem da página, as imagens que ganham espaço e o ponto em que faz sentido convidar alguém a entrar em contato.</p>
       </div>
-    </div>
+      <div class="journey-chapter" id="entrega" data-scene-step>
+        <h2>A direção aparece no projeto.</h2>
+        <p>Na AS Beauty, cada tratamento ganhou sua página. Na Dra. Siglena, o site reúne procedimentos e mostra como agendar nas duas unidades.</p>
+        <a class="studio-text-link" href="#projetos">Conhecer os cases</a>
+      </div>
+    </section>
 
-    <div class="container vx-selected__inner">
-      <article class="vx-case" id="case-as-beauty" aria-labelledby="vx-case-beauty" data-vx-enter>
-        <a class="vx-project-shot" href="as-beauty.html" aria-label="Conhecer o case AS Beauty Center">
-          <img src="assets/images/projects/as-beauty-desktop.webp" srcset="assets/images/projects/as-beauty-desktop-480.webp 480w, assets/images/projects/as-beauty-desktop-800.webp 800w, assets/images/projects/as-beauty-desktop.webp 1200w" sizes="(max-width: 660px) 88vw, (max-width: 1300px) 52vw, 650px" alt="Página inicial da AS Beauty Center com destaque para criomodelagem e agendamento" width="1200" height="750" data-project-image loading="lazy" decoding="async">
-        </a>
-        <div class="vx-case__summary">
-          <p class="vx-editorial-label">Site institucional · Estética avançada</p>
-          <h3 id="vx-case-beauty">AS Beauty Center</h3>
-          <p>A criomodelagem abre o site. Páginas dedicadas explicam os tratamentos e conduzem ao agendamento da consulta pelo WhatsApp.</p>
-          <ul class="vx-case__scope" aria-label="O que desenvolvemos para a AS Beauty">
-            <li>Páginas por tratamento</li>
-            <li>Agendamento via WhatsApp</li>
-          </ul>
-          <div class="vx-case__links">
-            <a class="vx-editorial-button vx-editorial-button--solid" href="as-beauty.html">Conhecer o case</a>
-            <a class="vx-editorial-button" href="https://as-beauty-two.vercel.app/" target="_blank" rel="noopener">Visitar o site</a>
+    <section id="projetos" class="studio-work" aria-labelledby="cases-heading">
+      <div class="container">
+        <div class="studio-section-intro">
+          <h2 id="cases-heading">Projetos selecionados</h2>
+          <p>O que cada site precisava resolver e as decisões que deram forma ao resultado.</p>
+        </div>
+
+        <article class="studio-feature" id="case-as-beauty">
+          <a class="studio-media" href="as-beauty.html" aria-label="Ver case da AS Beauty Center">
+            <img src="assets/images/projects/as-beauty-desktop.webp" srcset="assets/images/projects/as-beauty-desktop-480.webp 480w, assets/images/projects/as-beauty-desktop-800.webp 800w, assets/images/projects/as-beauty-desktop.webp 1200w" sizes="(max-width: 760px) 91vw, (max-width: 1400px) 54vw, 740px" width="1200" height="750" alt="Site da AS Beauty com destaque para criomodelagem" loading="lazy" decoding="async">
+          </a>
+          <div class="studio-feature__copy">
+            <p class="studio-label">Site institucional · Estética</p>
+            <h3>AS Beauty Center</h3>
+            <p>A criomodelagem abre o site. Páginas dedicadas explicam os tratamentos e encaminham o visitante para agendar uma consulta.</p>
+            <div class="studio-actions"><a class="studio-text-link" href="as-beauty.html">Ver case da AS Beauty</a><a class="studio-text-link" href="https://as-beauty-two.vercel.app/" target="_blank" rel="noopener">Visitar o site</a></div>
+          </div>
+        </article>
+        <article class="studio-feature studio-feature--reverse" id="case-dra-siglena">
+          <a class="studio-media" href="dra-siglena.html" aria-label="Ver case da Dra. Siglena Pantoja">
+            <img src="assets/images/projects/dra-siglena-desktop.webp" srcset="assets/images/projects/dra-siglena-desktop-480.webp 480w, assets/images/projects/dra-siglena-desktop-800.webp 800w, assets/images/projects/dra-siglena-desktop.webp 1200w" sizes="(max-width: 760px) 91vw, (max-width: 1400px) 54vw, 740px" width="1200" height="750" alt="Site da Dra. Siglena com acesso aos procedimentos e unidades" loading="lazy" decoding="async">
+          </a>
+          <div class="studio-feature__copy">
+            <p class="studio-label">Site institucional · Estética</p>
+            <h3>Dra. Siglena Pantoja</h3>
+            <p>Procedimentos faciais e corporais em um só lugar, com caminhos claros para agendar em cada unidade de Belém.</p>
+            <div class="studio-actions"><a class="studio-text-link" href="dra-siglena.html">Ver case da Dra. Siglena</a><a class="studio-text-link" href="https://dra-siglena.vercel.app/" target="_blank" rel="noopener">Visitar o site</a></div>
+          </div>
+        </article>
+
+        <div class="studio-more" id="mais-projetos">
+          <h2>Mais projetos</h2>
+          <div class="studio-project-list">
+            <article>
+              <a class="studio-media" href="marcelo-neto-advocacia.html" aria-label="Ver case de Marcelo Neto Advocacia">
+                <img src="assets/images/projects/marcelo-site.webp" srcset="assets/images/projects/marcelo-site-480.webp 480w, assets/images/projects/marcelo-site-800.webp 800w, assets/images/projects/marcelo-site.webp 1200w" sizes="(max-width: 610px) 91vw, (max-width: 1400px) 44vw, 600px" width="1200" height="750" alt="" loading="lazy" decoding="async">
+              </a>
+              <p class="studio-label">Advocacia previdenciária</p>
+              <h3>Marcelo Neto Advocacia</h3>
+              <div class="studio-actions"><a class="studio-text-link" href="marcelo-neto-advocacia.html">Ver case de Marcelo Neto</a><a class="studio-text-link" href="https://advmarceloneto-site.vercel.app/" target="_blank" rel="noopener">Visitar o site</a></div>
+            </article>
+            <article>
+              <a class="studio-media" href="vanessa-antunes.html" aria-label="Ver case da Dra. Vanessa Antunes">
+                <img src="assets/images/projects/vanessa-desktop.webp" srcset="assets/images/projects/vanessa-desktop-480.webp 480w, assets/images/projects/vanessa-desktop-800.webp 800w, assets/images/projects/vanessa-desktop.webp 1600w" sizes="(max-width: 610px) 91vw, (max-width: 1400px) 44vw, 600px" width="1600" height="797" alt="" loading="lazy" decoding="async">
+              </a>
+              <p class="studio-label">Advocacia previdenciária</p>
+              <h3>Dra. Vanessa Antunes</h3>
+              <div class="studio-actions"><a class="studio-text-link" href="vanessa-antunes.html">Ver case da Dra. Vanessa</a><a class="studio-text-link" href="https://vanessaantunes.vercel.app/" target="_blank" rel="noopener">Visitar o site</a></div>
+            </article>
+            <article>
+              <a class="studio-media" href="vitoria-pamplona.html" aria-label="Ver case de Vitória Pamplona">
+                <img src="assets/images/projects/vitoria-desktop.webp" srcset="assets/images/projects/vitoria-desktop-480.webp 480w, assets/images/projects/vitoria-desktop-800.webp 800w, assets/images/projects/vitoria-desktop.webp 1200w" sizes="(max-width: 610px) 91vw, (max-width: 1400px) 44vw, 600px" width="1200" height="750" alt="" loading="lazy" decoding="async">
+              </a>
+              <p class="studio-label">Beleza e nail design</p>
+              <h3>Vitória Pamplona</h3>
+              <div class="studio-actions"><a class="studio-text-link" href="vitoria-pamplona.html">Ver case de Vitória</a><a class="studio-text-link" href="https://www.vitoriapamplona.com.br/" target="_blank" rel="noopener">Visitar o site</a></div>
+            </article>
+            <article>
+              <a class="studio-media" href="cp-volei.html" aria-label="Ver case da Escola CP Vôlei">
+                <img src="assets/images/projects/cp-volei-site.webp" srcset="assets/images/projects/cp-volei-site-480.webp 480w, assets/images/projects/cp-volei-site-800.webp 800w, assets/images/projects/cp-volei-site.webp 1200w" sizes="(max-width: 610px) 91vw, (max-width: 1400px) 44vw, 600px" width="1200" height="750" alt="" loading="lazy" decoding="async">
+              </a>
+              <p class="studio-label">Escola esportiva</p>
+              <h3>Escola CP Vôlei</h3>
+              <div class="studio-actions"><a class="studio-text-link" href="cp-volei.html">Ver case da Escola CP Vôlei</a><a class="studio-text-link" href="https://cpvolei.vercel.app/" target="_blank" rel="noopener">Visitar o site</a></div>
+            </article>
           </div>
         </div>
-      </article>
+      </div>
+    </section>
 
-      <article class="vx-case" id="case-dra-siglena" aria-labelledby="vx-case-siglena" data-vx-enter>
-        <a class="vx-project-shot" href="dra-siglena.html" aria-label="Conhecer o case Dra. Siglena Pantoja">
-          <img src="assets/images/projects/dra-siglena-desktop.webp" srcset="assets/images/projects/dra-siglena-desktop-480.webp 480w, assets/images/projects/dra-siglena-desktop-800.webp 800w, assets/images/projects/dra-siglena-desktop.webp 1200w" sizes="(max-width: 660px) 88vw, (max-width: 1300px) 52vw, 650px" alt="Página inicial da Dra. Siglena Pantoja com acesso a procedimentos, unidades e agendamento" width="1200" height="750" data-project-image loading="lazy" decoding="async">
-        </a>
-        <div class="vx-case__summary">
-          <p class="vx-editorial-label">Site institucional · Estética</p>
-          <h3 id="vx-case-siglena">Dra. Siglena Pantoja</h3>
-          <p>O site apresenta a Dra. Siglena, organiza os procedimentos faciais e corporais e orienta o agendamento nas duas unidades em Belém.</p>
-          <ul class="vx-case__scope" aria-label="O que desenvolvemos para a Dra. Siglena">
-            <li>Apresentação profissional</li>
-            <li>Procedimentos e unidades</li>
-          </ul>
-          <div class="vx-case__links">
-            <a class="vx-editorial-button vx-editorial-button--solid" href="dra-siglena.html">Conhecer o case</a>
-            <a class="vx-editorial-button" href="https://dra-siglena.vercel.app/" target="_blank" rel="noopener">Visitar o site</a>
-          </div>
+    <section class="studio-band" id="servicos" aria-labelledby="services-heading">
+      <div class="container studio-split">
+        <div><h2 id="services-heading">O que fazemos</h2><a class="studio-text-link" href="https://vxcreative-lp.vercel.app/#solucoes">Ver planos e investimento</a></div>
+        <dl class="studio-services">
+          <div><dt>Sites institucionais</dt><dd>Apresente a empresa, organize os serviços e facilite o contato.</dd></div>
+          <div><dt>Landing pages</dt><dd>Uma página dedicada à oferta, com conteúdo e navegação voltados à ação que interessa.</dd></div>
+          <div><dt>Portfólios</dt><dd>Dê contexto ao seu trabalho e mostre o que diferencia cada projeto.</dd></div>
+          <div><dt>Experiências sob medida</dt><dd>Interfaces e interações desenvolvidas para o que o projeto pede.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="container studio-process" id="processo" aria-labelledby="process-heading">
+      <div class="studio-section-intro"><h2 id="process-heading">Da conversa à publicação</h2></div>
+      <ol class="studio-steps">
+        <li><h3>Diagnóstico</h3><p>Entendemos seu negócio, o público e o que a página precisa resolver.</p></li>
+        <li><h3>Direção visual</h3><p>Organizamos o conteúdo e definimos a identidade do site.</p></li>
+        <li><h3>Desenvolvimento</h3><p>Construímos a página e revisamos a experiência no celular e no desktop.</p></li>
+        <li><h3>Publicação</h3><p>Após a aprovação, cuidamos da estreia e entregamos o site.</p></li>
+      </ol>
+    </section>
+
+    <section class="studio-about" id="sobre" aria-labelledby="about-heading">
+      <div class="container studio-about__inner">
+        <figure class="studio-portrait"><img src="assets/images/profile/victor-pamplona-fundador-vx-creative.jpg" width="960" height="1200" alt="Victor Pamplona, fundador da VX Creative" loading="lazy" decoding="async"></figure>
+        <div>
+          <h2 id="about-heading">Um estúdio independente, da ideia ao código.</h2>
+          <p>Na VX Creative, a mesma pessoa que conversa com você sobre o projeto participa da direção visual, do desenvolvimento e da publicação. Isso mantém as decisões de design ligadas ao que o seu negócio precisa comunicar.</p>
+          <a class="studio-text-link" href="https://www.instagram.com/vxcreative_/" data-instagram target="_blank" rel="noopener">Conhecer a VX no Instagram</a>
         </div>
-      </article>
-    </div>
-  </section>
+      </div>
+    </section>
 
-  <!-- ============ PROJETOS ============ -->
-  <section class="section vx-projects" id="mais-projetos" aria-labelledby="vx-gallery-title">
+    <section class="container studio-faq studio-split" id="faq" aria-labelledby="faq-heading">
+      <div><h2 id="faq-heading">Perguntas frequentes</h2><a class="studio-text-link" href="#contato">Falar com a VX Creative</a></div>
+      <div class="studio-questions">
+        <details><summary>Como funciona a criação de um site?</summary><p>Começamos entendendo sua marca, seu público e seus objetivos. Depois definimos a direção visual, desenvolvemos, revisamos juntos e preparamos o lançamento.</p></details>
+        <details><summary>Quanto custa desenvolver um projeto?</summary><p>O investimento depende do escopo, do número de páginas e das funcionalidades. Depois da conversa inicial, enviamos uma proposta.</p></details>
+        <details><summary>Qual é o prazo?</summary><p>O cronograma é definido antes do desenvolvimento e depende da complexidade do projeto e da disponibilidade de conteúdo e aprovações.</p></details>
+        <details><summary>Preciso ter todos os materiais prontos?</summary><p>Podemos começar pelo que você já tem e identificar juntos os textos, imagens e informações necessários para cada etapa.</p></details>
+        <details><summary>O site funciona bem no celular e no Google?</summary><p>Criamos interfaces responsivas e aplicamos boas práticas técnicas de SEO e desempenho. A indexação e o posicionamento também dependem de fatores externos.</p></details>
+        <details><summary>Vocês oferecem ajustes após a entrega?</summary><p>Revisões fazem parte do desenvolvimento. Manutenção e evolução depois da entrega podem ser combinadas conforme o projeto.</p></details>
+      </div>
+    </section>
+
+    <section class="studio-contact" id="contato" aria-labelledby="contact-heading">
+      <div class="container studio-contact__inner">
+        <div><h2 id="contact-heading">O que o seu site precisa fazer?</h2><p>Me conte sobre seu negócio e o que você quer que as pessoas encontrem quando chegarem à página.</p>
+          <div class="studio-actions"><a class="studio-button" href="https://wa.me/5591981601528" data-whatsapp target="_blank" rel="noopener">Conversar no WhatsApp</a><a class="studio-text-link" href="mailto:victorpamplona6@gmail.com" data-email>Enviar e-mail</a></div>
+        </div>
+        <img src="assets/branding/vx-monograma-mono-branco.svg" width="546" height="268" alt="" loading="lazy">
+      </div>
+    </section>
+  </main>
+
+  <a class="wa-float studio-quick-contact" href="https://wa.me/5591981601528" data-whatsapp target="_blank" rel="noopener" aria-label="Conversar com a VX Creative no WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20.8 11.8a8.8 8.8 0 0 1-12.9 7.8l-4.7 1.2 1.2-4.6a8.8 8.8 0 1 1 16.4-4.4Z"/>
+      <path fill="currentColor" stroke="none" d="M8.5 7.4c-.5 0-1.2.8-1.2 1.8 0 2 2 4.5 4.6 5.9 1.4.8 3.5 1.1 4.3-.1.3-.5.4-1 .2-1.2-.2-.2-1.8-1-2.1-1-.3-.1-.6.5-1 1-.2.2-.4.2-.7.1a7.5 7.5 0 0 1-3-2.7c-.2-.3 0-.5.2-.7.2-.3.5-.5.4-.8L9.3 7.6c-.1-.2-.5-.2-.8-.2Z"/>
+    </svg>
+  </a>
+
+  <footer class="studio-footer">
     <div class="container">
-      <div class="section-head vx-gallery-heading" data-vx-enter>
-        <h2 id="vx-gallery-title">Mais projetos</h2>
-      </div>
-
-      <div class="projects-carousel" data-projects-carousel>
-        <div class="projects-carousel__picker" role="group" aria-label="Selecionar projeto" data-project-picker hidden>
-          <button type="button" data-project-jump="0" aria-controls="vx-projects-viewport">Marcelo Neto</button>
-          <button type="button" data-project-jump="1" aria-controls="vx-projects-viewport">Dra. Vanessa</button>
-          <button type="button" data-project-jump="2" aria-controls="vx-projects-viewport">Vitória Pamplona</button>
-          <button type="button" data-project-jump="3" aria-controls="vx-projects-viewport">Escola CP Vôlei</button>
-        </div>
-        <div class="projects-carousel__viewport" id="vx-projects-viewport" tabindex="0" role="region" aria-label="Mais projetos">
-          <div class="projects-carousel__track">
-
-            <article class="project-card project-card--carousel" aria-label="Projeto 1 de 4">
-              <a class="vx-project-shot" href="https://advmarceloneto-site.vercel.app/" target="_blank" rel="noopener" aria-label="Visitar o site de Marcelo Neto Advocacia">
-                <img src="assets/images/projects/marcelo-site.webp" srcset="assets/images/projects/marcelo-site-480.webp 480w, assets/images/projects/marcelo-site-800.webp 800w, assets/images/projects/marcelo-site.webp 1200w" sizes="(max-width: 660px) 88vw, (max-width: 850px) 80vw, (max-width: 1300px) 48vw, 620px" alt="Captura de tela do site de Marcelo Neto Advocacia" width="1200" height="750" data-project-image loading="lazy" decoding="async" draggable="false">
-              </a>
-              <div class="project-card__body">
-                <div class="project-card__meta"><span class="project-tag project-tag--blue">Website institucional</span><span class="project-tag">Direito Previdenciário</span></div>
-                <h3>Marcelo Neto Advocacia</h3>
-                <p class="project-card__desc body">O site apresenta a atuação previdenciária de Marcelo Neto e reúne informações sobre benefícios, documentos e atendimento.</p>
-                <div class="project-card__footer">
-                  <a href="https://advmarceloneto-site.vercel.app/" target="_blank" rel="noopener" class="project-card__link">Visitar o site</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="project-card project-card--carousel" aria-label="Projeto 2 de 4">
-              <a class="vx-project-shot" href="https://vanessaantunes.vercel.app/" target="_blank" rel="noopener" aria-label="Visitar o site de Dra. Vanessa Antunes">
-                <img src="assets/images/projects/vanessa-desktop.webp" srcset="assets/images/projects/vanessa-desktop-480.webp 480w, assets/images/projects/vanessa-desktop-800.webp 800w, assets/images/projects/vanessa-desktop.webp 1600w" sizes="(max-width: 660px) 88vw, (max-width: 850px) 80vw, (max-width: 1300px) 48vw, 620px" alt="Página inicial da Dra. Vanessa Antunes, com fundo verde e retrato de roupa preta" width="1600" height="797" data-project-image loading="lazy" decoding="async" draggable="false">
-              </a>
-              <div class="project-card__body">
-                <div class="project-card__meta"><span class="project-tag project-tag--blue">Website institucional</span><span class="project-tag">Advocacia Previdenciária</span></div>
-                <h3>Dra. Vanessa Antunes</h3>
-                <p class="project-card__desc body">Uma página que explica as áreas de atuação e encaminha quem procura orientação previdenciária para o atendimento direto.</p>
-                <div class="project-card__footer">
-                  <a href="https://vanessaantunes.vercel.app/" target="_blank" rel="noopener" class="project-card__link">Visitar o site</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="project-card project-card--carousel" aria-label="Projeto 3 de 4">
-              <a class="vx-project-shot" href="https://www.vitoriapamplona.com.br/" target="_blank" rel="noopener" aria-label="Visitar o site de Vitória Pamplona">
-                <img src="assets/images/projects/vitoria-desktop.webp" srcset="assets/images/projects/vitoria-desktop-480.webp 480w, assets/images/projects/vitoria-desktop-800.webp 800w, assets/images/projects/vitoria-desktop.webp 1200w" sizes="(max-width: 660px) 88vw, (max-width: 850px) 80vw, (max-width: 1300px) 48vw, 620px" alt="Captura de tela do site de Vitória Pamplona" width="1200" height="750" data-project-image loading="lazy" decoding="async" draggable="false">
-              </a>
-              <div class="project-card__body">
-                <div class="project-card__meta"><span class="project-tag project-tag--blue">Landing page</span><span class="project-tag">Beleza e nail design</span></div>
-                <h3>Vitória Pamplona</h3>
-                <p class="project-card__desc body">Serviços e trabalhos de nail design em uma página, com localização em São José e agendamento direto pelo WhatsApp.</p>
-                <div class="project-card__footer">
-                  <a href="https://www.vitoriapamplona.com.br/" target="_blank" rel="noopener" class="project-card__link">Visitar o site</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="project-card project-card--carousel" aria-label="Projeto 4 de 4">
-              <a class="vx-project-shot" href="https://cpvolei.vercel.app/" target="_blank" rel="noopener" aria-label="Visitar o site de Escola CP Vôlei">
-                <img src="assets/images/projects/cp-volei-site.webp" srcset="assets/images/projects/cp-volei-site-480.webp 480w, assets/images/projects/cp-volei-site-800.webp 800w, assets/images/projects/cp-volei-site.webp 1200w" sizes="(max-width: 660px) 88vw, (max-width: 850px) 80vw, (max-width: 1300px) 48vw, 620px" alt="Captura de tela do site de Escola CP Vôlei" width="1200" height="750" data-project-image loading="lazy" decoding="async" draggable="false">
-              </a>
-              <div class="project-card__body">
-                <div class="project-card__meta"><span class="project-tag project-tag--blue">Website institucional</span><span class="project-tag">Escola Esportiva</span></div>
-                <h3>Escola CP Vôlei</h3>
-                <p class="project-card__desc body">A página reúne as turmas da escola, informa onde acontecem os treinos e facilita a marcação de uma aula experimental.</p>
-                <div class="project-card__footer">
-                  <a href="https://cpvolei.vercel.app/" target="_blank" rel="noopener" class="project-card__link">Visitar o site</a>
-                </div>
-              </div>
-            </article>
-
-          </div>
-        </div>
-        <div class="projects-carousel__controls" role="group" aria-label="Controles de projetos" data-project-controls hidden>
-          <button type="button" class="carousel-control" data-project-prev aria-label="Projeto anterior" aria-controls="vx-projects-viewport">Anterior</button>
-          <div class="projects-carousel__status" aria-live="polite"><span data-project-current>01</span><span aria-hidden="true">/</span><span class="sr-only">de</span><span>04</span></div>
-          <button type="button" class="carousel-control" data-project-next aria-label="Próximo projeto" aria-controls="vx-projects-viewport">Próximo</button>
-        </div>
-        <div class="projects-carousel__hint small">Deslize para os lados ou escolha um projeto pelo nome.</div>
-      </div>
+      <a class="studio-brand" href="#topo" aria-label="VX Creative, início"><img src="assets/branding/vx-assinatura-clara.svg" width="909" height="264" alt=""></a>
+      <p lang="en">Your brand. Our digital vision.</p>
+      <a class="studio-text-link" href="https://www.instagram.com/vxcreative_/" data-instagram target="_blank" rel="noopener">Instagram</a>
     </div>
-  </section>
-
-  <!-- ============ SERVIÇOS ============ -->
-  <section class="section vx-services" id="servicos">
-    <div class="container">
-      <div class="vx-services__heading" data-reveal>
-        <div><span class="eyebrow">O que fazemos</span><h2>O digital da sua marca, <em>sem fórmulas prontas.</em></h2></div>
-        <p class="body-lg">Cada negócio tem uma identidade. Nossa missão é transformar essa identidade em experiências digitais que fazem sentido.</p>
-      </div>
-      <div class="vx-services__list" data-reveal-group>
-        <article class="vx-service" data-reveal>
-          <span class="vx-service__index">01</span>
-          <div class="vx-service__copy"><h3>Sites institucionais</h3><p>Uma presença digital que transmite profissionalismo e apresenta sua marca com clareza.</p></div>
-          <a href="https://wa.me/5591981601528?text=Ol%C3%A1!%20Conheci%20a%20VX%20Creative%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." data-whatsapp target="_blank" rel="noopener noreferrer" class="vx-service__action" aria-label="Conversar sobre um site — WhatsApp"><span>Conversar sobre um site</span></a>
-        </article>
-        <article class="vx-service" data-reveal>
-          <span class="vx-service__index">02</span>
-          <div class="vx-service__copy"><h3>Landing pages</h3><p>Páginas pensadas para apresentar uma oferta, concentrar a atenção e facilitar o contato.</p></div>
-          <a href="https://wa.me/5591981601528?text=Ol%C3%A1!%20Conheci%20a%20VX%20Creative%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." data-whatsapp target="_blank" rel="noopener noreferrer" class="vx-service__action" aria-label="Criar uma landing page — WhatsApp"><span>Criar uma landing page</span></a>
-        </article>
-        <article class="vx-service" data-reveal>
-          <span class="vx-service__index">03</span>
-          <div class="vx-service__copy"><h3>Portfólios profissionais</h3><p>Seu trabalho apresentado com personalidade, credibilidade e uma experiência memorável.</p></div>
-          <a href="https://wa.me/5591981601528?text=Ol%C3%A1!%20Conheci%20a%20VX%20Creative%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." data-whatsapp target="_blank" rel="noopener noreferrer" class="vx-service__action" aria-label="Apresentar meu trabalho — WhatsApp"><span>Apresentar meu trabalho</span></a>
-        </article>
-        <article class="vx-service" data-reveal>
-          <span class="vx-service__index">04</span>
-          <div class="vx-service__copy"><h3>Experiências personalizadas</h3><p>Design e desenvolvimento sob medida para ideias que pedem mais do que o convencional.</p></div>
-          <a href="https://wa.me/5591981601528?text=Ol%C3%A1!%20Conheci%20a%20VX%20Creative%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." data-whatsapp target="_blank" rel="noopener noreferrer" class="vx-service__action" aria-label="Falar sobre uma ideia — WhatsApp"><span>Falar sobre uma ideia</span></a>
-        </article>
-      </div>
-      <p class="vx-services__pricing"><a href="https://vxcreative-lp.vercel.app/#solucoes">Ver planos e investimento</a></p>
-    </div>
-  </section>
-
-  <!-- ============ PROCESSO ============ -->
-  <section class="section vx-process" id="processo">
-    <div class="container">
-      <div class="vx-process__intro" data-reveal>
-        <div><span class="eyebrow">Nosso processo</span><h2>Da primeira conversa <em>ao lançamento.</em></h2></div>
-        <p class="body-lg">Um caminho claro, colaborativo e pensado para levar a ideia até uma experiência digital pronta para o público.</p>
-      </div>
-      <div class="vx-process__steps" data-reveal-group>
-        <article class="vx-process__step" data-reveal><span>01 / Descoberta</span><h3>Entender primeiro.</h3><p>Conversamos sobre a marca, o público, os objetivos e o que o projeto precisa comunicar.</p></article>
-        <article class="vx-process__step" data-reveal><span>02 / Direção criativa</span><h3>Dar forma à ideia.</h3><p>Definimos a estrutura, a linguagem visual e os caminhos de navegação.</p></article>
-        <article class="vx-process__step" data-reveal><span>03 / Desenvolvimento</span><h3>Transformar em experiência.</h3><p>Construímos, adaptamos para diferentes telas e revisamos cada detalhe.</p></article>
-        <article class="vx-process__step" data-reveal><span>04 / Lançamento</span><h3>Colocar no mundo.</h3><p>Após revisão e aprovação, preparamos a publicação e a entrega do projeto.</p></article>
-      </div>
-      <div class="vx-process__footer" data-reveal><span>Tem um projeto em mente?</span><a href="https://wa.me/5591981601528?text=Ol%C3%A1!%20Conheci%20a%20VX%20Creative%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." data-whatsapp target="_blank" rel="noopener noreferrer" class="btn btn-primary">Vamos conversar</a></div>
-    </div>
-  </section>
-
-  <!-- ============ SOBRE A VX CREATIVE ============ -->
-  <section class="section vx-about" id="sobre">
-    <div class="container">
-      <div class="vx-about__heading" data-reveal>
-        <span class="eyebrow">Quem somos</span>
-        <h2>Ideias merecem uma <em>presença à altura.</em></h2>
-      </div>
-      <div class="vx-about__grid">
-        <div class="vx-about__visual" data-reveal>
-          <div class="vx-about__photo">
-            <img decoding="async" src="assets/images/profile/victor-pamplona-fundador-vx-creative.jpg" alt="Victor Pamplona, fundador da VX Creative" width="960" height="1200" loading="lazy">
-          </div>
-          <div class="vx-about__image-note"><span>VX CREATIVE</span><span>Design &amp; Development</span></div>
-        </div>
-        <div class="vx-about__content" data-reveal>
-          <span class="vx-about__kicker">Independente por essência. Criativa por escolha.</span>
-          <p class="vx-about__statement">A VX Creative nasceu da vontade de criar experiências digitais que <strong>combinam identidade, estratégia e tecnologia.</strong></p>
-          <p>Trabalhamos com empresas e profissionais que valorizam uma presença digital própria. Do conceito à implementação, cada decisão é feita para comunicar com clareza e personalidade.</p>
-          <div class="vx-about__founder"><span class="vx-about__founder-line" aria-hidden="true"></span><div><strong>Victor Pamplona</strong><span>Fundador · Design e desenvolvimento web</span></div></div>
-          <p>O atendimento é direto com o fundador, que acompanha o planejamento, a criação e o desenvolvimento de cada projeto.</p>
-          <a href="https://www.instagram.com/vxcreative_/" data-instagram target="_blank" rel="noopener noreferrer" class="vx-about__link">Conheça a VX Creative no Instagram</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FAQ ============ -->
-  <section class="section vx-faq" id="faq">
-    <div class="container vx-faq__layout">
-      <div class="vx-faq__intro" data-reveal>
-        <span class="eyebrow">Perguntas frequentes</span>
-        <h2>O que você precisa <em>saber.</em></h2>
-        <p>Respondemos às dúvidas mais comuns sobre nosso processo. Se ainda tiver alguma pergunta, estamos a uma conversa de distância.</p>
-        <a href="#contato" class="vx-faq__contact">Falar com a VX Creative</a>
-      </div>
-      <div class="faq__list vx-faq__list" data-reveal>
-        <div class="faq-item">
-          <h3 class="vx-faq__question-heading"><button type="button" class="faq-item__q" id="vx-faq-question-1" aria-expanded="false" aria-controls="vx-faq-answer-1"><span class="vx-faq__num" aria-hidden="true">01</span><span class="vx-faq__question">Como funciona a criação de um site?</span><svg class="faq-item__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round="round"><path d="M12 5v14M5 12h14"/></svg></button></h3>
-          <div class="faq-item__a" id="vx-faq-answer-1" role="region" aria-labelledby="vx-faq-question-1" inert><p class="body">Começamos entendendo sua marca, seu público e seus objetivos. Depois definimos a direção visual, desenvolvemos, revisamos juntos e preparamos o lançamento.</p></div>
-        </div>
-        <div class="faq-item">
-          <h3 class="vx-faq__question-heading"><button type="button" class="faq-item__q" id="vx-faq-question-2" aria-expanded="false" aria-controls="vx-faq-answer-2"><span class="vx-faq__num" aria-hidden="true">02</span><span class="vx-faq__question">Quanto custa desenvolver um projeto?</span><svg class="faq-item__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round="round"><path d="M12 5v14M5 12h14"/></svg></button></h3>
-          <div class="faq-item__a" id="vx-faq-answer-2" role="region" aria-labelledby="vx-faq-question-2" inert><p class="body">O investimento varia conforme o escopo, número de páginas e funcionalidades. Após uma conversa inicial, apresentamos uma proposta adequada ao que sua marca precisa.</p></div>
-        </div>
-        <div class="faq-item">
-          <h3 class="vx-faq__question-heading"><button type="button" class="faq-item__q" id="vx-faq-question-3" aria-expanded="false" aria-controls="vx-faq-answer-3"><span class="vx-faq__num" aria-hidden="true">03</span><span class="vx-faq__question">Quanto tempo leva para ficar pronto?</span><svg class="faq-item__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round="round"><path d="M12 5v14M5 12h14"/></svg></button></h3>
-          <div class="faq-item__a" id="vx-faq-answer-3" role="region" aria-labelledby="vx-faq-question-3" inert><p class="body">O prazo depende da complexidade e da disponibilidade dos conteúdos e aprovações. Um cronograma é alinhado antes do início do desenvolvimento.</p></div>
-        </div>
-        <div class="faq-item">
-          <h3 class="vx-faq__question-heading"><button type="button" class="faq-item__q" id="vx-faq-question-4" aria-expanded="false" aria-controls="vx-faq-answer-4"><span class="vx-faq__num" aria-hidden="true">04</span><span class="vx-faq__question">Preciso ter todos os materiais prontos?</span><svg class="faq-item__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round="round"><path d="M12 5v14M5 12h14"/></svg></button></h3>
-          <div class="faq-item__a" id="vx-faq-answer-4" role="region" aria-labelledby="vx-faq-question-4" inert><p class="body">Não. Podemos começar com o que você já tem e identificar juntos os textos, imagens e informações necessários para cada etapa.</p></div>
-        </div>
-        <div class="faq-item">
-          <h3 class="vx-faq__question-heading"><button type="button" class="faq-item__q" id="vx-faq-question-5" aria-expanded="false" aria-controls="vx-faq-answer-5"><span class="vx-faq__num" aria-hidden="true">05</span><span class="vx-faq__question">O site funciona bem no celular e no Google?</span><svg class="faq-item__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round="round"><path d="M12 5v14M5 12h14"/></svg></button></h3>
-          <div class="faq-item__a" id="vx-faq-answer-5" role="region" aria-labelledby="vx-faq-question-5" inert><p class="body">Criamos interfaces responsivas e aplicamos boas práticas técnicas de SEO e performance. A indexação e o posicionamento no Google dependem também de fatores externos.</p></div>
-        </div>
-        <div class="faq-item">
-          <h3 class="vx-faq__question-heading"><button type="button" class="faq-item__q" id="vx-faq-question-6" aria-expanded="false" aria-controls="vx-faq-answer-6"><span class="vx-faq__num" aria-hidden="true">06</span><span class="vx-faq__question">Vocês oferecem ajustes após a entrega?</span><svg class="faq-item__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round="round"><path d="M12 5v14M5 12h14"/></svg></button></h3>
-          <div class="faq-item__a" id="vx-faq-answer-6" role="region" aria-labelledby="vx-faq-question-6" inert><p class="body">Revisões fazem parte do processo de desenvolvimento. Necessidades posteriores de manutenção ou evolução podem ser combinadas conforme o projeto.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CTA FINAL ============ -->
-  <section class="cta-final vx-final" id="contato">
-    <div class="container vx-final__inner" data-reveal>
-      <div class="vx-final__top"><span class="eyebrow">Seu próximo projeto</span></div>
-      <h2>Vamos conversar <em>sobre seu projeto?</em></h2>
-      <div class="vx-final__bottom">
-        <p>Conte o que você tem em mente. Vamos entender seu negócio e descobrir juntos o melhor caminho para sua presença digital.</p>
-        <div class="vx-final__actions">
-          <a href="https://wa.me/5591981601528?text=Ol%C3%A1!%20Conheci%20a%20VX%20Creative%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." data-whatsapp target="_blank" rel="noopener noreferrer" class="btn btn-primary">Iniciar uma conversa</a>
-          <a href="https://www.instagram.com/vxcreative_/" data-instagram target="_blank" rel="noopener noreferrer" class="vx-final__instagram">Acompanhar no Instagram</a>
-        </div>
-      </div>
-      <div class="vx-final__signature" lang="en">Your brand. Our digital vision.</div>
-    </div>
-  </section>
-
-</main>
-
-<a class="wa-float" href="https://wa.me/5591981601528?text=Ol%C3%A1!%20Conheci%20a%20VX%20Creative%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." data-whatsapp target="_blank" rel="noopener noreferrer" aria-label="Conversar com a VX Creative no WhatsApp">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-    <path d="M20.8 11.8a8.8 8.8 0 0 1-12.9 7.8l-4.7 1.2 1.2-4.6a8.8 8.8 0 1 1 16.4-4.4Z"/>
-    <path fill="currentColor" stroke="none" d="M8.5 7.4c-.5 0-1.2.8-1.2 1.8 0 2 2 4.5 4.6 5.9 1.4.8 3.5 1.1 4.3-.1.3-.5.4-1 .2-1.2-.2-.2-1.8-1-2.1-1-.3-.1-.6.5-1 1-.2.2-.4.2-.7.1a7.5 7.5 0 0 1-3-2.7c-.2-.3 0-.5.2-.7.2-.3.5-.5.4-.8L9.3 7.6c-.1-.2-.5-.2-.8-.2Z"/>
-  </svg>
-</a>
-
-<!-- ============ RODAPÉ ============ -->
-<footer class="footer">
-  <div class="container">
-    <div class="footer__top">
-      <div>
-        <a href="#topo" class="footer__logo" aria-label="VX Creative, início">
-          <img decoding="async" src="assets/branding/monograma-vx.svg" alt="" width="48" height="22"><span>VX <strong>Creative</strong></span>
-        </a>
-        <p class="footer__desc small">Desenvolvimento Web &amp; Experiências Digitais.</p>
-      </div>
-      <div class="footer__col">
-        <h4>Navegação</h4>
-        <a href="#topo">Início</a>
-        <a href="#projetos">Projetos</a>
-        <a href="#servicos">Serviços</a>
-        <a href="#processo">Processo</a>
-        <a href="#sobre">Sobre</a>
-        <a href="#faq">FAQ</a>
-      </div>
-      <div class="footer__col">
-        <h4>Contato</h4>
-        <a href="https://wa.me/5591981601528?text=Ol%C3%A1!%20Conheci%20a%20VX%20Creative%20pelo%20site%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto." data-whatsapp>WhatsApp (91) 98160-1528</a>
-        <a href="https://www.instagram.com/vxcreative_/" data-instagram>Instagram</a>
-        <a href="mailto:victorpamplona6@gmail.com" data-email>E-mail</a>
-      </div>
-    </div>
-    <div class="footer__bottom">
-      <span class="small">© 2026 VX Creative. Todos os direitos reservados.</span>
-      <div class="footer__socials">
-        <a href="https://www.instagram.com/vxcreative_/" data-instagram aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><path d="M17.5 6.5h.01"/></svg></a>
-        <a href="mailto:victorpamplona6@gmail.com" data-email aria-label="E-mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></a>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<script src="assets/js/script.js" defer></script>
-<script src="assets/js/portfolio.js" defer></script>
+  </footer>
+  <script src="assets/js/script.js" defer></script>
+  <script type="module" src="assets/js/studio-world.js"></script>
 </body>
 </html>
