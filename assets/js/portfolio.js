@@ -1,16 +1,21 @@
 const motionReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const shaderCanvas = document.querySelector('[data-vx-hero-shader]');
 
-if (shaderCanvas && !motionReduced.matches) {
+if (shaderCanvas) {
+  const wideHero = window.matchMedia('(min-width: 661px)');
+  let shaderRequested = false;
   const startShader = () => {
-    if (motionReduced.matches) return;
+    if (!wideHero.matches || motionReduced.matches || shaderRequested) return;
+    shaderRequested = true;
     import('./portfolio-shader.js')
-      .then(({ mountHeroShader }) => mountHeroShader(shaderCanvas, motionReduced))
+      .then(({ mountHeroShader }) => mountHeroShader(shaderCanvas, motionReduced, wideHero))
       .catch(() => { /* The CSS surface also works on its own. */ });
   };
 
   if ('requestIdleCallback' in window) window.requestIdleCallback(startShader, { timeout: 1000 });
   else window.setTimeout(startShader, 180);
+  wideHero.addEventListener('change', startShader);
+  motionReduced.addEventListener('change', startShader);
 }
 
 if ('IntersectionObserver' in window && !motionReduced.matches) {
@@ -25,22 +30,11 @@ if ('IntersectionObserver' in window && !motionReduced.matches) {
   document.querySelectorAll('[data-vx-enter]').forEach(element => observer.observe(element));
 }
 
-/* Antecipe as capturas antes da entrada na tela, inclusive as vizinhas do carrossel. */
-function prepareProjectImage(image) {
-  if (image.complete && image.naturalWidth) return;
-
-  image.classList.add('vx-project-image-pending');
+/* Carregue as primeiras capturas perto da tela sem esconder as imagens durante a decodificação. */
+function prepareProjectImage(image, prioritize = false) {
+  if (!image || (image.complete && image.naturalWidth)) return;
+  if (prioritize) image.fetchPriority = 'high';
   image.loading = 'eager';
-
-  const settle = () => image.classList.remove('vx-project-image-pending');
-  if (typeof image.decode === 'function') {
-    image.decode().then(settle, settle);
-  } else if (image.complete) {
-    settle();
-  } else {
-    image.addEventListener('load', settle, { once: true });
-    image.addEventListener('error', settle, { once: true });
-  }
 }
 
 const projectMedia = document.querySelectorAll('.vx-case .vx-project-shot, [data-projects-carousel]');
@@ -48,12 +42,22 @@ if ('IntersectionObserver' in window) {
   const preloader = new IntersectionObserver(entries => {
     for (const { isIntersecting, target } of entries) {
       if (!isIntersecting) continue;
-      target.querySelectorAll('img[data-project-image]').forEach(prepareProjectImage);
+      const images = [...target.querySelectorAll('img[data-project-image]')];
+      images.slice(0, 2).forEach(image => prepareProjectImage(image));
       preloader.unobserve(target);
     }
-  }, { rootMargin: '900px 0px' });
+  }, { rootMargin: '600px 0px' });
 
   projectMedia.forEach(target => preloader.observe(target));
+
+  const quickContact = document.querySelector('.wa-float');
+  const projectsSection = document.querySelector('#mais-projetos');
+  if (quickContact && projectsSection) {
+    const contactVisibility = new IntersectionObserver(([entry]) => {
+      quickContact.hidden = entry.isIntersecting;
+    });
+    contactVisibility.observe(projectsSection);
+  }
 }
 
 /* Preserve o swipe nativo e sincronize a seleção com botões e teclado. */
@@ -61,6 +65,7 @@ const carousel = document.querySelector('[data-projects-carousel]');
 if (carousel) {
   const viewport = carousel.querySelector('.projects-carousel__viewport');
   const slides = [...carousel.querySelectorAll('.project-card--carousel')];
+  const slideImages = slides.map(slide => slide.querySelector('img[data-project-image]'));
   const picker = carousel.querySelector('[data-project-picker]');
   const choices = [...picker.querySelectorAll('[data-project-jump]')];
   const controls = carousel.querySelector('[data-project-controls]');
@@ -75,6 +80,11 @@ if (carousel) {
 
   function select(index) {
     if (index === selected) return;
+    if (selected !== -1) {
+      const direction = index > selected ? 1 : -1;
+      prepareProjectImage(slideImages[index], true);
+      prepareProjectImage(slideImages[index + direction]);
+    }
     slides[selected]?.removeAttribute('data-project-active');
     choices[selected]?.removeAttribute('aria-current');
     selected = index;
