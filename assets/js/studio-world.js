@@ -88,6 +88,18 @@ function mountStudioWorld(section) {
     face([[x, y + height, z], [x + width, y + height, z], [x + width, y, z], [x, y, z]], null, image);
   }
 
+  function studioMark(x, y, z, width) {
+    const outlines = [
+      [[214, 204], [402, 0], [482, 0], [294, 204]],
+      [[249, 0], [282, 0], [296, 3], [308, 14], [460, 204], [385, 204], [271, 58], [236, 18]],
+      [[0, 0], [78, 0], [157, 105], [232, 8], [241, 2], [249, 0], [282, 0], [296, 3], [308, 14], [157, 204]],
+    ];
+    const scale = width / 482;
+    for (const outline of outlines) {
+      face(outline.map(([u, v]) => [x + u * scale, y + (204 - v) * scale, z]), palette.paper);
+    }
+  }
+
   const stone = [palette.stone, palette.wall, palette.beam, palette.sand];
   const sandstone = [palette.sand, palette.beam, palette.stone, palette.paper];
   const darkStone = [palette.beam, palette.dark, palette.wall, palette.edge];
@@ -114,7 +126,7 @@ function mountStudioWorld(section) {
 
   box(-3.82, 0, 6.3, 2.96, .34, 1.05, darkStone);
   box(-3.56, .34, 6.47, 2.48, 2.39, .24, [palette.dark, palette.rail, palette.beam, palette.edge]);
-  poster(-3.24, 1.02, 6.38, 1.84, .90, 'assets/branding/vx-monograma-mono-branco.svg');
+  studioMark(-3.29, 1.09, 6.27, 1.94);
   box(-.83, 0, 6.48, .13, 3.02, .19, [palette.accent, '#172975', palette.accent, '#7188de']);
   box(2.13, 0, 7.68, 1.6, .72, .58, sandstone);
   box(2.72, .72, 7.65, .14, 1.65, .14, stone);
@@ -262,7 +274,7 @@ function mountStudioWorld(section) {
     if (grain) {
       context.save();
       context.globalCompositeOperation = 'soft-light';
-      context.globalAlpha = .24;
+      context.globalAlpha = .16;
       context.fillStyle = grain;
       context.fillRect(0, 0, size.width, size.height);
       context.restore();
