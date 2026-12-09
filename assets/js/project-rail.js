@@ -11,7 +11,7 @@ function mountProjectRail(viewport) {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const quickContact = document.querySelector('.studio-quick-contact');
   const buffer = 2;
-  let active = 0;
+  let active = -1;
   let requested = null;
   let settleTimer = 0;
 
@@ -62,9 +62,12 @@ function mountProjectRail(viewport) {
   }
 
   function updateCount(index) {
-    if (index === active && count.textContent === `${index + 1} de ${cards.length}`) return;
+    if (index === active) return;
     active = index;
     count.textContent = `${index + 1} de ${cards.length}`;
+    slides.forEach((slide, position) => {
+      slide.toggleAttribute('data-project-active', logical(position) === index);
+    });
   }
 
   function settle() {
@@ -129,6 +132,7 @@ function mountProjectRail(viewport) {
     contactObserver.observe(section);
   }
 
+  updateCount(0);
   center(buffer);
   controls.hidden = false;
 }

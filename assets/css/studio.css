@@ -382,6 +382,7 @@
   scroll-snap-align: center;
 }
 .studio-project-list[data-ready] > article[data-duplicate] { pointer-events: none; }
+.studio-project-list[data-ready] > article:not([data-project-active], :focus-within) > :not(.studio-media) { opacity: 0; }
 .studio-project-controls {
   display: flex;
   align-items: center;
