@@ -593,7 +593,8 @@
 
 @media (max-width: 610px) {
   .studio-project-list { grid-template-columns: minmax(0, 1fr); }
-  .studio-project-list[data-ready] > article { flex-basis: 73%; }
+  .studio-project-list[data-ready] { margin-inline: calc(-1 * var(--studio-gutter)); }
+  .studio-project-list[data-ready] > article { flex-basis: 66%; }
   .studio-footer p { flex: 1 0 100%; order: 1; }
 }
 
