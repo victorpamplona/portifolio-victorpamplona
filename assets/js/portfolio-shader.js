@@ -90,10 +90,10 @@ function compileShader(gl, type, source) {
   return null;
 }
 
-export function mountHeroShader(canvas, motionReduced) {
+export function mountHeroShader(canvas, motionReduced, wideHero) {
   const host = canvas.parentElement;
   const interactionSurface = host?.parentElement ?? host;
-  if (motionReduced.matches || !host || !('IntersectionObserver' in window)) return;
+  if (!host || !('IntersectionObserver' in window)) return;
 
   const gl = canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: false, powerPreference: 'low-power' });
   if (!gl) return;
@@ -183,7 +183,7 @@ export function mountHeroShader(canvas, motionReduced) {
   }
 
   function syncPlayback() {
-    const canPlay = visible && !document.hidden && !motionReduced.matches;
+    const canPlay = visible && wideHero.matches && !document.hidden && !motionReduced.matches;
     if (canPlay && !frame) {
       resize();
       lastFrame = performance.now();
@@ -193,7 +193,7 @@ export function mountHeroShader(canvas, motionReduced) {
       cancelAnimationFrame(frame);
       frame = 0;
     }
-    if (motionReduced.matches) canvas.classList.remove('is-ready');
+    if (!wideHero.matches || motionReduced.matches) canvas.classList.remove('is-ready');
   }
 
   const visibility = new IntersectionObserver(([entry]) => {
@@ -208,6 +208,7 @@ export function mountHeroShader(canvas, motionReduced) {
 
   document.addEventListener('visibilitychange', syncPlayback, { signal });
   motionReduced.addEventListener('change', syncPlayback, { signal });
+  wideHero.addEventListener('change', syncPlayback, { signal });
 
   if (finePointer) {
     interactionSurface.addEventListener('pointermove', (event) => {

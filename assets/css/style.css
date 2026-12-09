@@ -449,7 +449,7 @@ h3, .h3{
 .project-card--carousel:hover{ border-color:var(--border-active); transform:translateY(-3px); }
 .project-card__body{ padding:40px; display:flex; flex-direction:column; position:relative; z-index:3; pointer-events:auto; }
 .project-card__meta{ display:flex; align-items:center; gap:10px; margin-bottom:16px; flex-wrap:wrap; }
-.project-tag{ font:600 11px var(--font-display); letter-spacing:.08em; text-transform:uppercase; color:var(--text-tertiary); background:var(--bg-secondary); border:1px solid var(--border); padding:5px 10px; border-radius:6px; }
+.project-tag{ font:600 12px var(--font-body); color:var(--text-secondary); background:var(--bg-secondary); border:1px solid var(--border); padding:5px 10px; border-radius:6px; }
 .project-tag--blue{ color:var(--blue); border-color:rgba(91,140,255,.25); background:rgba(91,140,255,.08); }
 .project-card__desc{ margin:16px 0 14px; }
 .project-card__support{ margin-bottom:20px; color:var(--text-secondary); }
@@ -726,6 +726,7 @@ h3, .h3{
   transition: transform .25s var(--ease), background-color .25s var(--ease);
 }
 .wa-float:hover{ background: var(--blue-hover); transform: translateY(-3px); }
+.wa-float:focus-visible{ outline: 2px solid var(--title); outline-offset: 4px; }
 .wa-float svg{ width:20px; height:20px; }
 @media (max-width: 640px){
   .wa-float span{ display:none; }
