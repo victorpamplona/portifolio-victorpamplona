@@ -56,6 +56,7 @@
 
 .vx-studio .navbar,
 .vx-studio .navbar.is-scrolled {
+  height: var(--studio-header);
   background: var(--studio-paper);
   border-bottom: 1px solid var(--studio-rule);
   backdrop-filter: none;
@@ -224,7 +225,7 @@
   letter-spacing: -.034em;
   text-wrap: initial;
 }
-.journey-intro h1 em { display: block; font-weight: inherit; }
+.journey-intro h1 em { display: block; font-size: .84em; font-weight: inherit; line-height: 1; }
 .journey-intro__lede {
   max-width: 37ch;
   margin-bottom: 25px;
@@ -504,7 +505,7 @@
   .world-frame { height: var(--studio-stage); }
   .studio-home :is(#direcao, #entrega) { scroll-margin-top: calc(var(--studio-header) + var(--studio-stage) + 64px); }
   .journey-chapter { min-height: 0; padding-block: 43px; }
-  .journey-chapter:first-of-type { margin-top: 12px; }
+  .world-stage + .journey-chapter { margin-top: 12px; }
   .studio-section-intro { align-items: start; flex-direction: column; gap: 13px; }
   .studio-feature, .studio-feature--reverse { grid-template-columns: minmax(0, 1fr); }
   .studio-feature--reverse :is(.studio-media, .studio-feature__copy) { grid-column: auto; grid-row: auto; }

@@ -6,15 +6,25 @@ function mountStudioWorld(section) {
   const context = canvas.getContext('2d', { alpha: false });
   const steps = [...section.querySelectorAll('[data-scene-step]')];
   const links = [...section.querySelectorAll('.world-nav a')];
+  const sceneNav = section.querySelector('.world-nav');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const quickContact = document.querySelector('.studio-quick-contact');
   const projectList = document.querySelector('#mais-projetos');
 
   if (quickContact && projectList && 'IntersectionObserver' in window) {
+    let overProjects = false;
+    let overSceneNav = false;
+    const syncShortcut = () => { quickContact.hidden = overProjects || overSceneNav; };
     const contactObserver = new IntersectionObserver(([entry]) => {
-      quickContact.hidden = entry.isIntersecting;
+      overProjects = entry.isIntersecting;
+      syncShortcut();
     });
+    const sceneNavObserver = new IntersectionObserver(([entry]) => {
+      overSceneNav = entry.isIntersecting;
+      syncShortcut();
+    }, { rootMargin: '-78% 0px 0px' });
     contactObserver.observe(projectList);
+    sceneNavObserver.observe(sceneNav);
   }
   if (!context) return;
 
@@ -24,11 +34,12 @@ function mountStudioWorld(section) {
     shadow: '#26231d', rail: '#665b4a', accent: '#2447ba', brass: '#aa987a',
   };
   const path = [
-    { x: -.58, y: 1.66, z: -1.6, yaw: -.06, pitch: .07 },
+    { x: -.71, y: 1.69, z: -.42, yaw: -.09, pitch: .042 },
     { x: .98, y: 1.72, z: 8.9, yaw: .09, pitch: .045 },
     { x: -.54, y: 1.75, z: 19.8, yaw: -.04, pitch: .05 },
   ];
   const geometry = [];
+  const grain = makeGrain();
   let size = { width: 0, height: 0, pixelRatio: 1 };
   let markers = [];
   let currentScene = -1;
@@ -52,6 +63,23 @@ function mountStudioWorld(section) {
     face([[x, height, z], [x + width, height, z], [x + width, height, z + depth], [x, height, z + depth]], color);
   }
 
+  function makeGrain() {
+    const tile = document.createElement('canvas');
+    tile.width = tile.height = 96;
+    const texture = tile.getContext('2d');
+    if (!texture) return null;
+    const pixels = texture.createImageData(tile.width, tile.height);
+    let seed = 19;
+    for (let index = 0; index < pixels.data.length; index += 4) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const value = 87 + (seed >>> 25);
+      pixels.data[index] = pixels.data[index + 1] = pixels.data[index + 2] = value;
+      pixels.data[index + 3] = 255;
+    }
+    texture.putImageData(pixels, 0, 0);
+    return context.createPattern(tile, 'repeat');
+  }
+
   function poster(x, y, z, width, height, source) {
     const image = new Image();
     image.decoding = 'async';
@@ -70,19 +98,23 @@ function mountStudioWorld(section) {
     ground(4.3, z, .025, 1.99, palette.rail, .01);
     ground(-1.63, z, .012, 1.99, palette.rail, .01);
     ground(1.63, z, .012, 1.99, palette.rail, .01);
+    ground(-5.1, z + .015, 10.2, .014, palette.rail, .01);
   }
 
-  for (const z of [4, 11.8, 19.6, 27.4, 35.2]) {
+  for (const z of [4.7, 11.8, 19.6, 27.4, 35.2]) {
     box(-4.8, 0, z, .64, 4.3, .9, stone);
     box(4.16, 0, z, .64, 4.3, .9, darkStone);
     box(-4.8, 4.12, z, 9.6, .46, .9, darkStone);
     box(-3.77, 3.86, z + .16, 7.54, .09, .16, sandstone);
     ground(-4.8, z + .9, 9.6, 1.35, palette.shadow, .016);
+    ground(-3.1, z + 2.27, 3.16, 2.3, '#544b3d', .013);
+    box(-5.05, .02, z + 1.15, .25, 3.63, 5.66, darkStone);
+    box(4.83, .02, z + 1.15, .23, 3.63, 5.66, darkStone);
   }
 
   box(-3.82, 0, 6.3, 2.96, .34, 1.05, darkStone);
   box(-3.56, .34, 6.47, 2.48, 2.39, .24, [palette.dark, palette.rail, palette.beam, palette.edge]);
-  poster(-3.24, 1.02, 6.45, 1.84, .90, 'assets/branding/vx-monograma-mono-branco.svg');
+  poster(-3.24, 1.02, 6.38, 1.84, .90, 'assets/branding/vx-monograma-mono-branco.svg');
   box(-.83, 0, 6.48, .13, 3.02, .19, [palette.accent, '#172975', palette.accent, '#7188de']);
   box(2.13, 0, 7.68, 1.6, .72, .58, sandstone);
   box(2.72, .72, 7.65, .14, 1.65, .14, stone);
@@ -178,7 +210,7 @@ function mountStudioWorld(section) {
       cosYaw: Math.cos(camera.yaw), sinYaw: Math.sin(camera.yaw),
       cosPitch: Math.cos(camera.pitch), sinPitch: Math.sin(camera.pitch),
     });
-    const lens = Math.max(size.width * .71, size.height * .60);
+    const lens = Math.max(size.width * .76, size.height * .65);
     context.setTransform(size.pixelRatio, 0, 0, size.pixelRatio, 0, 0);
     const background = context.createLinearGradient(0, 0, 0, size.height);
     background.addColorStop(0, palette.dark);
@@ -220,6 +252,21 @@ function mountStudioWorld(section) {
     falloff.addColorStop(1, '#17130c66');
     context.fillStyle = falloff;
     context.fillRect(0, 0, size.width, size.height);
+    const ceilingLight = context.createRadialGradient(
+      size.width * .3, 0, 0, size.width * .3, 0, size.height * .8,
+    );
+    ceilingLight.addColorStop(0, '#eec79629');
+    ceilingLight.addColorStop(1, '#eec79600');
+    context.fillStyle = ceilingLight;
+    context.fillRect(0, 0, size.width, size.height);
+    if (grain) {
+      context.save();
+      context.globalCompositeOperation = 'soft-light';
+      context.globalAlpha = .24;
+      context.fillStyle = grain;
+      context.fillRect(0, 0, size.width, size.height);
+      context.restore();
+    }
     canvas.setAttribute('data-painted', '');
   }
 
