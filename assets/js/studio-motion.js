@@ -3,14 +3,20 @@ const motionPreference = '(prefers-reduced-motion: no-preference)';
 const motion = window.matchMedia(motionPreference);
 const cdn = 'https://cdn.jsdelivr.net/npm/';
 
+const pendingScripts = new Map();
+
 function loadScript(path) {
-  return new Promise((resolve, reject) => {
+  if (pendingScripts.has(path)) return pendingScripts.get(path);
+
+  const pending = new Promise((resolve, reject) => {
     const script = document.createElement('script');
     script.src = cdn + path;
     script.addEventListener('load', resolve, { once: true });
     script.addEventListener('error', reject, { once: true });
     document.head.append(script);
   });
+  pendingScripts.set(path, pending);
+  return pending;
 }
 
 async function playHeroIntro(heading) {
