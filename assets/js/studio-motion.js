@@ -74,7 +74,50 @@ async function playHeroIntro(heading) {
 }
 
 const heading = document.querySelector('.studio-hero h1[data-hero-intro]');
+
 if (heading) playHeroIntro(heading);
+
+async function setupProcessTimeline() {
+  const timeline = document.querySelector('[data-process-timeline]');
+  if (!timeline || !motion.matches) return;
+
+  try {
+    if (!window.gsap) await loadScript('gsap@3.15.1/dist/gsap.min.js');
+    if (!window.ScrollTrigger) await loadScript('gsap@3.15.1/dist/ScrollTrigger.min.js');
+    if (!window.gsap || !window.ScrollTrigger) return;
+
+    const { gsap, ScrollTrigger } = window;
+    gsap.registerPlugin(ScrollTrigger);
+    timeline.dataset.processMotion = '';
+
+    gsap.to(timeline.querySelector('.progresso'), {
+      scaleY: 1,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: timeline,
+        start: 'top 62%',
+        end: 'bottom 62%',
+        scrub: 0.5,
+      },
+    });
+
+    timeline.querySelectorAll('.passo').forEach(passo => {
+      ScrollTrigger.create({
+        trigger: passo,
+        start: 'top 64%',
+        end: 'max',
+        toggleClass: { targets: passo, className: 'ativo' },
+      });
+    });
+
+    ScrollTrigger.refresh();
+  } catch {
+    // Sem a biblioteca, a linha e todas as etapas permanecem visíveis.
+    timeline.removeAttribute('data-process-motion');
+  }
+}
+
+setupProcessTimeline();
 
 let lenis;
 let lenisLoad;
