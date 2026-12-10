@@ -291,7 +291,10 @@ html:has(.vx-studio) {
 .studio-hero__copy { max-width: min(65%, 760px); }
 .studio-hero h1 {
   margin-block: 24px 26px;
-  font: 400 clamp(4.5rem, 7.4vw, 7.3rem)/.89 var(--studio-serif);
+  font-family: 'Satoshi', var(--studio-sans, 'DM Sans'), sans-serif;
+  font-size: clamp(4.5rem, 7.4vw, 7.3rem);
+  font-weight: 900;
+  line-height: .89;
   letter-spacing: -.034em;
   text-wrap: initial;
   overflow-wrap: break-word;
