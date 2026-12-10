@@ -4,8 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script>
-    document.documentElement.classList.add('js');
-    window.setTimeout(() => document.documentElement.classList.add('pronto'), 1500);
+    (() => {
+      const root = document.documentElement;
+      root.classList.add('js');
+      window.setTimeout(() => root.classList.add('pronto'), 1500);
+
+      if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+      if (location.hash && location.hash !== '#topo') return;
+      try {
+        if (sessionStorage.getItem('vx-opening-seen')) return;
+        sessionStorage.setItem('vx-opening-seen', '1');
+      } catch {
+        return;
+      }
+
+      root.classList.add('vx-opening');
+      window.setTimeout(() => {
+        root.classList.add('vx-opening-reveal');
+        window.dispatchEvent(new Event('vx:opening-reveal'));
+      }, 1050);
+      window.setTimeout(() => document.getElementById('studio-opening')?.remove(), 1480);
+    })();
   </script>
   <title>VX Creative | Estúdio de design e desenvolvimento web</title>
   <meta name="description" content="Estúdio independente de design e desenvolvimento web. Criamos sites, landing pages e portfólios sob medida, da direção visual à publicação.">
@@ -30,11 +49,31 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[
     {"@type":"Organization","@id":"https://vxcreative.vercel.app/#organization","name":"VX Creative","url":"https://vxcreative.vercel.app/","logo":"https://vxcreative.vercel.app/assets/branding/monograma-vx.svg","telephone":"+55-91-98160-1528","sameAs":["https://www.instagram.com/vxcreative_/"]},
-    {"@type":"WebSite","@id":"https://vxcreative.vercel.app/#website","name":"VX Creative","url":"https://vxcreative.vercel.app/","publisher":{"@id":"https://vxcreative.vercel.app/#organization"}}
+    {"@type":"WebSite","@id":"https://vxcreative.vercel.app/#website","name":"VX Creative","url":"https://vxcreative.vercel.app/","publisher":{"@id":"https://vxcreative.vercel.app/#organization"}},
+    {"@type":"FAQPage","@id":"https://vxcreative.vercel.app/#faq","mainEntity":[
+      {"@type":"Question","name":"Como funciona a criação de um site?","acceptedAnswer":{"@type":"Answer","text":"Começamos entendendo sua marca, seu público e seus objetivos. Depois definimos a direção visual, desenvolvemos, revisamos juntos e preparamos o lançamento."}},
+      {"@type":"Question","name":"Quanto custa desenvolver um projeto?","acceptedAnswer":{"@type":"Answer","text":"O investimento depende do escopo, do número de páginas e das funcionalidades. Depois da conversa inicial, enviamos uma proposta."}},
+      {"@type":"Question","name":"Qual é o prazo?","acceptedAnswer":{"@type":"Answer","text":"O cronograma é definido antes do desenvolvimento e depende da complexidade do projeto e da disponibilidade de conteúdo e aprovações."}},
+      {"@type":"Question","name":"Preciso ter todos os materiais prontos?","acceptedAnswer":{"@type":"Answer","text":"Podemos começar pelo que você já tem e identificar juntos os textos, imagens e informações necessários para cada etapa."}},
+      {"@type":"Question","name":"O site funciona bem no celular e no Google?","acceptedAnswer":{"@type":"Answer","text":"Criamos interfaces responsivas e aplicamos boas práticas técnicas de SEO e desempenho. A indexação e o posicionamento também dependem de fatores externos."}},
+      {"@type":"Question","name":"Vocês oferecem ajustes após a entrega?","acceptedAnswer":{"@type":"Answer","text":"Revisões fazem parte do desenvolvimento. Manutenção e evolução depois da entrega podem ser combinadas conforme o projeto."}}
+    ]}
   ]}
   </script>
 </head>
 <body class="vx-studio studio-home">
+  <div class="studio-opening" id="studio-opening" aria-hidden="true" hidden>
+    <svg viewBox="0 0 144 144" width="144" height="144" focusable="false">
+      <circle class="studio-opening__circle" cx="72" cy="72" r="60" pathLength="1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <g class="studio-opening__mark" fill="currentColor">
+        <g transform="translate(35.85 56.7) scale(.15)">
+          <path d="M214 204 402 0h80L294 204Z"/>
+          <path d="M249 0h33q15 0 26 14l152 190h-75L271 58l-35-40Z"/>
+          <path d="M0 0h78l79 105 75-97q6-8 17-8h33q15 0 26 14L157 204Z"/>
+        </g>
+      </g>
+    </svg>
+  </div>
   <a class="vx-skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
   <header class="navbar studio-nav" id="navbar">
     <div class="container navbar__inner">
@@ -215,12 +254,30 @@
     <section class="container studio-faq studio-split" id="faq" aria-labelledby="faq-heading">
       <div><h2 id="faq-heading">Perguntas frequentes</h2><a class="studio-text-link" href="#contato">Falar com a VX Creative</a></div>
       <div class="studio-questions">
-        <details><summary>Como funciona a criação de um site?</summary><p>Começamos entendendo sua marca, seu público e seus objetivos. Depois definimos a direção visual, desenvolvemos, revisamos juntos e preparamos o lançamento.</p></details>
-        <details><summary>Quanto custa desenvolver um projeto?</summary><p>O investimento depende do escopo, do número de páginas e das funcionalidades. Depois da conversa inicial, enviamos uma proposta.</p></details>
-        <details><summary>Qual é o prazo?</summary><p>O cronograma é definido antes do desenvolvimento e depende da complexidade do projeto e da disponibilidade de conteúdo e aprovações.</p></details>
-        <details><summary>Preciso ter todos os materiais prontos?</summary><p>Podemos começar pelo que você já tem e identificar juntos os textos, imagens e informações necessários para cada etapa.</p></details>
-        <details><summary>O site funciona bem no celular e no Google?</summary><p>Criamos interfaces responsivas e aplicamos boas práticas técnicas de SEO e desempenho. A indexação e o posicionamento também dependem de fatores externos.</p></details>
-        <details><summary>Vocês oferecem ajustes após a entrega?</summary><p>Revisões fazem parte do desenvolvimento. Manutenção e evolução depois da entrega podem ser combinadas conforme o projeto.</p></details>
+        <div class="studio-questions__item">
+          <h3><button class="studio-questions__button" type="button" id="perg-1" aria-expanded="true" aria-controls="resp-1" disabled>Como funciona a criação de um site?<span class="studio-questions__icon" aria-hidden="true"></span></button></h3>
+          <div class="studio-questions__answer" id="resp-1" role="region" aria-labelledby="perg-1"><div><p>Começamos entendendo sua marca, seu público e seus objetivos. Depois definimos a direção visual, desenvolvemos, revisamos juntos e preparamos o lançamento.</p></div></div>
+        </div>
+        <div class="studio-questions__item">
+          <h3><button class="studio-questions__button" type="button" id="perg-2" aria-expanded="true" aria-controls="resp-2" disabled>Quanto custa desenvolver um projeto?<span class="studio-questions__icon" aria-hidden="true"></span></button></h3>
+          <div class="studio-questions__answer" id="resp-2" role="region" aria-labelledby="perg-2"><div><p>O investimento depende do escopo, do número de páginas e das funcionalidades. Depois da conversa inicial, enviamos uma proposta.</p></div></div>
+        </div>
+        <div class="studio-questions__item">
+          <h3><button class="studio-questions__button" type="button" id="perg-3" aria-expanded="true" aria-controls="resp-3" disabled>Qual é o prazo?<span class="studio-questions__icon" aria-hidden="true"></span></button></h3>
+          <div class="studio-questions__answer" id="resp-3" role="region" aria-labelledby="perg-3"><div><p>O cronograma é definido antes do desenvolvimento e depende da complexidade do projeto e da disponibilidade de conteúdo e aprovações.</p></div></div>
+        </div>
+        <div class="studio-questions__item">
+          <h3><button class="studio-questions__button" type="button" id="perg-4" aria-expanded="true" aria-controls="resp-4" disabled>Preciso ter todos os materiais prontos?<span class="studio-questions__icon" aria-hidden="true"></span></button></h3>
+          <div class="studio-questions__answer" id="resp-4" role="region" aria-labelledby="perg-4"><div><p>Podemos começar pelo que você já tem e identificar juntos os textos, imagens e informações necessários para cada etapa.</p></div></div>
+        </div>
+        <div class="studio-questions__item">
+          <h3><button class="studio-questions__button" type="button" id="perg-5" aria-expanded="true" aria-controls="resp-5" disabled>O site funciona bem no celular e no Google?<span class="studio-questions__icon" aria-hidden="true"></span></button></h3>
+          <div class="studio-questions__answer" id="resp-5" role="region" aria-labelledby="perg-5"><div><p>Criamos interfaces responsivas e aplicamos boas práticas técnicas de SEO e desempenho. A indexação e o posicionamento também dependem de fatores externos.</p></div></div>
+        </div>
+        <div class="studio-questions__item">
+          <h3><button class="studio-questions__button" type="button" id="perg-6" aria-expanded="true" aria-controls="resp-6" disabled>Vocês oferecem ajustes após a entrega?<span class="studio-questions__icon" aria-hidden="true"></span></button></h3>
+          <div class="studio-questions__answer" id="resp-6" role="region" aria-labelledby="perg-6"><div><p>Revisões fazem parte do desenvolvimento. Manutenção e evolução depois da entrega podem ser combinadas conforme o projeto.</p></div></div>
+        </div>
       </div>
     </section>
 

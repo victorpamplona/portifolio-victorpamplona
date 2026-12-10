@@ -16,6 +16,7 @@ function loadScript(path) {
 async function playHeroIntro(heading) {
   try {
     if (!motion.matches || root.classList.contains('pronto')) return;
+    const opening = root.classList.contains('vx-opening');
 
     await Promise.all([
       loadScript('gsap@3.15.1/dist/gsap.min.js'),
@@ -24,6 +25,11 @@ async function playHeroIntro(heading) {
 
     const { gsap, SplitText } = window;
     if (!gsap || !SplitText) return;
+
+    if (opening) {
+      if (root.classList.contains('vx-opening-reveal')) return;
+      await new Promise(resolve => window.addEventListener('vx:opening-reveal', resolve, { once: true }));
+    }
 
     gsap.registerPlugin(SplitText);
     const support = heading.parentElement.querySelectorAll('[data-hero-intro]:not(h1)');
@@ -47,13 +53,13 @@ async function playHeroIntro(heading) {
             willChange: 'transform',
           });
           intro.from(support, {
-            y: 18,
+            y: opening ? 24 : 18,
             autoAlpha: 0,
             duration: 0.55,
             ease: 'power2.out',
-            stagger: 0.08,
+            stagger: opening ? 0.06 : 0.08,
             willChange: 'transform, opacity',
-          }, '-=0.8');
+          }, opening ? 0 : '-=0.8');
           return intro;
         },
       });
