@@ -183,7 +183,8 @@ export function mountHeroShader(canvas, motionReduced, wideHero) {
   }
 
   function syncPlayback() {
-    const canPlay = visible && wideHero.matches && !document.hidden && !motionReduced.matches;
+    const layoutAllowsMotion = wideHero?.matches ?? true;
+    const canPlay = visible && layoutAllowsMotion && !document.hidden && !motionReduced.matches;
     if (canPlay && !frame) {
       resize();
       lastFrame = performance.now();
@@ -193,7 +194,7 @@ export function mountHeroShader(canvas, motionReduced, wideHero) {
       cancelAnimationFrame(frame);
       frame = 0;
     }
-    if (!wideHero.matches || motionReduced.matches) canvas.classList.remove('is-ready');
+    if (!layoutAllowsMotion || motionReduced.matches) canvas.classList.remove('is-ready');
   }
 
   const visibility = new IntersectionObserver(([entry]) => {
@@ -208,7 +209,7 @@ export function mountHeroShader(canvas, motionReduced, wideHero) {
 
   document.addEventListener('visibilitychange', syncPlayback, { signal });
   motionReduced.addEventListener('change', syncPlayback, { signal });
-  wideHero.addEventListener('change', syncPlayback, { signal });
+  wideHero?.addEventListener('change', syncPlayback, { signal });
 
   if (finePointer) {
     interactionSurface.addEventListener('pointermove', (event) => {

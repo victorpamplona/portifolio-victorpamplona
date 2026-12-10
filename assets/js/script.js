@@ -65,6 +65,10 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---- Mobile menu ---- */
   const burger = document.querySelector('.navbar__burger');
   const mobileMenu = document.querySelector('.mobile-menu');
+  if (document.body.classList.contains('vx-studio')) {
+    mobileMenu?.setAttribute('data-lenis-prevent', '');
+    import('./studio-motion.js').catch(() => document.documentElement.classList.add('pronto'));
+  }
   if (burger && mobileMenu) {
     const desktopNavigation = window.matchMedia('(min-width: 901px)');
     const menuLinks = Array.from(mobileMenu.querySelectorAll('a[href]'));
@@ -136,6 +140,30 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  const questions = document.querySelector('.studio-questions');
+  const studioQuestions = questions?.querySelectorAll('.studio-questions__button');
+  if (studioQuestions?.length && document.documentElement.classList.contains('js')) {
+    let openQuestion = studioQuestions[0];
+
+    function setQuestionOpen(button, open) {
+      button.closest('.studio-questions__item').classList.toggle('aberto', open);
+      button.setAttribute('aria-expanded', String(open));
+      document.getElementById(button.getAttribute('aria-controls')).inert = !open;
+    }
+
+    studioQuestions.forEach(button => {
+      setQuestionOpen(button, button === openQuestion);
+      button.addEventListener('click', () => {
+        const nextQuestion = button === openQuestion ? null : button;
+        if (openQuestion) setQuestionOpen(openQuestion, false);
+        if (nextQuestion) setQuestionOpen(nextQuestion, true);
+        openQuestion = nextQuestion;
+      });
+      button.disabled = false;
+    });
+    questions.setAttribute('data-accordion-ready', '');
+  }
 
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
