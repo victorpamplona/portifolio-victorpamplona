@@ -555,20 +555,70 @@ html:has(.vx-studio) {
 .studio-band .studio-text-link:hover, .studio-contact .studio-text-link:hover { color: var(--studio-inverse-muted); }
 
 .studio-process, .studio-faq, .studio-about { padding-block: var(--studio-section); }
-.studio-steps {
+.linha {
+  --timeline-gutter: 72px;
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: 24px;
-  row-gap: 28px;
+  gap: clamp(34px, 5vw, 62px);
   margin: 0;
-  padding: 0;
+  padding: 8px 0 8px var(--timeline-gutter);
   list-style: none;
-  counter-reset: studio-step;
 }
-.studio-steps li { border-top: 1px solid var(--studio-rule); padding-top: 15px; counter-increment: studio-step; }
-.studio-steps li::before { content: counter(studio-step, decimal-leading-zero); display: block; margin-bottom: 23px; color: var(--studio-accent-strong); font-size: .82rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.studio-steps h3 { font-size: 1.16rem; line-height: 1.2; }
-.studio-steps p { margin-top: 8px; color: var(--studio-secondary); }
+.linha .passo {
+  position: relative;
+  min-width: 0;
+  min-height: 112px;
+  padding: 0 0 0 28px;
+}
+.linha .trilho, .linha .progresso {
+  position: absolute;
+  z-index: 0;
+  inset-block: 0;
+  inset-inline-start: calc(-1 * var(--timeline-gutter) + 19px);
+  width: 2px;
+  background: var(--studio-rule);
+  transform-origin: top;
+  pointer-events: none;
+}
+.linha .progresso { background: var(--studio-accent-strong); transform: scaleY(1); }
+.linha .passo:first-child .trilho,
+.linha .passo:first-child .progresso { inset-block: 0 calc(-1 * (clamp(34px, 5vw, 62px))); }
+.linha .ponto {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0;
+  inset-inline-start: calc(-1 * var(--timeline-gutter) + 0px);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--studio-rule);
+  border-radius: 50%;
+  color: var(--studio-secondary);
+  background: var(--studio-paper);
+  font-size: .78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transform: scale(1);
+  transition: background-color .4s ease, border-color .4s ease, color .4s ease, transform .4s ease;
+}
+.linha .passo__conteudo { max-width: 620px; }
+.linha .passo__prazo { margin: 0 0 8px; color: var(--studio-accent-strong); font-size: .78rem; font-weight: 700; letter-spacing: .04em; }
+.linha h3 { margin: 0; font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.2; }
+.linha .passo__conteudo > p:last-child { max-width: 54ch; margin: 9px 0 0; color: var(--studio-secondary); }
+.linha .passo.ativo .ponto { border-color: var(--studio-accent-strong); color: var(--studio-accent-ink); background: var(--studio-accent-strong); transform: scale(1.08); }
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-process-motion] .linha .progresso { transform: scaleY(0); will-change: transform; }
+  .js [data-process-motion] .linha .passo__conteudo { opacity: .4; }
+  .js [data-process-motion] .linha .passo.ativo .passo__conteudo { opacity: 1; }
+  .js [data-process-motion] .linha .passo__conteudo { transition: opacity .4s ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .linha .progresso { transform: scaleY(1) !important; }
+  .linha .passo .passo__conteudo { opacity: 1 !important; }
+  .linha .passo .ponto { border-color: var(--studio-accent-strong); color: var(--studio-accent-ink); background: var(--studio-accent-strong); }
+}
+
 .studio-about { background: var(--studio-paper-deep); }
 .studio-about__inner { display: grid; grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr); align-items: center; gap: clamp(26px, 9vw, 122px); }
 .studio-portrait { margin: 0; max-width: 510px; }
@@ -750,7 +800,11 @@ html:has(.vx-studio) {
   .studio-feature--reverse :is(.studio-media, .studio-feature__copy) { grid-column: auto; grid-row: auto; }
   .studio-split, .studio-about__inner, .studio-contact__inner { grid-template-columns: minmax(0, 1fr); }
   .studio-portrait { max-width: min(82%, 380px); }
-  .studio-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .linha { --timeline-gutter: 60px; gap: 34px; }
+  .linha .passo { min-height: 108px; padding-left: 20px; }
+  .linha .ponto { width: 40px; height: 40px; }
+  .linha .trilho, .linha .progresso { inset-inline-start: -41px; }
+  .linha .ponto { inset-inline-start: -60px; }
   .studio-contact__inner img { max-width: 188px; }
 }
 
