@@ -9,7 +9,9 @@ function mountProjectRail(viewport) {
   const next = controls.querySelector('[data-project-next]');
   const count = controls.querySelector('[data-project-count]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const hoverPointer = window.matchMedia('(any-hover: hover) and (any-pointer: fine)');
   const quickContact = document.querySelector('.studio-quick-contact');
+  const tones = ['paper', 'mist', 'blue', 'steel'];
   const buffer = 2;
   let active = -1;
   let requested = null;
@@ -82,11 +84,34 @@ function mountProjectRail(viewport) {
     if (!reducedMotion.matches && !depthFrame) depthFrame = window.requestAnimationFrame(paintDepth);
   }
 
+  function resetPrint(media) {
+    media.removeAttribute('data-tilting');
+    for (const property of ['--print-tilt-x', '--print-tilt-y', '--print-light-x', '--print-light-y']) {
+      media.style.removeProperty(property);
+    }
+  }
+
+  function tiltPrint(event) {
+    const media = event.currentTarget;
+    if (!hoverPointer.matches || reducedMotion.matches || event.pointerType === 'touch'
+      || !media.parentElement.hasAttribute('data-project-active')) return;
+
+    const rect = media.getBoundingClientRect();
+    const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+    const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+    media.style.setProperty('--print-tilt-x', `${((.5 - y) * 10).toFixed(1)}deg`);
+    media.style.setProperty('--print-tilt-y', `${((x - .5) * 14).toFixed(1)}deg`);
+    media.style.setProperty('--print-light-x', `${(x * 100).toFixed(1)}%`);
+    media.style.setProperty('--print-light-y', `${(y * 100).toFixed(1)}%`);
+    media.setAttribute('data-tilting', '');
+  }
+
   function updateCount(index) {
     if (index === active) return;
+    if (active !== -1) resetPrint(cards[active].querySelector('.studio-media'));
     active = index;
     count.textContent = `${index + 1} de ${cards.length}`;
-    section.dataset.tone = index % 2 === 0 ? 'blue' : 'neutral';
+    section.dataset.tone = tones[index] ?? 'paper';
     slides.forEach((slide, position) => {
       slide.toggleAttribute('data-project-active', logical(position) === index);
     });
@@ -125,7 +150,10 @@ function mountProjectRail(viewport) {
     deferSettle();
   }, { passive: true });
   viewport.addEventListener('scrollend', settle);
-  reducedMotion.addEventListener('change', requestDepth);
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) resetPrint(cards[active].querySelector('.studio-media'));
+    else requestDepth();
+  });
   viewport.addEventListener('pointerdown', () => { requested = null; }, { passive: true });
   viewport.addEventListener('keydown', (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -139,6 +167,12 @@ function mountProjectRail(viewport) {
     requested = null;
     updateCount(index);
     center(index + buffer);
+  });
+
+  cards.forEach(card => {
+    const media = card.querySelector('.studio-media');
+    media.addEventListener('pointermove', tiltPrint);
+    media.addEventListener('pointerleave', () => resetPrint(media));
   });
 
   if ('ResizeObserver' in window) {
