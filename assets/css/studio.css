@@ -1,3 +1,8 @@
+html:has(.vx-studio) {
+  scroll-behavior: auto;
+  scroll-padding-top: 0;
+}
+
 .vx-studio {
   --studio-paper: #f3efe6;
   --studio-paper-deep: #e8e1d3;
@@ -265,6 +270,12 @@
   font-style: italic;
   line-height: 1;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .js:not(.pronto) .studio-hero [data-hero-intro] { visibility: hidden; }
+  .studio-hero__line-mask { overflow-clip-margin: .1em; }
+}
+
 .studio-hero__lede {
   max-width: 37ch;
   margin-bottom: 25px;
@@ -647,7 +658,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html:has(.vx-studio) { scroll-behavior: auto; }
   .studio-hero__shader { display: none; }
   .vx-studio *, .vx-studio *::before, .vx-studio *::after {
     animation-duration: .01ms !important;

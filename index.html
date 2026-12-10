@@ -3,6 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    document.documentElement.classList.add('js');
+    window.setTimeout(() => document.documentElement.classList.add('pronto'), 1500);
+  </script>
   <title>VX Creative | Estúdio de design e desenvolvimento web</title>
   <meta name="description" content="Estúdio independente de design e desenvolvimento web. Criamos sites, landing pages e portfólios sob medida, da direção visual à publicação.">
   <meta name="theme-color" content="#f3efe6">
@@ -60,11 +64,11 @@
       <div class="container studio-hero__inner">
         <div class="studio-hero__copy">
           <p class="studio-label">Estúdio de design e desenvolvimento web</p>
-          <h1 id="hero-title">Dê ao seu trabalho <em>um lugar próprio.</em></h1>
-          <p class="studio-hero__lede">Criamos sites, landing pages e portfólios para apresentar o que você faz, explicar por que importa e facilitar o próximo contato.</p>
+          <h1 id="hero-title" data-hero-intro>Dê ao seu trabalho <em>um lugar próprio.</em></h1>
+          <p class="studio-hero__lede" data-hero-intro>Criamos sites, landing pages e portfólios para apresentar o que você faz, explicar por que importa e facilitar o próximo contato.</p>
           <div class="studio-actions">
-            <a class="studio-button" href="#projetos">Ver projetos <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 3v9m-4-4 4 4 4-4"/></svg></a>
-            <a class="studio-text-link" href="#direcao">Conhecer nossa abordagem</a>
+            <a class="studio-button" href="#projetos" data-hero-intro>Ver projetos <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 3v9m-4-4 4 4 4-4"/></svg></a>
+            <a class="studio-text-link" href="#direcao" data-hero-intro>Conhecer nossa abordagem</a>
           </div>
         </div>
       </div>
@@ -119,7 +123,7 @@
     <section class="studio-more" id="mais-projetos" aria-labelledby="more-projects-heading" data-tone="paper">
       <div class="container">
         <h2 id="more-projects-heading">Mais projetos</h2>
-        <div class="studio-project-list" id="studio-project-rail">
+        <div class="studio-project-list" id="studio-project-rail" data-lenis-prevent-horizontal>
           <article>
             <a class="studio-media" href="marcelo-neto-advocacia.html" aria-label="Ver case de Marcelo Neto Advocacia">
               <img src="assets/images/projects/marcelo-site.webp" srcset="assets/images/projects/marcelo-site-480.webp 480w, assets/images/projects/marcelo-site-800.webp 800w, assets/images/projects/marcelo-site.webp 1200w" sizes="(max-width: 610px) 72vw, (max-width: 1400px) 61vw, 850px" width="1200" height="750" alt="" loading="lazy" decoding="async">

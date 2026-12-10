@@ -65,6 +65,10 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---- Mobile menu ---- */
   const burger = document.querySelector('.navbar__burger');
   const mobileMenu = document.querySelector('.mobile-menu');
+  if (document.body.classList.contains('vx-studio')) {
+    mobileMenu?.setAttribute('data-lenis-prevent', '');
+    import('./studio-motion.js').catch(() => document.documentElement.classList.add('pronto'));
+  }
   if (burger && mobileMenu) {
     const desktopNavigation = window.matchMedia('(min-width: 901px)');
     const menuLinks = Array.from(mobileMenu.querySelectorAll('a[href]'));
