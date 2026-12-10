@@ -581,8 +581,9 @@ html:has(.vx-studio) {
   pointer-events: none;
 }
 .linha .progresso { background: var(--studio-accent-strong); transform: scaleY(1); }
+.linha .passo:first-child { position: static; }
 .linha .passo:first-child .trilho,
-.linha .passo:first-child .progresso { inset-block: 0 calc(-1 * (clamp(34px, 5vw, 62px))); }
+.linha .passo:first-child .progresso { inset-block: 0; }
 .linha .ponto {
   position: absolute;
   z-index: 1;
