@@ -150,6 +150,13 @@ html:has(.vx-studio) {
   border-bottom: 1px solid var(--studio-rule);
   box-shadow: 0 18px 36px #22211d14;
 }
+.vx-studio .mobile-menu > a.studio-button {
+  color: var(--studio-inverse);
+  border-color: var(--studio-ink);
+  border-bottom-color: var(--studio-ink);
+  margin-top: 22px;
+}
+
 .vx-studio .mobile-menu > a:not(.studio-button, .btn) {
   display: flex;
   align-items: center;
