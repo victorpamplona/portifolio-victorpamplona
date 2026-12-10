@@ -570,21 +570,29 @@ html:has(.vx-studio) {
   min-height: 112px;
   padding: 0 0 0 28px;
 }
-.linha__tracks > .trilho, .linha__tracks > .progresso {
+.linha__tracks {
   position: absolute;
   z-index: 0;
-  inset-block: 0;
-  inset-inline-start: calc(-1 * var(--timeline-gutter) + 19px);
+  inset-block: 8px;
+  inset-inline-start: 19px;
+  width: 2px;
+  min-height: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+.linha__tracks > .trilho,
+.linha__tracks > .progresso {
+  position: absolute;
+  inset: 0;
+  display: block;
   width: 2px;
   background: var(--studio-rule);
   transform-origin: top;
-  pointer-events: none;
 }
-.linha .progresso { background: var(--studio-accent-strong); transform: scaleY(1); }
+.linha__tracks > .progresso { background: var(--studio-accent-strong); transform: scaleY(1); }
 .linha .passo:first-child { position: static; }
-.linha__tracks { position: static; min-height: 0; padding: 0; list-style: none; }
-.linha__tracks > .trilho,
-.linha__tracks > .progresso { display: block; inset-block: 8px; }
+
 .linha .passo:first-child .ponto { inset-inline-start: 0; }
 .linha .ponto {
   position: absolute;
@@ -806,7 +814,7 @@ html:has(.vx-studio) {
   .linha { --timeline-gutter: 60px; gap: 34px; }
   .linha .passo { min-height: 108px; padding-left: 20px; }
   .linha .ponto { width: 40px; height: 40px; }
-  .linha__tracks > .trilho, .linha__tracks > .progresso { inset-inline-start: -41px; }
+  .linha__tracks { inset-inline-start: 19px; }
   .linha .ponto { inset-inline-start: -60px; }
   .studio-contact__inner img { max-width: 188px; }
 }
