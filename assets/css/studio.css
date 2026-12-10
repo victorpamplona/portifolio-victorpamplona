@@ -247,8 +247,8 @@ html:has(.vx-studio) {
     z-index: 1200;
     display: grid;
     place-items: center;
-    background: var(--studio-accent);
-    color: var(--studio-accent-ink);
+    background: #0b0b0b;
+    color: #f3efe6;
     pointer-events: none;
   }
 
