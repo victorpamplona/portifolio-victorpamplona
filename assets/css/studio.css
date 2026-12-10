@@ -584,6 +584,7 @@ html:has(.vx-studio) {
 .linha .passo:first-child { position: static; }
 .linha .passo:first-child .trilho,
 .linha .passo:first-child .progresso { inset-block: 0; }
+.linha .passo:first-child .ponto { inset-inline-start: 0; }
 .linha .ponto {
   position: absolute;
   z-index: 1;
