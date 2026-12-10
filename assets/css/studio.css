@@ -5,22 +5,22 @@ html:has(.vx-studio) {
 
 .vx-studio {
   --studio-paper: #f3efe6;
-  --studio-paper-deep: #e8e1d3;
+  --studio-paper-deep: #ebe6dc;
   --studio-ink: #22211d;
   --studio-secondary: #514d43;
   --studio-rule: #c1b8a7;
   --studio-inverse: #f5efe3;
   --studio-inverse-muted: #c7beb0;
-  --studio-accent: #2048c9;
-  --studio-accent-strong: #173aa9;
-  --studio-accent-tint: #dce4fc;
+  --studio-accent: #3156c9;
+  --studio-accent-strong: #2948a5;
+  --studio-accent-tint: #e7e2d8;
   --studio-accent-ink: #fbfcff;
-  --studio-gallery-mist: #edf0f8;
-  --studio-gallery-blue: #e2e7f3;
-  --studio-gallery-steel: #e6ebfa;
-  --studio-gallery-rule: #adb9d2;
-  --studio-gallery-edge: #6577a5;
-  --studio-focus: #2449be;
+  --studio-gallery-mist: #f0ece4;
+  --studio-gallery-blue: #ebe6dc;
+  --studio-gallery-steel: #e6e0d5;
+  --studio-gallery-rule: #c1b8a7;
+  --studio-gallery-edge: #b8ae9e;
+  --studio-focus: #3156c9;
   --studio-sans: "DM Sans", Arial, sans-serif;
   --studio-serif: "Instrument Serif", Georgia, serif;
   --studio-gutter: clamp(20px, 4.3vw, 72px);
@@ -349,7 +349,7 @@ html:has(.vx-studio) {
   aspect-ratio: 546 / 268;
   transform: translateY(-38%);
   background: var(--studio-accent);
-  opacity: .33;
+  opacity: .13;
   mask: url("../branding/vx-monograma-mono-branco.svg") center / contain no-repeat;
   pointer-events: none;
 }
@@ -787,7 +787,7 @@ html:has(.vx-studio) {
   .studio-hero h1 { max-width: 15ch; margin-block: 19px 23px; font-size: clamp(3rem, 13vw, 5.7rem); }
   .studio-hero__lede { margin-bottom: 16px; }
   .studio-hero__shader { mask-image: linear-gradient(145deg, transparent 7%, #000 53%); }
-  .studio-hero__shader.is-ready { opacity: .44; }
+  .studio-hero__shader.is-ready { opacity: .16; }
   .studio-hero__art {
     inset-block-start: 51%;
     inset-inline-end: -6%;
