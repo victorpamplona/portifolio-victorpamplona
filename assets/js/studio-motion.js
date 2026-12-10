@@ -50,26 +50,28 @@ async function playHeroIntro(heading) {
         linesClass: 'studio-hero__line',
         autoSplit: true,
         onSplit(self) {
-          const intro = gsap.timeline({ onComplete: () => self.revert() });
+          const intro = gsap.timeline();
           intro.from(self.lines, {
-            yPercent: 110,
-            duration: 1.05,
-            ease: 'expo.out',
-            stagger: 0.12,
-            willChange: 'transform',
+            yPercent: 72,
+            duration: 1.3,
+            ease: 'power3.out',
+            stagger: 0.16,
+            clearProps: 'transform',
           });
           intro.from(support, {
-            y: opening ? 24 : 18,
+            y: opening ? 20 : 14,
             autoAlpha: 0,
-            duration: 0.55,
+            duration: 0.7,
             ease: 'power2.out',
-            stagger: opening ? 0.06 : 0.08,
-            willChange: 'transform, opacity',
-          }, opening ? 0 : '-=0.8');
+            stagger: opening ? 0.08 : 0.1,
+            clearProps: 'transform,opacity,visibility',
+          }, opening ? 0.08 : '-=0.72');
           return intro;
         },
       });
 
+      // Keep SplitText's line wrappers in place after the reveal. Reverting
+      // them at the end of the timeline can cause a visible one-frame layout flash.
       return () => split.revert();
     });
   } catch {
