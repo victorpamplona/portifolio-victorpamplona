@@ -83,46 +83,42 @@ const heading = document.querySelector('.studio-hero h1[data-hero-intro]');
 
 if (heading) playHeroIntro(heading);
 
-async function setupProcessTimeline() {
+function setupProcessTimeline() {
   const timeline = document.querySelector('[data-process-timeline]');
   if (!timeline || !motion.matches) return;
 
-  try {
-    if (!window.gsap) await loadScript('gsap@3.15.1/dist/gsap.min.js');
-    if (!window.ScrollTrigger) await loadScript('gsap@3.15.1/dist/ScrollTrigger.min.js');
-    if (!window.gsap || !window.ScrollTrigger) return;
+  const progress = timeline.querySelector('.progresso');
+  const steps = [...timeline.querySelectorAll('.passo')];
+  if (!progress || !steps.length) return;
 
-    const { gsap, ScrollTrigger } = window;
-    gsap.registerPlugin(ScrollTrigger);
-    timeline.dataset.processMotion = '';
+  timeline.dataset.processMotion = '';
+  let scheduled = false;
 
-    gsap.to(timeline.querySelector('.progresso'), {
-      scaleY: 1,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: timeline,
-        start: 'top 62%',
-        end: 'bottom 62%',
-        scrub: 0.5,
-      },
+  const updateTimeline = () => {
+    scheduled = false;
+    const rect = timeline.getBoundingClientRect();
+    const anchor = window.innerHeight * 0.62;
+    const total = Math.max(rect.height, 1);
+    const amount = Math.min(1, Math.max(0, (anchor - rect.top) / total));
+
+    progress.style.transform = `scaleY(${amount})`;
+
+    steps.forEach(step => {
+      const stepTop = step.getBoundingClientRect().top;
+      step.classList.toggle('ativo', stepTop <= window.innerHeight * 0.64);
     });
+  };
 
-    timeline.querySelectorAll('.passo').forEach(passo => {
-      ScrollTrigger.create({
-        trigger: passo,
-        start: 'top 64%',
-        end: 'max',
-        toggleClass: { targets: passo, className: 'ativo' },
-      });
-    });
+  const requestUpdate = () => {
+    if (scheduled) return;
+    scheduled = true;
+    window.requestAnimationFrame(updateTimeline);
+  };
 
-    ScrollTrigger.refresh();
-  } catch {
-    // Sem a biblioteca, a linha e todas as etapas permanecem visíveis.
-    timeline.removeAttribute('data-process-motion');
-  }
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate, { passive: true });
+  updateTimeline();
 }
-
 setupProcessTimeline();
 
 let lenis;
