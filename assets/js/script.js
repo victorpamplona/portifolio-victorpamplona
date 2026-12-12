@@ -62,8 +62,20 @@ if (gallery) {
   setInterval(tick,30000);
   // The poster stays visible until the first WebGL frame.
   const animate = () => import('./sculpture.js').catch(() => {});
-  if ('requestIdleCallback' in window) requestIdleCallback(animate,{timeout:1200});
-  else setTimeout(animate,600);
+  if (motion.matches && !navigator.connection?.saveData) {
+    if ('requestIdleCallback' in window) requestIdleCallback(animate,{timeout:1200});
+    else setTimeout(animate,600);
+  } else {
+    // Keep the poster and offer an explicit opt-in without compiling WebGL on load.
+    const play = document.querySelector('.pause');
+    play.setAttribute('aria-label',play.dataset.play);
+    play.setAttribute('aria-pressed','true');
+    play.hidden=false;
+    play.addEventListener('click',()=>{
+      play.hidden=true;
+      animate();
+    },{once:true});
+  }
 }
 
 // Skip the curtain on interaction; an expired intro must not replay on history restore.

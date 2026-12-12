@@ -98,16 +98,23 @@ const projects=[
 function page(en,index){
   const t=(pt,eng)=>en?eng:pt
   const home=index<0, p=projects[index], base=en?'/en/':'/', file=home?'':p[0]+'.html'
-  const title=(home?t('Estúdio de design e desenvolvimento web','Web design and development studio'):p[1])+' — VX Creative'
-  const description=home?t('A VX Creative une direção de arte e desenvolvimento para criar sites sob medida.','VX Creative brings art direction and development together to build bespoke websites.'):p[7+en]
-  const wa='https://wa.me/5591981601528?text='+encodeURIComponent(t('Olá, Victor! Gostaria de conversar sobre um projeto com a VX Creative.','Hi Victor! I’d like to discuss a project with VX Creative.'))
+  const title=(home?t('Estúdio de design e desenvolvimento web','Web design and development studio'):t('Site de ','Website for ')+p[1])+' — VX Creative'
+  const description=home
+    ? t('Conheça os sites, landing pages e experiências digitais da VX Creative, estúdio independente de design e desenvolvimento web.','Explore custom websites, landing pages and digital experiences by VX Creative, an independent web design and development studio in Brazil.')
+    : p[7+en]+' '+t('Conheça as escolhas de design da VX Creative.','Explore the design decisions behind this project.')
+  const share=domain+'/assets/share/'+(home?'vx':p[0])+'-'+t('pt','en')+'.jpg'
+  const shareAlt=home?t('VX Creative — Sites com identidade. Escultura azul em 3D.','VX Creative — Websites with character. Blue 3D sculpture.'):title
+  const message=home
+    ? t('Olá, Victor! Gostaria de conversar sobre um projeto com a VX Creative.','Hi Victor! I’d like to discuss a project with VX Creative.')
+    : t(`Olá, Victor! Vi o projeto “${p[1]}” no portfólio da VX Creative. Podemos conversar sobre um site nesse estilo para o meu negócio?`,`Hi Victor! I saw the ${p[1]} project in the VX Creative portfolio. Could we discuss a similar website for my business?`)
+  const wa='https://wa.me/5591981601528?text='+encodeURIComponent(message)
   const arrow='<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>'
   const logo=`<a href="${base}#topo" class="logo" aria-label="VX Creative"><img width="108" height="53" alt="" src="/assets/branding/vx-monograma-mono-branco.svg">Creative</a>`
   const contact=t('Iniciar projeto','Start a project')
   const nav=[['projetos',t('Projetos','Work')],['servicos',t('Serviços','Services')],['sobre',t('Estúdio','Studio')],['faq','FAQ']]
   const links=nav.map(([id,label])=>`<a href="${base}#${id}">${label}</a>`).join('\n')
-  const lang=(english)=>`<a lang="${english?'en':'pt-BR'}" hreflang="${english?'en':'pt-BR'}" ${english===en?'aria-current="page"':''} href="${english?'/en/':'/'}${file}">${english?'EN':'PT'}</a>`
-  const external='target="_blank" rel="noopener"'
+  const lang=(english)=>`<a aria-label="${english?'EN — English':'PT — Português'}" lang="${english?'en':'pt-BR'}" hreflang="${english?'en':'pt-BR'}" ${english===en?'aria-current="page"':''} href="${english?'/en/':'/'}${file}">${english?'EN':'PT'}</a>`
+  const external='target="_blank" rel="noopener noreferrer"'
   const instagram=`<a href="https://www.instagram.com/vxcreative_/" ${external}>Instagram ${arrow}</a>`
   const picture=(item,first=false)=>{
     const src='/assets/images/projects/'+item[2],wide=item[2]==='vanessa-desktop'
@@ -132,11 +139,11 @@ function page(en,index){
   const homepage=()=>`<section class="hero wrap">
     <div class="intro">
       ${tag(t('Estúdio independente de design web','Independent web design studio'))}
-      <h1><span><b>${t('Sites com','Websites with')}</b></span><span><em>${t('identidade.','character.')}</em></span></h1>
-      <p>${description}</p>
+      <h1><span><b>${t('Sites com','Websites with')}</b></span> <span><em>${t('identidade.','character.')}</em></span></h1>
+      <p>${t('A VX Creative une direção de arte e desenvolvimento para criar sites sob medida.','VX Creative brings art direction and development together to build bespoke websites.')}</p>
       <a class="pill dark down" href="#projetos">${t('Explorar projetos','Explore work')} ${arrow}</a>
     </div>
-    <div class="art"><img src="/assets/branding/orbit.webp" width="1100" height="1100" fetchpriority="high" alt=""><canvas aria-hidden="true"></canvas></div>
+    <div class="art"><picture><source media="(max-width: 560px)" srcset="/assets/branding/orbit-640.webp"><img src="/assets/branding/orbit-hd.webp" width="1100" height="1100" fetchpriority="high" alt=""></picture><canvas aria-hidden="true"></canvas></div>
     <div class="baseline">
       <span class="location"><i></i>${t('Horário de Brasília','Brasília time')} <time></time></span>
       <span class="edition">VX — ${t('Estudo de forma','Form study')} 01
@@ -156,7 +163,7 @@ function page(en,index){
     <div class="rows enter">${rows(services,true)}</div>
   </section>
   <section class="studio" id="sobre"><div class="split wrap">
-    <figure class="enter"><img loading="lazy" src="/assets/images/profile/victor-pamplona-fundador-vx-creative.jpg" alt="Victor Pamplona" width="960" height="1200"><figcaption>Victor Pamplona <span>${t('Fundador','Founder')}</span></figcaption></figure>
+    <figure class="enter"><img loading="lazy" src="/assets/images/profile/victor-pamplona.webp" alt="Victor Pamplona" width="960" height="1200"><figcaption>Victor Pamplona <span>${t('Fundador','Founder')}</span></figcaption></figure>
     <div class="enter">${tag(t('O estúdio','The studio'))}<h2>${t('Por trás<br>da <em>VX.</em>','Behind<br>the <em>studio.</em>')}</h2>
     <p>${t('Sou Victor Pamplona. Criei a VX Creative para trabalhar de perto com quem está construindo uma marca. Conduzo cada projeto da primeira conversa à publicação.','I’m Victor Pamplona. I started VX Creative to work closely with people building a brand. I lead every project from our first conversation to launch.')}</p>
     <p>${t('Começamos pelo que seu cliente precisa encontrar. Desenho a estrutura, apresento uma versão navegável e, com seu feedback, refino os detalhes antes de colocar o site no ar.','We start with what your customers need to find. I map the pages, share a working prototype and use your feedback to refine the details before launch.')}</p>
@@ -167,7 +174,7 @@ function page(en,index){
   const story=()=>`<article class="wrap story">
     <a class="back" href="${base}#projetos">${arrow}${t('Todos os projetos','All work')}</a>
     <h1>${p[1]}</h1>
-    <div class="storyhead"><div>${tag(p[4+en])}<p>${description}</p></div><a class="pill dark" href="https://${p[3]}/" ${external}>${t('Visitar site','Visit website')} ${arrow}</a></div>
+    <div class="storyhead"><div>${tag(p[4+en])}<p>${p[7+en]}</p></div><a class="pill dark" href="https://${p[3]}/" ${external}>${t('Visitar site','Visit website')} ${arrow}</a></div>
     <figure style="--tone:${p[6]}">
       <div class="screen"><div class="browser-bar" aria-hidden="true"><i></i>${p[3]}</div>${picture(p,true)}</div>
       <div class="preview-tools" hidden>
@@ -178,7 +185,7 @@ function page(en,index){
     <section class="split"><h2 class="enter">${t('O <em>projeto.</em>','The <em>project.</em>')}</h2><div class="enter"><h3>${t('Ponto de partida','Starting point')}</h3><p>${p[9+en]}</p><h3>${t('Direção criativa','Creative direction')}</h3><p>${p[11+en]}</p></div></section>
     <a class="next" href="${base}${next[0]}.html">${tag(t('Próximo projeto','Next project'))}<h2>${next[1]} ${arrow}</h2></a>
   </article>`
-  const schema=home?[{'@type':'Organization',name:'VX Creative',url:domain,logo:domain+'/assets/branding/favicon-vx.svg',sameAs:['https://www.instagram.com/vxcreative_/']},{'@type':'FAQPage',mainEntity:questions.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}]:[{'@type':'CreativeWork',name:p[1],description,url:domain+base+file,creator:{'@type':'Organization',name:'VX Creative'}}]
+  const schema=home?[{'@type':'Organization',name:'VX Creative',url:domain,logo:domain+'/assets/branding/favicon-vx.svg',sameAs:['https://www.instagram.com/vxcreative_/']},{'@type':'FAQPage',mainEntity:questions.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}]:[{'@type':'CreativeWork',name:p[1],description,image:share,inLanguage:t('pt-BR','en'),url:domain+base+file,creator:{'@type':'Organization',name:'VX Creative'}}]
   return `<!doctype html>
 <html lang="${t('pt-BR','en')}">
 <head>
@@ -194,7 +201,23 @@ function page(en,index){
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="${domain+base+file}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="${domain}/assets/${home?'branding/orbit':'images/projects/'+p[2]}.webp">
+<meta property="og:site_name" content="VX Creative">
+<meta property="og:locale" content="${t('pt_BR','en_US')}">
+<meta property="og:locale:alternate" content="${t('en_US','pt_BR')}">
+<meta property="og:image" content="${share}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${shareAlt}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${title}">
+<meta name="twitter:description" content="${description}">
+<meta name="twitter:image" content="${share}">
+<meta name="twitter:image:alt" content="${shareAlt}">
+<meta name="theme-color" content="#f7f7f5">
+${process.env.VERCEL_ENV==='preview'?'<meta name="robots" content="noindex,follow">':''}
+<link rel="preload" as="font" href="/assets/fonts/sans.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="/assets/fonts/serif.woff2" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/branding/favicon-vx.svg">
 <style>@view-transition{navigation:auto}</style>
 <link rel="stylesheet" href="/assets/css/style.css">
@@ -218,7 +241,7 @@ ${home?`<div class="signature" aria-hidden="true">${mark}</div>
 <a href="#main" class="skip">${t('Pular para o conteúdo','Skip to content')}</a>
 <header><div class="wrap bar">${logo}
 <nav>${links}</nav>
-<div class="langs">${lang(false)}<span>/</span>${lang(true)}</div>
+<div class="langs">${lang(false)}<span aria-hidden="true">/</span>${lang(true)}</div>
 <a class="pill blue" href="${wa}" ${external}>${contact} ${arrow}</a>
 <button aria-expanded="false" aria-controls="menu" class="burger" aria-label="Menu"><i></i><i></i></button>
 </div></header>

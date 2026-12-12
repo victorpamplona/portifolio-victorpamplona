@@ -88,7 +88,7 @@ function mount(canvas) {
   const turn=gl.getUniformLocation(program,'turn');
   const button=document.querySelector('.pause');
   const media=matchMedia('(prefers-reduced-motion: reduce)');
-  let x=0,y=0,tx=0,ty=0,phase=0,last=0,frame=0,visible=true,paused=media.matches;
+  let x=0,y=0,tx=0,ty=0,phase=0,last=0,frame=0,visible=true,paused=false;
   function render(time){
     frame=0;
     if(!visible||document.hidden||paused) return;
@@ -101,16 +101,19 @@ function mount(canvas) {
     gl.uniform3f(turn,.56+.29*Math.sin(phase*.56)+y,-.39+.34*Math.sin(phase*.4)+x,-1.25+phase*.115+scrollY*.001);
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
-    canvas.classList.add('live');
+    if(!canvas.classList.contains('live')) canvas.classList.add('live');
   }
   function sync(){
-    
+    if(frame && (paused || !visible || document.hidden)) {
+      cancelAnimationFrame(frame);
+      frame=0;
+    }
     button.setAttribute('aria-pressed',String(paused));
     button.setAttribute('aria-label',paused?button.dataset.play:button.dataset.pause);
     if(!frame&&!paused&&visible&&!document.hidden) frame=requestAnimationFrame(render);
   }
   new ResizeObserver(()=>{
-    const size=Math.min(1150,Math.round(canvas.clientWidth*Math.min(devicePixelRatio,1.6)));
+    const size=Math.min(1150,Math.round(canvas.clientWidth*Math.min(devicePixelRatio,canvas.clientWidth<500?1.45:1.6)));
     if (size===canvas.width && size===canvas.height) return;
     if(paused) canvas.classList.remove('live');
     canvas.width=canvas.height=size;
