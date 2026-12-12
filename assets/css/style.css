@@ -98,7 +98,7 @@ sup{font:500 .18em DM;vertical-align:top;letter-spacing:0;margin-left:.7em}
 .caption p{font-size:clamp(15px,1.3vw,24px)}
 .caption span{margin-top:auto;padding-top:40px;font-size:15px;display:flex;gap:14px;align-items:center}
 .shot{perspective:1300px}
-.shot img,.story figure img{box-shadow:0 19px 34px -16px #10132250,0 2px 5px #10132210;border-radius:7px}
+.shot img,.screen{box-shadow:0 19px 34px -16px #10132250,0 2px 5px #10132210;border-radius:7px}
 .shot img{transition:transform .7s var(--ease)}
 @media(hover:hover){
   .project:hover img{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.045)}
@@ -159,7 +159,7 @@ footer h2{font-size:clamp(72px,10.85vw,206px);margin:4vw 0}
 .story h1{margin:7vw 0 3vw;font-size:clamp(70px,9.2vw,168px);max-width:13em;text-wrap:balance}
 .storyhead{align-items:end;margin-bottom:5vw}
 .storyhead p{margin:18px 0 0;max-width:28em}
-.story figure{padding:6%;background:var(--tone);border-radius:22px}
+.story figure{padding:5% 5% 0;background:var(--tone);border-radius:22px}
 .story .split{border:none}
 .story .split h2{margin:0}
 .story h3{font-size:clamp(28px,2.6vw,52px);letter-spacing:-.045em}
@@ -245,7 +245,7 @@ footer h2{font-size:clamp(72px,10.85vw,206px);margin:4vw 0}
   .bottom small{order:3;width:100%}
   .story{padding-top:32px}
   .story h1{font-size:14vw;margin:58px 0 30px}
-  .story figure{padding:4%;border-radius:12px}
+  .story figure{padding:4% 4% 0;border-radius:12px}
 }
 @media(max-width:430px){.edition{font-size:0;gap:0}.location time{display:inline}.langs{gap:4px}.bar{gap:12px}.channels{gap:14px}}
 @media(prefers-reduced-motion:reduce){
@@ -301,3 +301,72 @@ footer h2{font-size:clamp(72px,10.85vw,206px);margin:4vw 0}
 @keyframes expand{50%{scale:1.1}}
 @keyframes resolve{0%,50%{opacity:0}100%{opacity:1}}
 @keyframes fade{to{opacity:0}}
+
+/* Case stage: the entrance is clipped locally. Only the return uses a shared layer. */
+.screen{overflow:hidden;background:#fff;isolation:isolate}
+.browser-bar{display:grid;place-items:center;position:relative;height:clamp(32px,3.2vw,52px);font-size:clamp(11px,1vw,16px);color:#56575d;background:#f4f4f5;border-bottom:1px solid #0001}
+.browser-bar i{position:absolute;left:2.4%;width:7px;height:7px;border-radius:50%;background:#bcbcc1;box-shadow:12px 0 #bcbcc1,24px 0 #bcbcc1}
+@media(prefers-reduced-motion:no-preference){
+  /* Reveal an opaque page instead of fading through an empty frame. */
+  html:has(.story)::view-transition-old(root){animation:none;mix-blend-mode:normal}
+  html:has(.story)::view-transition-new(root){
+    background:var(--paper);mix-blend-mode:normal;
+    animation:unveil .54s cubic-bezier(.7,0,.24,1) both;
+  }
+  .screen img{animation:settle 1s var(--ease) both}
+}
+@keyframes unveil{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes settle{from{transform:scale(1.065)}to{transform:none}}
+.preview-tools,.work-tools,.preview-tools button,.play-reel{display:flex;align-items:center}
+.preview-tools{justify-content:center;padding:clamp(16px,2.5vw,40px) 0;gap:12px}
+.preview-tools button,.play-reel{font-size:14px;font-weight:600;border-radius:40px;gap:11px;min-height:46px;padding:0 18px;transition:background .26s,color .26s}
+.preview-tools button{background:#ffffffad}
+.preview-tools button:hover,.play-reel:hover{background:var(--blue);color:white}
+.preview-tools i{width:12px;height:18px;border:1.5px solid;border-radius:3px;position:relative}
+.preview-tools i:after{content:'';width:4px;height:1px;background:currentColor;position:absolute;bottom:1px;left:50%;transform:translateX(-50%)}
+.work-tools{gap:16px}
+.play-reel{background:var(--ink);color:white;white-space:nowrap}
+.play-reel small{font-size:11px;opacity:.8}
+.play-reel i{border-left:9px solid;border-block:6px solid transparent;transition:scale .3s var(--ease)}
+.play-reel:hover i{scale:1.2}
+.viewer{background:#101114;color:white;border:none;padding:0;max-width:none;max-height:none;width:100%;height:100dvh;overflow:auto}
+.viewer[open]{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px}
+.viewer::backdrop{background:#101114}
+.viewer .close{z-index:1;border:1px solid #ffffff63;right:18px;top:max(14px,env(safe-area-inset-top));background:#19191d}
+.viewer .close:hover{background:var(--blue)}
+.viewer video{display:block;width:min(92vw,calc((100dvh - 138px) * 16 / 9),1600px);aspect-ratio:16/9;background:#000}
+.preview-stage{max-width:100%;overflow:auto;overscroll-behavior:contain}
+.preview-stage img{width:min(94vw,calc((100dvh - 160px) * 1.6));margin:auto}
+.preview-stage iframe{display:block;background:white;border:7px solid #353539;border-radius:32px;width:min(404px,94vw);height:min(840px,100dvh - 148px)}
+.viewer>a{font-size:14px;padding:10px}
+.lens{display:none}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .shot.tracking{cursor:none}
+  .lens{display:grid;place-items:center;position:fixed;z-index:8;left:-34px;top:-34px;width:68px;height:68px;pointer-events:none;color:white;opacity:0}
+  .lens:before{content:'';position:absolute;inset:0;z-index:-1;border-radius:50%;background:var(--blue);scale:.52;transition:scale .32s var(--ease)}
+  .lens.active{opacity:1;transition:opacity .14s}
+  .lens.active:before{scale:1}
+  .lens svg{width:28px;height:28px}
+  .pill:active,.plans:active,.layout button:active,.play-reel:active{scale:.97}
+  .pill,.plans,.layout button,.play-reel{transition:scale .22s var(--ease),background .3s,color .3s}
+}
+@media(max-width:1100px){
+  .sectionHead{align-items:start;flex-direction:column}
+  .work-tools{width:100%;justify-content:space-between}
+}
+@media(max-width:760px){
+  .work-tools{gap:6px;flex-wrap:wrap}
+  .play-reel{padding:0 13px;font-size:13px;gap:8px}
+  .layout button{padding-inline:12px}
+  .preview-tools{gap:7px}
+  .preview-tools button{font-size:12px;padding:0 12px;gap:6px;justify-content:center;line-height:1.15}
+  .preview-tools i,.play-reel i{flex:none}
+  .browser-bar i{width:5px;height:5px;box-shadow:8px 0 #bcbcc1,16px 0 #bcbcc1}
+  .preview-stage img{width:max(96vw,min(920px,(100dvh - 164px)*1.6));max-width:none}
+  .preview-stage{width:100%}
+  .preview-stage iframe{margin:auto}
+}
+@media(max-width:395px){.play-reel small{display:none}}
+@media(orientation:landscape) and (max-height:560px){
+  .viewer video{width:min(82vw,177dvh)}
+}

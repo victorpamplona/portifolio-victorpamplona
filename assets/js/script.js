@@ -85,12 +85,14 @@ if (document.documentElement.classList.contains('opening')) {
 }
 
 // Assign a single shared image only during a matching gallery / case navigation.
-function shareCover(transition,other){
+function shareCover(transition,other,leaving){
   if (!transition) return;
   // Cancellation is expected on fast back/forward navigation.
   transition.ready.catch(()=>{});
   if (!motion.matches) return transition.skipTransition();
-  if (!other) return;
+  // Only share the bitmap on the return trip. On entry the cover stays
+  // inside the browser frame, even when the case heading wraps after font load.
+  if (!other || Boolean(gallery) === leaving) return;
   const path = new URL(other).pathname;
   const image = gallery
     ? [...gallery.children].find(link => link.pathname===path)?.querySelector('.shot')
@@ -100,5 +102,84 @@ function shareCover(transition,other){
   const clear=()=>image.style.removeProperty('view-transition-name');
   transition.finished.then(clear,clear);
 }
-window.addEventListener('pageswap',event=>shareCover(event.viewTransition,event.activation?.entry?.url));
-window.addEventListener('pagereveal',event=>shareCover(event.viewTransition,window.navigation?.activation?.from?.url));
+window.addEventListener('pageswap',event=>shareCover(event.viewTransition,event.activation?.entry?.url,true));
+window.addEventListener('pagereveal',event=>shareCover(event.viewTransition,window.navigation?.activation?.from?.url,false));
+
+// Keep media out of the initial load. Closing destroys the embedded page.
+const viewer = document.querySelector('.viewer');
+const stage = viewer.querySelector('.preview-stage');
+const film = viewer.querySelector('video');
+viewer.querySelector('.close').onclick = () => viewer.close();
+viewer.onclick = event => {
+  if (event.target === viewer) viewer.close();
+};
+viewer.onclose = () => {
+  stage?.replaceChildren();
+  if (film) {
+    film.pause();
+    film.removeAttribute('src');
+    film.load();
+  }
+};
+window.addEventListener('pagehide', () => viewer.close());
+
+if (gallery) {
+  const play = document.querySelector('.play-reel');
+  play.hidden = false;
+  play.onclick = () => {
+    viewer.showModal();
+    film.src = '/assets/vx-reel.mp4';
+    film.play().catch(()=>{}); // Native controls remain available.
+  };
+
+  // Custom pointer only over the project image, never over text or controls.
+  const fine = matchMedia('(hover:hover) and (pointer:fine)');
+  const cursor = document.createElement('span');
+  cursor.className = 'lens';
+  cursor.setAttribute('aria-hidden','true');
+  cursor.append(gallery.querySelector('.arrow').cloneNode(true));
+  document.body.append(cursor);
+  function resetPointer(){
+    document.querySelector('.tracking')?.classList.remove('tracking');
+    cursor.classList.remove('active');
+  }
+  gallery.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || !motion.matches || !fine.matches) return;
+    const shot = e.target.closest('.shot');
+    if (!shot) return resetPointer();
+    if (!shot.classList.contains('tracking')) {
+      resetPointer();
+      shot.classList.add('tracking');
+    }
+    cursor.style.transform = 'translate3d('+e.clientX+'px,'+e.clientY+'px,0)';
+    cursor.classList.add('active');
+  });
+  gallery.addEventListener('pointerleave',resetPointer);
+  window.addEventListener('scroll',()=>{
+    if (!gallery.querySelector('.tracking:hover')) resetPointer();
+  },{passive:true});
+  for (const type of ['pageswap','blur','keydown','pointerdown']) {
+    window.addEventListener(type,resetPointer,{passive:true});
+  }
+  motion.addEventListener('change',resetPointer);
+  fine.addEventListener('change',resetPointer);
+} else {
+  const tools = document.querySelector('.preview-tools');
+  tools.hidden = false;
+  tools.querySelector('[data-zoom]').onclick = () => {
+    const image = document.querySelector('.screen img').cloneNode();
+    image.removeAttribute('srcset');
+    stage.replaceChildren(image);
+    viewer.showModal();
+    stage.scrollLeft = 0;
+  };
+  tools.querySelector('[data-phone]').onclick = () => {
+    const phone = document.createElement('iframe');
+    phone.title = document.querySelector('h1').textContent;
+    phone.referrerPolicy = 'no-referrer';
+    phone.sandbox = 'allow-scripts allow-same-origin';
+    phone.src = viewer.querySelector('a').href;
+    stage.replaceChildren(phone);
+    viewer.showModal();
+  };
+}
