@@ -124,8 +124,8 @@ function page(en,index){
   const services=[
     [t('Sites institucionais','Company websites'),t('Apresentamos sua empresa, seus serviços e as pessoas por trás do trabalho. Cada página ajuda o visitante a decidir com quem falar e como começar.','We introduce your company, your services and the people behind the work. Each page helps visitors decide who to talk to and how to start.')],
     ['Landing pages',t('Partimos de uma ação, como agendar uma consulta ou solicitar uma proposta. Organizamos os argumentos e as respostas às principais dúvidas em uma única página.','We start with one goal, such as booking a consultation or requesting a quote. We bring the offer and answers to key questions together on a single page.')],
-    [t('Portfólios','Portfolios'),t('Selecionamos os trabalhos, definimos o ritmo da galeria e construímos uma narrativa para cada projeto, da ideia ao resultado.','We curate the work, set the pace of the gallery and build a story for each project, from idea to finished piece.')],
-    [t('Experiências interativas','Interactive experiences'),t('Desenhamos e programamos animações, elementos em 3D e interações de rolagem para apresentar sua marca de um jeito próprio.','We design and code animations, 3D elements and scroll interactions to give your brand a distinctive way to tell its story.')]
+    [t('Edição de vídeo e motion design','Video editing & motion design'),t('Editamos vídeos para redes sociais, campanhas e sites. Combinamos cortes, trilha e animações de texto e marca para dar ritmo a cada peça.','We edit videos for social media, campaigns and websites. We bring footage, sound, animated type and brand elements together to set the pace of each piece.')],
+    [t('Tráfego pago','Paid media'),t('Planejamos e gerenciamos campanhas para atrair pessoas interessadas no que você oferece. Acompanhamos quais anúncios geram contatos e ajustamos o investimento com base nesses resultados.','We plan and manage ad campaigns to reach people interested in what you offer. We track which ads bring in enquiries and adjust spending based on those results.')]
   ]
   const homepage=()=>`<section class="hero wrap">
     <div class="intro">
@@ -150,7 +150,7 @@ function page(en,index){
     </a>`).join('\n')}</div>
   </section>
   <section class="split wrap" id="servicos">
-    <div class="enter">${tag(t('Serviços','Services'))}<h2>${t('O que<br><em>fazemos.</em>','What<br><em>we do.</em>')}</h2><a class="textlink" href="https://vxcreative-lp.vercel.app/#solucoes" ${external}>${t('Planos e investimento','Plans & pricing (PT)')} ${arrow}</a></div>
+    <div class="enter">${tag(t('Serviços','Services'))}<h2>${t('O que<br><em>fazemos.</em>','What<br><em>we do.</em>')}</h2><a class="plans" href="https://vxcreative-lp.vercel.app/#solucoes" ${external}>${t('Planos e investimento','Plans & pricing (PT)')} ${arrow}</a></div>
     <div class="rows enter">${rows(services,true)}</div>
   </section>
   <section class="studio" id="sobre"><div class="split wrap">
