@@ -1,193 +1,77 @@
-/* ==========================================================================
-   CONFIG — VX Creative
-   Substitua os valores abaixo pelos dados reais antes de publicar.
-   ========================================================================== */
-const CONFIG = {
-  WHATSAPP_NUMBER: '5591981601528',
-  WHATSAPP_MESSAGE: 'Olá! Conheci a VX Creative pelo site e gostaria de conversar sobre um projeto.',
-  EMAIL: 'victorpamplona6@gmail.com',
-  INSTAGRAM: 'https://www.instagram.com/vxcreative_/',
-};
-
-function buildWhatsAppLink(customMessage){
-  const msg = encodeURIComponent(customMessage || CONFIG.WHATSAPP_MESSAGE);
-  return `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${msg}`;
+const motionPreference = '(prefers-reduced-motion: no-preference)';
+export const motion = window.matchMedia(motionPreference);
+const cdn = 'https://cdn.jsdelivr.net/npm/';
+export function loadScript(path) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = cdn + path;
+    script.addEventListener('load', resolve, { once: true });
+    script.addEventListener('error', reject, { once: true });
+    document.head.append(script);
+  });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-
-  /* ---- Wire up every WhatsApp CTA on the page ---- */
-  document.querySelectorAll('[data-whatsapp]').forEach(el => {
-    const custom = el.getAttribute('data-whatsapp-message');
-    el.setAttribute('href', buildWhatsAppLink(custom));
-    el.setAttribute('target', '_blank');
-    el.setAttribute('rel', 'noopener');
-  });
-  document.querySelectorAll('[data-email]').forEach(el => {
-    el.setAttribute('href', `mailto:${CONFIG.EMAIL}`);
-  });
-  document.querySelectorAll('[data-instagram]').forEach(el => {
-    el.setAttribute('href', CONFIG.INSTAGRAM);
-    el.setAttribute('target', '_blank');
-    el.setAttribute('rel', 'noopener');
-  });
-
-  /* ---- Lucide icons ---- */
-  if (window.lucide) { window.lucide.createIcons(); }
-
-  /* ---- Navbar scroll state ---- */
-  const navbar = document.querySelector('.navbar');
-  const onScroll = () => {
-    if (!navbar) return;
-    navbar.classList.toggle('is-scrolled', window.scrollY > 12);
-  };
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  /* ---- Section-aware navigation, without changing native anchor behavior ---- */
-  const navigationLinks = document.querySelectorAll('.navbar__links a[href^="#"]');
-  const sectionMap = new Map(Array.from(navigationLinks).map(link => [link.getAttribute('href').slice(1), link]));
-  if ('IntersectionObserver' in window) {
-    const sections = Array.from(sectionMap.keys()).map(id => document.getElementById(id)).filter(Boolean);
-    const updateActive = id => navigationLinks.forEach(link => {
-      const active = link.getAttribute('href') === '#' + id;
-      link.classList.toggle('is-active', active);
-      if (active) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-    const sectionObserver = new IntersectionObserver(entries => {
-      const candidates = entries.filter(entry => entry.isIntersecting).sort((a,b) => b.intersectionRatio - a.intersectionRatio);
-      if (candidates.length) updateActive(candidates[0].target.id);
-    }, { rootMargin: '-20% 0px -54% 0px', threshold: [0,.15,.4] });
-    sections.forEach(section => sectionObserver.observe(section));
-  }
-
-  /* ---- Mobile menu ---- */
+function setupMenu() {
   const burger = document.querySelector('.navbar__burger');
   const mobileMenu = document.querySelector('.mobile-menu');
-  if (document.body.classList.contains('vx-studio')) {
-    mobileMenu?.setAttribute('data-lenis-prevent', '');
-    import('./studio-motion.js').catch(() => document.documentElement.classList.add('pronto'));
-  }
-  if (burger && mobileMenu) {
-    const desktopNavigation = window.matchMedia('(min-width: 901px)');
-    const menuLinks = Array.from(mobileMenu.querySelectorAll('a[href]'));
-    const focusOrder = [burger, ...menuLinks];
-    let previousOverflow = '';
+  if (!burger || !mobileMenu) return;
+  mobileMenu.setAttribute('data-lenis-prevent', '');
+  const desktopNavigation = window.matchMedia('(min-width: 901px)');
+  const menuLinks = Array.from(mobileMenu.querySelectorAll('a[href]'));
+  const focusOrder = [burger, ...menuLinks];
+  let previousOverflow = '';
 
-    function setMenuOpen(isOpen, restoreFocus = false) {
-      if (mobileMenu.classList.contains('is-open') === isOpen) return;
-      if (isOpen) previousOverflow = document.body.style.overflow;
-      mobileMenu.classList.toggle('is-open', isOpen);
-      mobileMenu.inert = !isOpen;
-      burger.setAttribute('aria-expanded', String(isOpen));
-      burger.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
-      document.body.style.overflow = isOpen ? 'hidden' : previousOverflow;
-      if (isOpen) menuLinks[0]?.focus();
-      else if (restoreFocus) burger.focus();
-    }
-
-    burger.addEventListener('click', () => {
-      setMenuOpen(!mobileMenu.classList.contains('is-open'));
-    });
-
-    menuLinks.forEach(link => link.addEventListener('click', () => {
-      const href = link.getAttribute('href');
-      const destination = href.startsWith('#') && document.getElementById(href.slice(1));
-      setMenuOpen(false, !destination);
-      if (destination) {
-        destination.setAttribute('tabindex', '-1');
-        destination.focus({ preventScroll: true });
-      }
-    }));
-
-    desktopNavigation.addEventListener('change', () => {
-      if (desktopNavigation.matches) setMenuOpen(false);
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (!mobileMenu.classList.contains('is-open')) return;
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        setMenuOpen(false, true);
-      } else if (event.key === 'Tab') {
-        const focusIndex = focusOrder.indexOf(document.activeElement);
-        if (focusIndex === -1 || (event.shiftKey ? focusIndex === 0 : focusIndex === focusOrder.length - 1)) {
-          event.preventDefault();
-          focusOrder[event.shiftKey ? focusOrder.length - 1 : 0].focus();
-        }
-      }
-    });
+  function setMenuOpen(isOpen, restoreFocus = false) {
+    if (mobileMenu.classList.contains('is-open') === isOpen) return;
+    if (isOpen) previousOverflow = document.body.style.overflow;
+    mobileMenu.classList.toggle('is-open', isOpen);
+    mobileMenu.inert = !isOpen;
+    burger.setAttribute('aria-expanded', String(isOpen));
+    burger.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+    document.body.style.overflow = isOpen ? 'hidden' : previousOverflow;
+    if (isOpen) menuLinks[0]?.focus();
+    else if (restoreFocus) burger.focus();
   }
 
-  /* ---- Accessible single-open FAQ accordion ---- */
-  document.querySelectorAll('.faq-item__q').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const item = btn.closest('.faq-item');
-      const shouldOpen = !item.classList.contains('is-open');
-      item.parentElement.querySelectorAll('.faq-item').forEach(other => {
-        other.classList.remove('is-open');
-        const control = other.querySelector('.faq-item__q');
-        const panel = other.querySelector('.faq-item__a');
-        if (control) control.setAttribute('aria-expanded', 'false');
-        if (panel) panel.inert = true;
-      });
-      if (shouldOpen) {
-        item.classList.add('is-open');
-        btn.setAttribute('aria-expanded', 'true');
-        const panel = item.querySelector('.faq-item__a');
-        if (panel) panel.inert = false;
-      }
-    });
+  burger.addEventListener('click', () => {
+    setMenuOpen(!mobileMenu.classList.contains('is-open'));
   });
 
-  const questions = document.querySelector('.studio-questions');
-  const studioQuestions = questions?.querySelectorAll('.studio-questions__button');
-  if (studioQuestions?.length && document.documentElement.classList.contains('js')) {
-    let openQuestion = studioQuestions[0];
-
-    function setQuestionOpen(button, open) {
-      button.closest('.studio-questions__item').classList.toggle('aberto', open);
-      button.setAttribute('aria-expanded', String(open));
-      document.getElementById(button.getAttribute('aria-controls')).inert = !open;
+  menuLinks.forEach(link => link.addEventListener('click', () => {
+    const href = link.getAttribute('href');
+    const destination = href.startsWith('#') && document.getElementById(href.slice(1));
+    setMenuOpen(false, !destination);
+    if (destination) {
+      destination.setAttribute('tabindex', '-1');
+      destination.focus({ preventScroll: true });
     }
+  }));
 
-    studioQuestions.forEach(button => {
-      setQuestionOpen(button, button === openQuestion);
-      button.addEventListener('click', () => {
-        const nextQuestion = button === openQuestion ? null : button;
-        if (openQuestion) setQuestionOpen(openQuestion, false);
-        if (nextQuestion) setQuestionOpen(nextQuestion, true);
-        openQuestion = nextQuestion;
-      });
-      button.disabled = false;
-    });
-    questions.setAttribute('data-accordion-ready', '');
-  }
+  desktopNavigation.addEventListener('change', () => {
+    if (desktopNavigation.matches) setMenuOpen(false);
+  });
 
-  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.addEventListener('keydown', (event) => {
+    if (!mobileMenu.classList.contains('is-open')) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setMenuOpen(false, true);
+    } else if (event.key === 'Tab') {
+      const focusIndex = focusOrder.indexOf(document.activeElement);
+      if (focusIndex === -1 || (event.shiftKey ? focusIndex === 0 : focusIndex === focusOrder.length - 1)) {
+        event.preventDefault();
+        focusOrder[event.shiftKey ? focusOrder.length - 1 : 0].focus();
+      }
+    }
+  });
+}
+
+function setupCaseEffects() {
+  if (!motion.matches) return;
+
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-
-  /* ---- Reveal headings once as they enter the viewport ---- */
-  const vxMotionTargets = document.querySelectorAll('.vx-services__heading h2, .vx-process__intro h2, .vx-about__heading h2, .vx-faq__intro h2, .vx-final h2');
-  if (vxMotionTargets.length && !motionPreference.matches && 'IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('vx-motion-visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: .12, rootMargin: '0px 0px -12px 0px' });
-    vxMotionTargets.forEach(target => {
-      target.classList.add('vx-motion-ready');
-      revealObserver.observe(target);
-    });
-  }
-
-  /* ---- Magnetic microinteractions: fine pointers only, never hijack click ---- */
-  if (!motionPreference.matches && finePointer.matches) {
-    const magnets = document.querySelectorAll('.hero__actions .btn, .navbar__cta .btn, .vx-process__footer .btn, .vx-final__actions .btn');
+  if (finePointer.matches) {
+    const magnets = document.querySelectorAll('.navbar__cta .btn');
     magnets.forEach(button => {
       let raf = 0;
       let x = 0, y = 0;
@@ -213,26 +97,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ---- Atmospheric chapter transitions: observer adds only non-blocking accents ---- */
-  const chapterSections = document.querySelectorAll('#projetos, #servicos, #processo, #sobre, #faq, #contato');
-  if ('IntersectionObserver' in window && chapterSections.length && !motionPreference.matches) {
-    const chapterObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('vx-chapter-entered');
-          chapterObserver.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin:'0px 0px -13% 0px', threshold: .08 });
-    chapterSections.forEach(section => {
-      section.classList.add('vx-chapter-ready');
-      chapterObserver.observe(section);
-    });
-  }
-
-  /* ---- Scroll reveal ---- */
   const revealEls = document.querySelectorAll('[data-reveal]');
-  if ('IntersectionObserver' in window && revealEls.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if ('IntersectionObserver' in window && revealEls.length) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -242,48 +108,59 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
     document.documentElement.classList.add('vx-reveal');
-    revealEls.forEach((el, i) => {
-      el.style.setProperty('--i', i % 6);
-      io.observe(el);
-    });
-  } else {
-    revealEls.forEach(el => el.classList.add('is-visible'));
+    revealEls.forEach(el => io.observe(el));
+  }
+}
+
+setupMenu();
+if (document.body.classList.contains('studio-case')) setupCaseEffects();
+
+let lenis;
+let lenisLoad;
+
+function scrollToAnchor(event) {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+  const link = event.target.closest?.('a[href^="#"]');
+  const hash = link?.getAttribute('href');
+  if (!hash || hash === '#' || link.target || link.hasAttribute('download')) return;
+
+  const target = document.getElementById(hash.slice(1));
+  if (!target) return;
+
+  // Own the click so the native fragment jump does not compete with Lenis.
+  event.preventDefault();
+  if (location.hash !== hash) history.pushState(null, '', hash);
+  if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+  lenis.scrollTo(target);
+}
+
+function loadLenis() {
+  const stylesheet = document.createElement('link');
+  stylesheet.rel = 'stylesheet';
+  stylesheet.href = cdn + 'lenis@1.3.27/dist/lenis.css';
+  document.head.append(stylesheet);
+  return loadScript('lenis@1.3.27/dist/lenis.min.js');
+}
+
+async function syncScroll() {
+  if (!motion.matches) {
+    document.removeEventListener('click', scrollToAnchor);
+    lenis?.destroy();
+    lenis = undefined;
+    return;
   }
 
-  /* ---- Optional contact form -> redirects to WhatsApp with prefilled context ---- */
-  const form = document.querySelector('#contact-form');
-  if (form) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const data = new FormData(form);
-      const name = (data.get('nome') || '').toString().trim();
-      const company = (data.get('empresa') || '').toString().trim();
-      const type = (data.get('tipo') || '').toString().trim();
-      const message = (data.get('mensagem') || '').toString().trim();
-      const feedback = form.querySelector('.form-feedback');
-
-      if (!name || !message) {
-        if (feedback) {
-          feedback.textContent = 'Preencha ao menos seu nome e uma breve mensagem.';
-          feedback.classList.add('is-error');
-        }
-        return;
-      }
-
-      const parts = [
-        `Olá, Victor! Meu nome é ${name}.`,
-        company ? `Empresa/marca: ${company}.` : null,
-        type ? `Tipo de projeto: ${type}.` : null,
-        `Mensagem: ${message}`,
-      ].filter(Boolean);
-
-      if (feedback) {
-        feedback.textContent = 'Mensagem enviada com sucesso. Você será direcionado ao WhatsApp.';
-        feedback.classList.remove('is-error');
-      }
-
-      window.open(buildWhatsAppLink(parts.join(' ')), '_blank', 'noopener');
-      form.reset();
-    });
+  try {
+    await (lenisLoad ??= loadLenis());
+    if (!motion.matches || lenis || !window.Lenis) return;
+    lenis = new window.Lenis({ autoRaf: true, lerp: 0.1 });
+    document.addEventListener('click', scrollToAnchor);
+  } catch {
+    // The browser handles scrolling and anchor links if the CDN fails.
   }
-});
+}
+
+motion.addEventListener('change', syncScroll);
+syncScroll();

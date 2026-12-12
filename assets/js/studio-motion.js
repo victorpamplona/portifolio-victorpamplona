@@ -1,24 +1,7 @@
+import { motion, loadScript } from './script.js';
+
 const root = document.documentElement;
-const motionPreference = '(prefers-reduced-motion: no-preference)';
-const motion = window.matchMedia(motionPreference);
-const cdn = 'https://cdn.jsdelivr.net/npm/';
-
-const pendingScripts = new Map();
-
-function loadScript(path) {
-  if (pendingScripts.has(path)) return pendingScripts.get(path);
-
-  const pending = new Promise((resolve, reject) => {
-    const script = document.createElement('script');
-    script.src = cdn + path;
-    script.addEventListener('load', resolve, { once: true });
-    script.addEventListener('error', reject, { once: true });
-    document.head.append(script);
-  });
-  pendingScripts.set(path, pending);
-  return pending;
-}
-
+const motionPreference = motion.media;
 async function playHeroIntro(heading) {
   try {
     if (!motion.matches || root.classList.contains('pronto')) return;
@@ -102,13 +85,10 @@ function setupProcessTimeline() {
     const anchor = window.innerHeight * 0.62;
     const total = Math.max(rect.height, 1);
     const amount = Math.min(1, Math.max(0, (anchor - rect.top) / total));
-
+    const threshold = window.innerHeight * 0.64;
+    const active = steps.map(step => step.getBoundingClientRect().top <= threshold);
     progress.style.transform = `scaleY(${amount})`;
-
-    steps.forEach(step => {
-      const stepTop = step.getBoundingClientRect().top;
-      step.classList.toggle('ativo', stepTop <= window.innerHeight * 0.64);
-    });
+    steps.forEach((step, index) => step.classList.toggle('ativo', active[index]));
   };
 
   const requestUpdate = () => {
@@ -117,58 +97,66 @@ function setupProcessTimeline() {
     window.requestAnimationFrame(updateTimeline);
   };
 
-  window.addEventListener('scroll', requestUpdate, { passive: true });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        window.addEventListener('scroll', requestUpdate, { passive: true });
+      } else {
+        window.removeEventListener('scroll', requestUpdate);
+      }
+      requestUpdate();
+    }, { rootMargin: '150px 0px' });
+    observer.observe(timeline);
+  } else {
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+  }
   window.addEventListener('resize', requestUpdate, { passive: true });
   updateTimeline();
 }
 setupProcessTimeline();
 
-let lenis;
-let lenisLoad;
-
-function scrollToAnchor(event) {
-  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-
-  const link = event.target.closest?.('a[href^="#"]');
-  const hash = link?.getAttribute('href');
-  if (!hash || hash === '#' || link.target || link.hasAttribute('download')) return;
-
-  const target = document.getElementById(hash.slice(1));
-  if (!target) return;
-
-  // Own the click so the native fragment jump does not compete with Lenis.
-  event.preventDefault();
-  if (location.hash !== hash) history.pushState(null, '', hash);
-  if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
-  target.focus({ preventScroll: true });
-  lenis.scrollTo(target);
+function setupNavigation() {
+  const navigationLinks = document.querySelectorAll('.navbar__links a[href^="#"]');
+  if (!('IntersectionObserver' in window)) return;
+  const sections = Array.from(navigationLinks, link => document.getElementById(link.hash.slice(1))).filter(Boolean);
+  const updateActive = id => navigationLinks.forEach(link => {
+    const active = link.getAttribute('href') === '#' + id;
+    link.classList.toggle('is-active', active);
+    if (active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+  const sectionObserver = new IntersectionObserver(entries => {
+    const candidates = entries.filter(entry => entry.isIntersecting).sort((a,b) => b.intersectionRatio - a.intersectionRatio);
+    if (candidates.length) updateActive(candidates[0].target.id);
+  }, { rootMargin: '-20% 0px -54% 0px', threshold: [0,.15,.4] });
+  sections.forEach(section => sectionObserver.observe(section));
 }
 
-function loadLenis() {
-  const stylesheet = document.createElement('link');
-  stylesheet.rel = 'stylesheet';
-  stylesheet.href = cdn + 'lenis@1.3.27/dist/lenis.css';
-  document.head.append(stylesheet);
-  return loadScript('lenis@1.3.27/dist/lenis.min.js');
-}
+function setupQuestions() {
+  const questions = document.querySelector('.studio-questions');
+  const studioQuestions = questions?.querySelectorAll('.studio-questions__button');
+  if (studioQuestions?.length && document.documentElement.classList.contains('js')) {
+    let openQuestion = studioQuestions[0];
 
-async function syncScroll() {
-  if (!motion.matches) {
-    document.removeEventListener('click', scrollToAnchor);
-    lenis?.destroy();
-    lenis = undefined;
-    return;
-  }
+    function setQuestionOpen(button, open) {
+      button.closest('.studio-questions__item').classList.toggle('aberto', open);
+      button.setAttribute('aria-expanded', String(open));
+      document.getElementById(button.getAttribute('aria-controls')).inert = !open;
+    }
 
-  try {
-    await (lenisLoad ??= loadLenis());
-    if (!motion.matches || lenis || !window.Lenis) return;
-    lenis = new window.Lenis({ autoRaf: true, lerp: 0.1 });
-    document.addEventListener('click', scrollToAnchor);
-  } catch {
-    // The browser handles scrolling and anchor links if the CDN fails.
+    studioQuestions.forEach(button => {
+      setQuestionOpen(button, button === openQuestion);
+      button.addEventListener('click', () => {
+        const nextQuestion = button === openQuestion ? null : button;
+        if (openQuestion) setQuestionOpen(openQuestion, false);
+        if (nextQuestion) setQuestionOpen(nextQuestion, true);
+        openQuestion = nextQuestion;
+      });
+      button.disabled = false;
+    });
+    questions.setAttribute('data-accordion-ready', '');
   }
 }
 
-motion.addEventListener('change', syncScroll);
-syncScroll();
+setupNavigation();
+setupQuestions();
