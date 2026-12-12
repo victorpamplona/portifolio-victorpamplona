@@ -65,3 +65,40 @@ if (gallery) {
   if ('requestIdleCallback' in window) requestIdleCallback(animate,{timeout:1200});
   else setTimeout(animate,600);
 }
+
+// Skip the curtain on interaction; an expired intro must not replay on history restore.
+const signature = document.querySelector('.signature');
+if (document.documentElement.classList.contains('opening')) {
+  const events = new AbortController();
+  function skip(){
+    events.abort();
+    document.documentElement.classList.remove('opening');
+    signature.remove();
+  }
+  for (const type of ['pointerdown','keydown','wheel','touchstart','pagehide']) {
+    window.addEventListener(type,skip,{passive:true,signal:events.signal});
+  }
+  signature.addEventListener('animationend',event=>{
+    if(event.animationName==='curtain') signature.remove();
+  });
+  setTimeout(skip,2800);
+}
+
+// Assign a single shared image only during a matching gallery / case navigation.
+function shareCover(transition,other){
+  if (!transition) return;
+  // Cancellation is expected on fast back/forward navigation.
+  transition.ready.catch(()=>{});
+  if (!motion.matches) return transition.skipTransition();
+  if (!other) return;
+  const path = new URL(other).pathname;
+  const image = gallery
+    ? [...gallery.children].find(link => link.pathname===path)?.querySelector('.shot')
+    : path===document.querySelector('.back')?.pathname && document.querySelector('.story figure img');
+  if (!image || !image.getClientRects().length) return;
+  image.style.viewTransitionName='cover';
+  const clear=()=>image.style.removeProperty('view-transition-name');
+  transition.finished.then(clear,clear);
+}
+window.addEventListener('pageswap',event=>shareCover(event.viewTransition,event.activation?.entry?.url));
+window.addEventListener('pagereveal',event=>shareCover(event.viewTransition,window.navigation?.activation?.from?.url));

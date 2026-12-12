@@ -1,5 +1,7 @@
-import {writeFileSync,mkdirSync,cpSync,existsSync} from 'node:fs'
+import {readFileSync,writeFileSync,mkdirSync,cpSync,existsSync} from 'node:fs'
 const domain='https://vxcreative.vercel.app'
+const mark=readFileSync('assets/branding/vx-monograma-mono-branco.svg','utf8')
+  .replace(/<title>.*?<\/title>/,'').replace('role="img" aria-labelledby="title"','aria-hidden="true"')
 const projects=[
   [
     "as-beauty",
@@ -188,11 +190,25 @@ function page(en,index){
 <meta property="og:type" content="website">
 <meta property="og:image" content="${domain}/assets/${home?'branding/orbit':'images/projects/'+p[2]}.webp">
 <link rel="icon" href="/assets/branding/favicon-vx.svg">
+<style>@view-transition{navigation:auto}</style>
 <link rel="stylesheet" href="/assets/css/style.css">
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':schema})}</script>
 <script type="module" src="/assets/js/script.js"></script>
 </head>
 <body id="topo">
+${home?`<div class="signature" aria-hidden="true">${mark}</div>
+<script>
+  // Show the signature only on the first direct visit in this tab.
+  try {
+    if ((!location.hash || location.hash === '#topo') &&
+        !document.referrer.startsWith(location.origin + '/') &&
+        !sessionStorage.getItem('vx-intro') &&
+        matchMedia('(prefers-reduced-motion:no-preference)').matches) {
+      document.documentElement.classList.add('opening');
+    }
+    sessionStorage.setItem('vx-intro','1');
+  } catch {}
+</script>`:''}
 <a href="#main" class="skip">${t('Pular para o conteúdo','Skip to content')}</a>
 <header><div class="wrap bar">${logo}
 <nav>${links}</nav>
