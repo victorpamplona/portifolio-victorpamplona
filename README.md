@@ -1,24 +1,11 @@
 # VX Creative
 
-[Portfólio da agência](https://vxcreative.vercel.app/) em HTML, CSS e JavaScript. Para testar os módulos localmente, execute `python -m http.server 8000` na raiz e abra [localhost:8000](http://localhost:8000/). Não há etapa de compilação.
+Portfólio estático em português e inglês. Execute `node build.mjs` com Node.js 20+ e sirva a pasta gerada com `python -m http.server 8000 --directory dist`. A Vercel usa a mesma saída. Não há dependências de compilação.
 
-## Onde editar
+- `build.mjs` gera a home e os seis estudos de caso nas duas línguas, metadados, links alternativos e sitemap. A ordem de `projects` define a galeria e a navegação entre cases.
+- `assets/css/style.css` reúne os estilos e as transições de entrada e rolagem.
+- `assets/js/script.js` controla menu, idioma, relógio, galeria e carregamento da cena.
+- `assets/js/sculpture.js` desenha a escultura com WebGL 2. O pôster em `assets/branding/orbit.webp` cobre o carregamento, a ausência de WebGL e movimento reduzido.
+- As licenças de DM Sans e Instrument Serif ficam em `assets/fonts`.
 
-| Área | Arquivos |
-| --- | --- |
-| Página inicial | `index.html`, `assets/css/studio.css` |
-| Seis estudos de caso | Páginas HTML listadas em `sitemap.xml`, `assets/css/cases.css` |
-| Cores, tipografia, cabeçalho e menu | `assets/css/style.css` |
-| Menu, rolagem suave e efeitos dos cases | `assets/js/script.js` |
-| Entrada do título, etapas, FAQ e navegação da home | `assets/js/studio-motion.js` |
-| Galeria e botão flutuante | `assets/js/project-rail.js` |
-| Monograma animado | `assets/js/studio-hero.js` e `assets/js/portfolio-shader.js` |
-
-A home importa o módulo compartilhado por meio de `studio-motion.js`. Os cases carregam o módulo compartilhado diretamente. Os links de contato ficam no HTML de cada página, incluindo a mensagem específica de cada botão de WhatsApp.
-
-## Antes de publicar
-
-- Confira as âncoras da home e os links de retorno dos cases.
-- Teste o menu com teclado e toque, o FAQ e a galeria em telas pequenas e grandes.
-- Confira o conteúdo com movimento reduzido e com os scripts externos indisponíveis.
-- Ao adicionar um projeto, atualize o mapa do site, as imagens responsivas e os metadados da página.
+A cada mudança, gere o site e confira as URLs em `dist/sitemap.xml`, o menu por teclado, a troca de idioma, os dois modos da galeria e a abertura com e sem animação.

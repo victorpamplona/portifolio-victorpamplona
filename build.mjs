@@ -1,0 +1,223 @@
+import {writeFileSync,mkdirSync,cpSync,existsSync} from 'node:fs'
+const domain='https://vxcreative.vercel.app'
+const projects=[
+  [
+    "as-beauty",
+    "AS Beauty Center",
+    "as-beauty-desktop",
+    "as-beauty-two.vercel.app",
+    "Estética avançada",
+    "Aesthetic medicine",
+    "#e9d8cb",
+    "A primeira casa digital da clínica da Dra. Aline Schweitzer, em São José.",
+    "The first website for Dr. Aline Schweitzer’s clinic in São José, Brazil.",
+    "A AS Beauty já tinha uma comunidade no Instagram. Faltava um lugar onde as pessoas pudessem comparar os tratamentos com calma antes de marcar uma consulta.",
+    "AS Beauty already had an audience on Instagram. People needed a place to explore treatment options at their own pace before booking.",
+    "Escolhemos a criomodelagem para abrir a página. A partir dali, o visitante pode explorar tratamentos faciais ou corporais. Cada procedimento tem sua própria página e um caminho direto para agendar.",
+    "We opened with cryomodeling, then gave visitors a choice between facial and body treatments. Each treatment has its own page with a direct route to book a consultation."
+  ],
+  [
+    "dra-siglena",
+    "Dra. Siglena Pantoja",
+    "dra-siglena-desktop",
+    "dra-siglena.vercel.app",
+    "Estética facial e corporal",
+    "Facial and body treatments",
+    "#c5cdcc",
+    "Procedimentos e unidades de atendimento reunidos em um endereço para os pacientes de Belém.",
+    "One place for patients in Belém to explore treatments and find a clinic.",
+    "A Dra. Siglena já atendia uma base de clientes em Belém. Para quem chegava pela primeira vez, a escolha do procedimento e da unidade precisava ficar mais simples.",
+    "Dr. Siglena had an established practice in Belém. New patients needed a simpler way to choose a treatment and find the right location.",
+    "Iniciamos a conversa com um protótipo navegável. Junto com a profissional, refinamos a identidade do site e organizamos os procedimentos por área, com contato específico para cada unidade.",
+    "We started the conversation with a working prototype. Together we refined the visual direction, grouped treatments by area and added separate contact paths for each location."
+  ],
+  [
+    "marcelo-neto-advocacia",
+    "Marcelo Neto Advocacia",
+    "marcelo-site",
+    "advmarceloneto-site.vercel.app",
+    "Direito previdenciário",
+    "Social security law",
+    "#bac6db",
+    "Uma porta de entrada para quem precisa entender os benefícios do INSS.",
+    "A starting point for people navigating Brazil’s social security benefits.",
+    "Trabalhadores, aposentados e pescadores artesanais chegam com dúvidas diferentes. Muitos ainda não sabem o nome do benefício que procuram.",
+    "Workers, retirees and small-scale fishers come with different questions. Many do not yet know the name of the benefit they need.",
+    "Organizamos as informações por benefício, com explicações curtas e orientações sobre documentos. O visitante pode iniciar uma conversa pelo WhatsApp a partir do assunto que está lendo.",
+    "We grouped information by benefit, with brief explanations and guidance on documents. Visitors can start a WhatsApp conversation from the topic they are reading."
+  ],
+  [
+    "vanessa-antunes",
+    "Dra. Vanessa Antunes",
+    "vanessa-desktop",
+    "vanessaantunes.vercel.app",
+    "Direito previdenciário",
+    "Social security law",
+    "#dfd4c7",
+    "A atuação de uma advogada de Belém apresentada em linguagem acessível.",
+    "An accessible introduction to a Belém lawyer’s practice.",
+    "O site precisava apresentar a experiência da advogada e ajudar o visitante a reconhecer sua própria situação em meio a termos previdenciários.",
+    "The website needed to introduce the lawyer’s practice and help visitors recognise their situation amid unfamiliar legal terms.",
+    "Demos destaque às áreas de atendimento e aproximamos cada orientação do canal de contato. A hierarquia dos títulos permite percorrer os temas sem precisar ler a página inteira.",
+    "We brought practice areas to the foreground and placed contact options next to relevant guidance. Clear headings help people scan the page for their question."
+  ],
+  [
+    "vitoria-pamplona",
+    "Vitória Pamplona",
+    "vitoria-desktop",
+    "www.vitoriapamplona.com.br",
+    "Nail design",
+    "Nail design",
+    "#e9cfd4",
+    "Um portfólio de unhas que aproxima a escolha do estilo e o agendamento em São José.",
+    "A nail portfolio that takes clients from choosing a style to booking in São José.",
+    "As clientes escolhem pelo acabamento. A página precisava valorizar as fotografias e responder às dúvidas sobre os serviços e a localização do atendimento.",
+    "Clients choose by looking at the details. The page needed to highlight the photography while making services and location easy to find.",
+    "Combinamos a galeria com uma apresentação direta dos serviços. No celular, a cliente pode comparar técnicas, consultar o endereço e abrir o WhatsApp para reservar um horário.",
+    "We paired the gallery with a concise service guide. On a phone, clients can compare techniques, find the studio and open WhatsApp to book a time."
+  ],
+  [
+    "cp-volei",
+    "Escola CP Vôlei",
+    "cp-volei-site",
+    "cpvolei.vercel.app",
+    "Escola esportiva",
+    "Volleyball school",
+    "#e7ca97",
+    "A energia da quadra em um site para futuros alunos e suas famílias.",
+    "The energy of the court, brought online for future players and their families.",
+    "A escola de Belém precisava mostrar como são as aulas e orientar os responsáveis que estavam pesquisando turmas pela primeira vez.",
+    "The school in Belém needed to show what training feels like and guide parents exploring classes for the first time.",
+    "Usamos ritmo visual e contraste para apresentar a escola. As informações sobre as turmas levam ao convite para marcar uma aula experimental pelo WhatsApp.",
+    "Bold contrast and changes of pace introduce the school. Class information leads directly to an invitation to arrange a trial session on WhatsApp."
+  ]
+]
+
+function page(en,index){
+  const t=(pt,eng)=>en?eng:pt
+  const home=index<0, p=projects[index], base=en?'/en/':'/', file=home?'':p[0]+'.html'
+  const title=(home?t('Estúdio de design e desenvolvimento web','Web design and development studio'):p[1])+' — VX Creative'
+  const description=home?t('A VX Creative une direção de arte e desenvolvimento para criar sites sob medida.','VX Creative brings art direction and development together to build bespoke websites.'):p[7+en]
+  const wa='https://wa.me/5591981601528?text='+encodeURIComponent(t('Olá, Victor! Gostaria de conversar sobre um projeto com a VX Creative.','Hi Victor! I’d like to discuss a project with VX Creative.'))
+  const arrow='<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>'
+  const logo=`<a href="${base}#topo" class="logo" aria-label="VX Creative"><img width="108" height="53" alt="" src="/assets/branding/vx-monograma-mono-branco.svg">Creative</a>`
+  const contact=t('Iniciar projeto','Start a project')
+  const nav=[['projetos',t('Projetos','Work')],['servicos',t('Serviços','Services')],['sobre',t('Estúdio','Studio')],['faq','FAQ']]
+  const links=nav.map(([id,label])=>`<a href="${base}#${id}">${label}</a>`).join('\n')
+  const lang=(english)=>`<a lang="${english?'en':'pt-BR'}" hreflang="${english?'en':'pt-BR'}" ${english===en?'aria-current="page"':''} href="${english?'/en/':'/'}${file}">${english?'EN':'PT'}</a>`
+  const external='target="_blank" rel="noopener"'
+  const instagram=`<a href="https://www.instagram.com/vxcreative_/" ${external}>Instagram ${arrow}</a>`
+  const picture=(item,first=false)=>{
+    const src='/assets/images/projects/'+item[2],wide=item[2]==='vanessa-desktop'
+    return `<img src="${src}.webp" srcset="${src}-480.webp 480w, ${src}-800.webp 800w, ${src}.webp ${wide?1600:1200}w" sizes="${first?'90vw':'(max-width: 760px) 88vw, 56vw'}" width="${wide?1600:1200}" height="${wide?797:750}" alt="${t('Site de','Website for')} ${item[1]}" ${first?'fetchpriority="high"':'loading="lazy"'} decoding="async">`
+  }
+  const num=i=>String(i+1).padStart(2,'0')
+  const tag=text=>`<span class="tag">${text}</span>`
+  const rows=(arr,open=false)=>arr.map(([q,a],i)=>`<details name="${open?'services':'questions'}"${open&&!i?' open':''}><summary><small>${num(i)}</small>${q}<i></i></summary><p>${a}</p></details>`).join('\n')
+  const questions=[
+    [t('Quanto custa um site?','How much does a website cost?'),t('O valor depende da quantidade de páginas, das interações e das integrações. Na primeira conversa, definimos o escopo para enviar uma proposta com valores e prazos.','Pricing depends on pages, interactions and integrations. Our first conversation defines the scope so we can send a proposal with a price and timeline.')],
+    [t('Quanto tempo leva?','How long does it take?'),t('Reservamos em geral de 5 a 7 dias para o design e o desenvolvimento. O prazo total inclui planejamento, revisão e publicação. Combinamos as datas antes de começar.','We typically set aside 5–7 days for design and development. The full schedule includes planning, review and launch. We agree on dates before we start.')],
+    [t('Preciso ter fotos e textos prontos?','Do I need final images and copy?'),t('Podemos começar com o que você já tem. No planejamento, listamos os materiais que faltam e combinamos quem vai preparar cada um.','We can start with what you have. During planning we list what’s missing and agree on who will prepare each item.')],
+    [t('Como vocês trabalham mobile e SEO?','How do you handle mobile and SEO?'),t('Testamos a navegação em diferentes larguras de tela e cuidamos de títulos, descrições, estrutura e desempenho. O posicionamento nas buscas também depende do conteúdo e da concorrência.','We test navigation at different screen sizes and look after titles, descriptions, structure and performance. Rankings also depend on content and competition.')],
+    [t('E depois da publicação?','What happens after launch?'),t('As revisões fazem parte do desenvolvimento. Depois da entrega, podemos combinar manutenção ou novas páginas conforme o site evoluir.','Revisions are part of development. After handover, we can arrange maintenance or add pages as your website evolves.')]
+  ]
+  const services=[
+    [t('Sites institucionais','Company websites'),t('Apresentamos sua empresa, seus serviços e as pessoas por trás do trabalho. Cada página ajuda o visitante a decidir com quem falar e como começar.','We introduce your company, your services and the people behind the work. Each page helps visitors decide who to talk to and how to start.')],
+    ['Landing pages',t('Partimos de uma ação, como agendar uma consulta ou solicitar uma proposta. Organizamos os argumentos e as respostas às principais dúvidas em uma única página.','We start with one goal, such as booking a consultation or requesting a quote. We bring the offer and answers to key questions together on a single page.')],
+    [t('Portfólios','Portfolios'),t('Selecionamos os trabalhos, definimos o ritmo da galeria e construímos uma narrativa para cada projeto, da ideia ao resultado.','We curate the work, set the pace of the gallery and build a story for each project, from idea to finished piece.')],
+    [t('Experiências interativas','Interactive experiences'),t('Desenhamos e programamos animações, elementos em 3D e interações de rolagem para apresentar sua marca de um jeito próprio.','We design and code animations, 3D elements and scroll interactions to give your brand a distinctive way to tell its story.')]
+  ]
+  const homepage=()=>`<section class="hero wrap">
+    <div class="intro">
+      ${tag(t('Estúdio independente de design web','Independent web design studio'))}
+      <h1><span><b>${t('Sites com','Websites with')}</b></span><span><em>${t('identidade.','character.')}</em></span></h1>
+      <p>${description}</p>
+      <a class="pill dark down" href="#projetos">${t('Explorar projetos','Explore work')} ${arrow}</a>
+    </div>
+    <div class="art"><img src="/assets/branding/orbit.webp" width="1100" height="1100" fetchpriority="high" alt=""><canvas aria-hidden="true"></canvas></div>
+    <div class="baseline">
+      <span class="location"><i></i>${t('Horário de Brasília','Brasília time')} <time></time></span>
+      <span class="edition">VX — ${t('Estudo de forma','Form study')} 01
+      <button class="pause" hidden data-play="${t('Animar escultura','Play animation')}" data-pause="${t('Pausar escultura','Pause animation')}"><i></i></button></span>
+    </div>
+  </section>
+  <section id="projetos" class="work wrap">
+    <div class="sectionHead enter"><h2>${t('Projetos <em>selecionados</em>','Selected <em>work</em>')}<sup>06</sup></h2>
+    <div class="layout" hidden><button aria-pressed="true" data-layout="gallery">${t('Galeria','Gallery')}</button><button aria-pressed="false" data-layout="list">${t('Lista','List')}</button></div></div>
+    <div class="gallery">${projects.map((item,i)=>`<a class="project" style="--tone:${item[6]}" href="${base}${item[0]}.html">
+      <div class="caption"><small>${num(i)} / 06</small><h3>${item[1]}</h3><p>${item[4+en]}</p><span>${t('Ver projeto','View project')} ${arrow}</span></div>
+      <div class="shot">${picture(item)}</div>
+    </a>`).join('\n')}</div>
+  </section>
+  <section class="split wrap" id="servicos">
+    <div class="enter">${tag(t('Serviços','Services'))}<h2>${t('O que<br><em>fazemos.</em>','What<br><em>we do.</em>')}</h2><a class="textlink" href="https://vxcreative-lp.vercel.app/#solucoes" ${external}>${t('Planos e investimento','Plans & pricing (PT)')} ${arrow}</a></div>
+    <div class="rows enter">${rows(services,true)}</div>
+  </section>
+  <section class="studio" id="sobre"><div class="split wrap">
+    <figure class="enter"><img loading="lazy" src="/assets/images/profile/victor-pamplona-fundador-vx-creative.jpg" alt="Victor Pamplona" width="960" height="1200"><figcaption>Victor Pamplona <span>${t('Fundador','Founder')}</span></figcaption></figure>
+    <div class="enter">${tag(t('O estúdio','The studio'))}<h2>${t('Por trás<br>da <em>VX.</em>','Behind<br>the <em>studio.</em>')}</h2>
+    <p>${t('Sou Victor Pamplona. Criei a VX Creative para trabalhar de perto com quem está construindo uma marca. Conduzo cada projeto da primeira conversa à publicação.','I’m Victor Pamplona. I started VX Creative to work closely with people building a brand. I lead every project from our first conversation to launch.')}</p>
+    <p>${t('Começamos pelo que seu cliente precisa encontrar. Desenho a estrutura, apresento uma versão navegável e, com seu feedback, refino os detalhes antes de colocar o site no ar.','We start with what your customers need to find. I map the pages, share a working prototype and use your feedback to refine the details before launch.')}</p>
+    ${instagram}</div></div>
+  </section>
+  <section class="split wrap" id="faq"><div class="enter">${tag('FAQ')}<h2>${t('Dúvidas<br><em>frequentes.</em>','Common<br><em>questions.</em>')}</h2></div><div class="rows enter">${rows(questions)}</div></section>`
+  const next=projects[(index+1)%projects.length]
+  const story=()=>`<article class="wrap story">
+    <a class="back" href="${base}#projetos">${arrow}${t('Todos os projetos','All work')}</a>
+    <h1>${p[1]}</h1>
+    <div class="storyhead"><div>${tag(p[4+en])}<p>${description}</p></div><a class="pill dark" href="https://${p[3]}/" ${external}>${t('Visitar site','Visit website')} ${arrow}</a></div>
+    <figure style="--tone:${p[6]}">${picture(p,true)}</figure>
+    <section class="split"><h2 class="enter">${t('O <em>projeto.</em>','The <em>project.</em>')}</h2><div class="enter"><h3>${t('Ponto de partida','Starting point')}</h3><p>${p[9+en]}</p><h3>${t('Direção criativa','Creative direction')}</h3><p>${p[11+en]}</p></div></section>
+    <a class="next" href="${base}${next[0]}.html">${tag(t('Próximo projeto','Next project'))}<h2>${next[1]} ${arrow}</h2></a>
+  </article>`
+  const schema=home?[{'@type':'Organization',name:'VX Creative',url:domain,logo:domain+'/assets/branding/favicon-vx.svg',sameAs:['https://www.instagram.com/vxcreative_/']},{'@type':'FAQPage',mainEntity:questions.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}]:[{'@type':'CreativeWork',name:p[1],description,url:domain+base+file,creator:{'@type':'Organization',name:'VX Creative'}}]
+  return `<!doctype html>
+<html lang="${t('pt-BR','en')}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<meta name="description" content="${description}">
+<link rel="canonical" href="${domain+base+file}">
+<link rel="alternate" hreflang="pt-BR" href="${domain}/${file}">
+<link rel="alternate" hreflang="en" href="${domain}/en/${file}">
+<link rel="alternate" hreflang="x-default" href="${domain}/${file}">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}">
+<meta property="og:url" content="${domain+base+file}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="${domain}/assets/${home?'branding/orbit':'images/projects/'+p[2]}.webp">
+<link rel="icon" href="/assets/branding/favicon-vx.svg">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':schema})}</script>
+<script type="module" src="/assets/js/script.js"></script>
+</head>
+<body id="topo">
+<a href="#main" class="skip">${t('Pular para o conteúdo','Skip to content')}</a>
+<header><div class="wrap bar">${logo}
+<nav>${links}</nav>
+<div class="langs">${lang(false)}<span>/</span>${lang(true)}</div>
+<a class="pill blue" href="${wa}" ${external}>${contact} ${arrow}</a>
+<button aria-expanded="false" aria-controls="menu" class="burger" aria-label="Menu"><i></i><i></i></button>
+</div></header>
+<dialog id="menu" aria-label="Menu"><button class="close" aria-label="${t('Fechar','Close')}"></button>${links}<a href="${wa}" class="pill blue" ${external}>${contact} ${arrow}</a></dialog>
+<main id="main">${home?homepage():story()}</main>
+<footer id="contato"><div class="wrap"><div class="enter">${tag(t('Contato','Contact'))}<h2>${t('Vamos <em>conversar?</em>','Let’s <em>talk.</em>')}</h2>
+<div class="channels"><a class="pill" href="${wa}" ${external}>WhatsApp ${arrow}</a><a href="mailto:victorpamplona6@gmail.com">${t('Enviar e-mail','Send an email')} ${arrow}</a>${instagram}</div></div>
+<div class="bottom">${logo}<small>© ${new Date().getFullYear()} VX Creative</small><a href="#topo">${t('Voltar ao topo','Back to top')} ${arrow}</a></div></div></footer>
+</body></html>\n`
+}
+
+mkdirSync('dist/en',{recursive:true})
+cpSync('assets','dist/assets',{recursive:true})
+if(existsSync('robots.txt')) cpSync('robots.txt','dist/robots.txt')
+const urls=[]
+for(const en of [false,true]){
+  for(let index=-1;index<projects.length;index++){
+    const dir=en?'en/':''
+    const file=index===-1?'index.html':projects[index][0]+'.html'
+    writeFileSync('dist/'+dir+file,page(en,index))
+    urls.push(domain+'/'+dir+(index===-1?'':file))
+  }
+}
+writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(url=>'  <url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>\n')
