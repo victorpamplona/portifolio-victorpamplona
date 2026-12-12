@@ -145,8 +145,7 @@ function page(en,index){
   </section>
   <section id="projetos" class="work wrap">
     <div class="sectionHead enter"><h2>${t('Projetos <em>selecionados</em>','Selected <em>work</em>')}<sup>06</sup></h2>
-    <div class="work-tools"><button class="play-reel" hidden aria-haspopup="dialog"><i></i>Showreel <small>00:24</small></button>
-    <div class="layout" hidden><button aria-pressed="true" data-layout="gallery">${t('Galeria','Gallery')}</button><button aria-pressed="false" data-layout="list">${t('Lista','List')}</button></div></div></div>
+    <div class="layout" hidden><button aria-pressed="true" data-layout="gallery">${t('Galeria','Gallery')}</button><button aria-pressed="false" data-layout="list">${t('Lista','List')}</button></div></div>
     <div class="gallery">${projects.map((item,i)=>`<a class="project" style="--tone:${item[6]}" href="${base}${item[0]}.html">
       <div class="caption"><small>${num(i)} / 06</small><h3>${item[1]}</h3><p>${item[4+en]}</p><span>${t('Ver projeto','View project')} ${arrow}</span></div>
       <div class="shot">${picture(item)}</div>
@@ -224,11 +223,11 @@ ${home?`<div class="signature" aria-hidden="true">${mark}</div>
 <button aria-expanded="false" aria-controls="menu" class="burger" aria-label="Menu"><i></i><i></i></button>
 </div></header>
 <dialog id="menu" aria-label="Menu"><button class="close" aria-label="${t('Fechar','Close')}"></button>${links}<a href="${wa}" class="pill blue" ${external}>${contact} ${arrow}</a></dialog>
-<dialog class="viewer" aria-label="${home?'Showreel VX Creative':p[1]}">
+${home?'':`<dialog class="viewer" aria-label="${p[1]}">
   <button class="close" aria-label="${t('Fechar','Close')}"></button>
-  ${home?`<video playsinline controls preload="none" aria-label="VX Creative — Showreel"></video>`:`<div class="preview-stage"></div>
-  <a href="https://${p[3]}/" ${external}>${t('Abrir site em outra aba','Open site in a new tab')} ${arrow}</a>`}
-</dialog>
+  <div class="preview-stage"></div>
+  <a href="https://${p[3]}/" ${external}>${t('Abrir site em outra aba','Open site in a new tab')} ${arrow}</a>
+</dialog>`}
 <main id="main">${home?homepage():story()}</main>
 <footer id="contato"><div class="wrap"><div class="enter">${tag(t('Contato','Contact'))}<h2>${t('Vamos <em>conversar?</em>','Let’s <em>talk.</em>')}</h2>
 <div class="channels"><a class="pill" href="${wa}" ${external}>WhatsApp ${arrow}</a><a href="mailto:victorpamplona6@gmail.com">${t('Enviar e-mail','Send an email')} ${arrow}</a>${instagram}</div></div>

@@ -105,33 +105,7 @@ function shareCover(transition,other,leaving){
 window.addEventListener('pageswap',event=>shareCover(event.viewTransition,event.activation?.entry?.url,true));
 window.addEventListener('pagereveal',event=>shareCover(event.viewTransition,window.navigation?.activation?.from?.url,false));
 
-// Keep media out of the initial load. Closing destroys the embedded page.
-const viewer = document.querySelector('.viewer');
-const stage = viewer.querySelector('.preview-stage');
-const film = viewer.querySelector('video');
-viewer.querySelector('.close').onclick = () => viewer.close();
-viewer.onclick = event => {
-  if (event.target === viewer) viewer.close();
-};
-viewer.onclose = () => {
-  stage?.replaceChildren();
-  if (film) {
-    film.pause();
-    film.removeAttribute('src');
-    film.load();
-  }
-};
-window.addEventListener('pagehide', () => viewer.close());
-
 if (gallery) {
-  const play = document.querySelector('.play-reel');
-  play.hidden = false;
-  play.onclick = () => {
-    viewer.showModal();
-    film.src = '/assets/vx-reel.mp4';
-    film.play().catch(()=>{}); // Native controls remain available.
-  };
-
   // Custom pointer only over the project image, never over text or controls.
   const fine = matchMedia('(hover:hover) and (pointer:fine)');
   const cursor = document.createElement('span');
@@ -164,6 +138,15 @@ if (gallery) {
   motion.addEventListener('change',resetPointer);
   fine.addEventListener('change',resetPointer);
 } else {
+  const viewer = document.querySelector('.viewer');
+  const stage = viewer.querySelector('.preview-stage');
+  viewer.querySelector('.close').onclick = () => viewer.close();
+  viewer.onclick = event => {
+    if (event.target === viewer) viewer.close();
+  };
+  viewer.onclose = () => stage.replaceChildren();
+  window.addEventListener('pagehide', () => viewer.close());
+
   const tools = document.querySelector('.preview-tools');
   tools.hidden = false;
   tools.querySelector('[data-zoom]').onclick = () => {
