@@ -132,6 +132,13 @@ summary i:after,summary i:before{content:'';position:absolute;left:0;top:50%;wid
 summary i:after{transform:rotate(90deg)}
 details[open] i{transform:rotate(45deg)}
 details[open] summary,summary:hover{color:var(--blue)}
+.service-link{
+  display:flex;align-items:center;gap:9px;width:fit-content;min-height:44px;
+  margin:12px 0 -9px;border-radius:5px;color:#123fd5;font-size:15px;font-weight:650;
+  text-decoration:underline;text-underline-offset:5px;text-decoration-color:#123fd54d;
+  transition:text-decoration-color .25s;
+}
+.service-link:hover,.service-link:focus-visible{text-decoration-color:currentColor}
 details p{padding:0 8% 34px 10%;color:#42454a;font-size:clamp(17px,1.32vw,24px);animation:appear .4s var(--ease)}
 .studio{background:var(--ink);color:white}
 .studio .split{align-items:center;border:0}

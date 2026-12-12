@@ -107,7 +107,8 @@ function page(en,index){
   const message=home
     ? t('Olá, Victor! Gostaria de conversar sobre um projeto com a VX Creative.','Hi Victor! I’d like to discuss a project with VX Creative.')
     : t(`Olá, Victor! Vi o projeto “${p[1]}” no portfólio da VX Creative. Podemos conversar sobre um site nesse estilo para o meu negócio?`,`Hi Victor! I saw the ${p[1]} project in the VX Creative portfolio. Could we discuss a similar website for my business?`)
-  const wa='https://wa.me/5591981601528?text='+encodeURIComponent(message)
+  const whatsapp=text=>'https://wa.me/5591981601528?text='+encodeURIComponent(text)
+  const wa=whatsapp(message)
   const arrow='<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>'
   const logo=`<a href="${base}#topo" class="logo" aria-label="VX Creative"><img width="108" height="53" alt="" src="/assets/branding/vx-monograma-mono-branco.svg">Creative</a>`
   const contact=t('Iniciar projeto','Start a project')
@@ -122,7 +123,15 @@ function page(en,index){
   }
   const num=i=>String(i+1).padStart(2,'0')
   const tag=text=>`<span class="tag">${text}</span>`
-  const rows=(arr,open=false)=>arr.map(([q,a],i)=>`<details name="${open?'services':'questions'}"${open&&!i?' open':''}><summary><small>${num(i)}</small>${q}<i></i></summary><p>${a}</p></details>`).join('\n')
+  const serviceLink=(name,topic)=>{
+    const text=t(`Olá, Victor! Vi os serviços da VX Creative e gostaria de conversar sobre ${topic}.`,`Hi Victor! I saw VX Creative’s services and would like to discuss ${topic}.`)
+    const label=t('Conversar no WhatsApp','Chat on WhatsApp')
+    return `<a class="service-link" href="${whatsapp(text)}" ${external} aria-label="${label} — ${name}">${label} ${arrow}</a>`
+  }
+  const rows=(arr,isService=false)=>arr.map(([q,a,topic],i)=>`<details name="${isService?'services':'questions'}"${isService&&!i?' open':''}>
+    <summary><small>${num(i)}</small>${q}<i></i></summary>
+    <p>${a}${topic?serviceLink(q,topic):''}</p>
+  </details>`).join('\n')
   const questions=[
     [t('Quanto custa um site?','How much does a website cost?'),t('O valor depende da quantidade de páginas, das interações e das integrações. Na primeira conversa, definimos o escopo para enviar uma proposta com valores e prazos.','Pricing depends on pages, interactions and integrations. Our first conversation defines the scope so we can send a proposal with a price and timeline.')],
     [t('Quanto tempo leva?','How long does it take?'),t('Reservamos em geral de 5 a 7 dias para o design e o desenvolvimento. O prazo total inclui planejamento, revisão e publicação. Combinamos as datas antes de começar.','We typically set aside 5–7 days for design and development. The full schedule includes planning, review and launch. We agree on dates before we start.')],
@@ -131,10 +140,10 @@ function page(en,index){
     [t('E depois da publicação?','What happens after launch?'),t('As revisões fazem parte do desenvolvimento. Depois da entrega, podemos combinar manutenção ou novas páginas conforme o site evoluir.','Revisions are part of development. After handover, we can arrange maintenance or add pages as your website evolves.')]
   ]
   const services=[
-    [t('Sites institucionais','Company websites'),t('Apresentamos sua empresa, seus serviços e as pessoas por trás do trabalho. Cada página ajuda o visitante a decidir com quem falar e como começar.','We introduce your company, your services and the people behind the work. Each page helps visitors decide who to talk to and how to start.')],
-    ['Landing pages',t('Partimos de uma ação, como agendar uma consulta ou solicitar uma proposta. Organizamos os argumentos e as respostas às principais dúvidas em uma única página.','We start with one goal, such as booking a consultation or requesting a quote. We bring the offer and answers to key questions together on a single page.')],
-    [t('Edição de vídeo e motion design','Video editing & motion design'),t('Editamos vídeos para redes sociais, campanhas e sites. Combinamos cortes, trilha e animações de texto e marca para dar ritmo a cada peça.','We edit videos for social media, campaigns and websites. We bring footage, sound, animated type and brand elements together to set the pace of each piece.')],
-    [t('Tráfego pago','Paid media'),t('Planejamos e gerenciamos campanhas para atrair pessoas interessadas no que você oferece. Acompanhamos quais anúncios geram contatos e ajustamos o investimento com base nesses resultados.','We plan and manage ad campaigns to reach people interested in what you offer. We track which ads bring in enquiries and adjust spending based on those results.')]
+    [t('Sites institucionais','Company websites'),t('Apresentamos sua empresa, seus serviços e as pessoas por trás do trabalho. Cada página ajuda o visitante a decidir com quem falar e como começar.','We introduce your company, your services and the people behind the work. Each page helps visitors decide who to talk to and how to start.'),t('um site institucional para a minha empresa','a website for my company')],
+    ['Landing pages',t('Partimos de uma ação, como agendar uma consulta ou solicitar uma proposta. Organizamos os argumentos e as respostas às principais dúvidas em uma única página.','We start with one goal, such as booking a consultation or requesting a quote. We bring the offer and answers to key questions together on a single page.'),t('uma landing page para minha oferta','a landing page for my offer')],
+    [t('Edição de vídeo e motion design','Video editing & motion design'),t('Editamos vídeos para redes sociais, campanhas e sites. Combinamos cortes, trilha e animações de texto e marca para dar ritmo a cada peça.','We edit videos for social media, campaigns and websites. We bring footage, sound, animated type and brand elements together to set the pace of each piece.'),t('edição de vídeo e motion design para a minha marca','video editing and motion design for my brand')],
+    [t('Tráfego pago','Paid media'),t('Planejamos e gerenciamos campanhas para atrair pessoas interessadas no que você oferece. Acompanhamos quais anúncios geram contatos e ajustamos o investimento com base nesses resultados.','We plan and manage ad campaigns to reach people interested in what you offer. We track which ads bring in enquiries and adjust spending based on those results.'),t('tráfego pago para o meu negócio','paid media campaigns for my business')]
   ]
   const homepage=()=>`<section class="hero wrap">
     <div class="intro">
