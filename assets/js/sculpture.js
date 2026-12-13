@@ -19,7 +19,7 @@ vec3 turn(vec3 v){
   return v;
 }
 void main(){
-  layer=float(gl_InstanceID)-5.;
+  layer=5.-float(gl_InstanceID);
   vec3 p=point;
   p.z=p.z*.21+layer*(.133+spread*.15+.018*sin(spin.x*1.3));
   pos=turn(p);
@@ -34,7 +34,8 @@ in float layer;
 
 out vec4 color;
 float band(float x,float center,float width){
-  return exp(-pow(abs(x-center)/width,2.));
+  float d=(x-center)/width;
+  return exp(-d*d);
 }
 void main(){
   vec3 view=normalize(vec3(-pos.xy*.14,1.));
@@ -42,7 +43,8 @@ void main(){
   vec3 r=reflect(-view,N);
   float x=dot(r,normalize(vec3(.34,1.,-.18)));
   float y=dot(r,normalize(vec3(-1.,.25,-.32)));
-  float fresnel=pow(1.-max(dot(N,view),0.),3.);
+  float rim=1.-max(dot(N,view),0.);
+  float fresnel=rim*rim*rim;
   vec3 blue=mix(vec3(.008,.025,.25),vec3(.07,.29,1.),smoothstep(-.61,.5,x));
   blue+=vec3(.33,.56,1.)*band(x,.57,.24);
   blue*=1.-.55*band(y,-.2,.11);
@@ -80,7 +82,12 @@ function geometry(){
   // Triangulate each horizontal strip of the concave front and back faces.
   const face=outline.map(([x,y],i)=>[x-inset[i][0],y-inset[i][1]])
   const levels=[...new Set(face.map(p=>p[1]))].sort((a,b)=>a-b)
-  for(const side of [-1,1]){
+  // Keep both halves wound outwards so WebGL can discard back faces.
+  function quad(f,side){
+    if(side>0)indices.push(f,f+2,f+1,f+2,f+3,f+1)
+    else indices.push(f,f+1,f+2,f+2,f+1,f+3)
+  }
+  for(const side of [1,-1]){
     for(let k=1;k<levels.length;k++){
       const lo=levels[k-1],hi=levels[k],mid=(lo+hi)/2
       const spans=[]
@@ -94,7 +101,7 @@ function geometry(){
         const f=data.length/6
         for(const h of [lo,hi])for(const x of [spans[j](h),spans[j+1](h)])
           data.push((x-241)/126,(102-h)/126,.23*side,0,0,side)
-        indices.push(f,f+1,f+2,f+2,f+1,f+3)
+        quad(f,side)
       }
     }
     edges.forEach((_,i)=>{
@@ -104,7 +111,7 @@ function geometry(){
           vertex(p,Math.max(0,j)*Math.PI/12,i,side)
           if(j<0)data[data.length-4]=0
         }
-        if(j<6)indices.push(f,f+1,f+2,f+1,f+2,f+3)
+        if(j<6)quad(f,side)
       }
     })
   }
@@ -123,6 +130,7 @@ function init(canvas,button){
   if(!gl.getProgramParameter(program,gl.LINK_STATUS))return
   gl.useProgram(program)
   gl.enable(gl.DEPTH_TEST)
+  gl.enable(gl.CULL_FACE)
   const {points,indices}=geometry()
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer())
   gl.bufferData(gl.ARRAY_BUFFER,points,gl.STATIC_DRAW)
@@ -139,25 +147,27 @@ function init(canvas,button){
   function draw(){
     gl.uniform3f(spin,phase,x,y)
     const progress=Math.min(1,Math.max(0,scrollY/(innerHeight*.64)))
-    gl.uniform1f(spread,progress)
     if(travel!==progress){
       travel=progress
+      gl.uniform1f(spread,progress)
       canvas.style.translate='0 '+Math.round(progress*Math.min(innerHeight*.18,canvas.width*.12))+'px'
     }
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
     gl.drawElementsInstanced(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0,11)
-    canvas.classList.add('live')
   }
   function tick(now){
     frame=requestAnimationFrame(tick)
-    if(now-last<31)return
-    phase+=Math.min(48,now-last)*.001
+    // Preserve the same rotation speed and pointer response at any refresh rate.
+    const dt=last?Math.min(64,now-last):0
     last=now
-    x+=(tx-x)*.085;y+=(ty-y)*.085
+    phase+=dt*.001
+    const ease=1-Math.exp(-dt/375)
+    x+=(tx-x)*ease;y+=(ty-y)*ease
     draw()
   }
   function sync(){
     cancelAnimationFrame(frame)
+    last=0
     if(visible&&!paused&&!document.hidden)frame=requestAnimationFrame(tick)
     button.setAttribute('aria-label',paused?button.dataset.play:button.dataset.pause)
     button.setAttribute('aria-pressed',String(paused))
@@ -167,7 +177,9 @@ function init(canvas,button){
     if(px<1)return
     canvas.width=canvas.height=px
     gl.viewport(0,0,px,px)
+    travel=-1
     draw()
+    canvas.classList.add('live')
   })
   size.observe(canvas)
   const watcher=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()})
