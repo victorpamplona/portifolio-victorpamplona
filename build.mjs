@@ -107,6 +107,183 @@ const projects=[
   ]
 ]
 
+const visuals={
+  "as-beauty": {
+    "display": "Cormorant Garamond",
+    "body": "Montserrat",
+    "colors": [
+      "#232623",
+      "#816D4A",
+      "#C3B9AF",
+      "#AFBEDF",
+      "#F5F4F2"
+    ],
+    "photo": [
+      270,
+      44,
+      173,
+      224
+    ],
+    "type": [
+      34,
+      64,
+      212,
+      92
+    ],
+    "title": "Criomodelagem",
+    "cta": "Agendar consulta",
+    "detail": [
+      "O itálico destaca o benefício da criomodelagem. O retrato da Dra. Aline mostra quem vai receber a paciente antes mesmo de ela abrir a agenda.",
+      "Italics draw attention to the treatment benefit. Dr. Aline’s portrait introduces the person behind the consultation before the patient books."
+    ]
+  },
+  "dra-siglena": {
+    "display": "Playfair Display",
+    "body": "DM Sans · Manrope",
+    "colors": [
+      "#342F2D",
+      "#8B756D",
+      "#C9AAA0",
+      "#E5D3CA",
+      "#FCFAF7"
+    ],
+    "photo": [
+      282,
+      42,
+      171,
+      229
+    ],
+    "type": [
+      25,
+      75,
+      215,
+      108
+    ],
+    "title": "Estética facial e corporal",
+    "cta": "Agendar pelo WhatsApp",
+    "detail": [
+      "O arco da fotografia repete as curvas do título. Os dois botões diferenciam quem quer conhecer os procedimentos de quem já quer agendar.",
+      "The arch around the photograph echoes the curves of the headline. Separate buttons serve visitors exploring treatments and those ready to book."
+    ]
+  },
+  "marcelo-neto-advocacia": {
+    "display": "Cormorant Garamond",
+    "body": "Manrope",
+    "colors": [
+      "#18181B",
+      "#2A2A31",
+      "#B08D57",
+      "#C9C9CE",
+      "#FFFFFF"
+    ],
+    "photo": [
+      146,
+      33,
+      188,
+      190
+    ],
+    "type": [
+      47,
+      223,
+      386,
+      66
+    ],
+    "title": "Direito previdenciário",
+    "cta": "Falar com o advogado",
+    "detail": [
+      "O retrato central e o nome em dourado funcionam como uma apresentação pessoal. A especialidade vem logo abaixo, em uma linha de leitura rápida.",
+      "A centred portrait and a name set in gold make a personal introduction. One short line underneath identifies the legal specialty."
+    ]
+  },
+  "vanessa-antunes": {
+    "display": "Newsreader",
+    "body": "Hanken Grotesk",
+    "colors": [
+      "#183B35",
+      "#46534D",
+      "#B99C76",
+      "#DCE5DC",
+      "#F5F1E9"
+    ],
+    "photo": [
+      270,
+      42,
+      132,
+      200
+    ],
+    "type": [
+      72,
+      71,
+      184,
+      109
+    ],
+    "title": "Direito previdenciário",
+    "cta": "Como funciona",
+    "detail": [
+      "A palavra “direito” muda de ritmo no meio da frase. Junto ao retrato, ela introduz o tema em linguagem cotidiana antes de apresentar os termos jurídicos.",
+      "A shift to italics gives the word “direito” a different rhythm. Paired with the portrait, the headline introduces the subject in everyday language before the legal terms appear."
+    ]
+  },
+  "vitoria-pamplona": {
+    "display": "Playfair Display",
+    "body": "Montserrat",
+    "colors": [
+      "#4A3F3D",
+      "#7A6B68",
+      "#C89F94",
+      "#E6D3D0",
+      "#FCFBF9"
+    ],
+    "photo": [
+      261,
+      46,
+      151,
+      188
+    ],
+    "type": [
+      49,
+      58,
+      176,
+      92
+    ],
+    "title": "Nail designer",
+    "cta": "Agendar horário",
+    "detail": [
+      "A fotografia mostra as cores disponíveis nas mãos da profissional. Abaixo do título, a cliente escolhe entre ver os serviços e agendar um horário.",
+      "The photograph shows the nail artist holding a colour fan. Just below the headline, visitors can explore services or book an appointment."
+    ]
+  },
+  "cp-volei": {
+    "display": "Bebas Neue",
+    "body": "Inter",
+    "colors": [
+      "#080808",
+      "#181818",
+      "#A80F16",
+      "#E21B23",
+      "#F2F2F2"
+    ],
+    "photo": [
+      316,
+      92,
+      140,
+      151
+    ],
+    "type": [
+      22,
+      89,
+      186,
+      93
+    ],
+    "title": "Vôlei em Belém",
+    "cta": "Marcar aula experimental",
+    "detail": [
+      "A quebra de linha transforma “Desista de desistir” em dois tempos. O vermelho reaparece no botão da aula experimental e indica o próximo passo.",
+      "The line break gives the slogan two beats. The red used in the second line returns on the trial class button to show visitors where to go."
+    ]
+  }
+}
+
 function page(en,index){
   const t=(pt,eng)=>en?eng:pt
   const home=index<0, p=projects[index], base=en?'/en/':'/', file=home?'':p[0]+'.html'
@@ -215,19 +392,56 @@ function page(en,index){
   </section>
   <section class="split wrap" id="faq"><div class="enter">${tag('FAQ')}<h2>${t('Dúvidas<br><em>frequentes.</em>','Common<br><em>questions.</em>')}</h2></div><div class="rows enter">${rows(questions)}</div></section>`
   const next=projects[(index+1)%projects.length]
-  const story=()=>`<article class="wrap story">
-    <a class="back" href="${base}#projetos">${arrow}${t('Todos os projetos','All work')}</a>
-    <h1>${p[1]}</h1>
-    <div class="storyhead"><div>${tag(p[4+en])}<p>${p[7+en]}</p></div><a class="pill dark" href="https://${p[3]}/" ${external}>${t('Visitar site','Visit website')} ${arrow}</a></div>
-    <figure style="--tone:${p[6]}">
-      <div class="screen"><div class="browser-bar" aria-hidden="true"><i></i>${p[3]}</div>${picture(p,true)}</div>
-      <div class="preview-tools" hidden>
+  // Coordinates are authored against a 480 × 300 guide for the existing project covers.
+  const design=home?null:visuals[p[0]]
+  const crop=([x,y,w,h])=>{
+    const ratio=p[0]==='vanessa-antunes'?1600/797:1.6
+    return `<span class="cut" style="aspect-ratio:${(w*300*ratio)/(h*480)}" aria-hidden="true"><span style="width:${48000/w}%;left:${-100*x/w}%;top:${-100*y/h}%">${picture(p,true)}</span></span>`
+  }
+  const story=()=>`<article class="story" data-client="${p[0]}" style="--tone:${p[6]};--key:${design.colors[0]};--accent:${design.colors[2]};--stock:${design.colors[4]}">
+    <div class="wrap">
+      <div class="folio"><a class="back" href="${base}#projetos">${arrow}${t('Todos os projetos','All work')}</a><small>${num(index)} / ${String(projects.length).padStart(2,'0')}</small></div>
+      <h1>${p[1]}</h1>
+      <div class="storyhead"><div>${tag(p[4+en])}<p>${p[7+en]}</p></div><a class="pill dark" href="https://${p[3]}/" ${external}>${t('Visitar site','Visit website')} ${arrow}</a></div>
+    </div>
+    <figure class="lab">
+      <div class="rig">
+        <div class="monitor">
+          <div class="screen"><div class="browser-bar" aria-hidden="true"><i></i>${p[3]}</div>${picture(p,true)}</div>
+        </div>
+        <div class="handset" aria-hidden="true" lang="pt-BR">
+          <div class="glass"><strong>${p[1]}</strong>${crop(design.photo)}<span>${design.title}</span><b>${design.cta}</b></div>
+        </div>
+      </div>
+      <figcaption class="preview-tools" hidden>
         <button data-zoom aria-haspopup="dialog">${t('Ampliar imagem','Enlarge image')} ${arrow}</button>
         <button data-phone aria-haspopup="dialog">${t('Testar versão mobile','Try mobile site')} <i></i></button>
-      </div>
+      </figcaption>
     </figure>
-    <section class="split"><h2 class="enter">${t('O <em>projeto.</em>','The <em>project.</em>')}</h2><div class="enter"><h3>${t('Ponto de partida','Starting point')}</h3><p>${p[9+en]}</p><h3>${t('Direção criativa','Creative direction')}</h3><p>${p[11+en]}</p></div></section>
-    <a class="next" href="${base}${next[0]}.html">${tag(t('Próximo projeto','Next project'))}<h2>${next[1]} ${arrow}</h2></a>
+    <section class="split wrap"><div class="enter">${tag(t('Estratégia','Strategy'))}<h2>${t('O <em>projeto.</em>','The <em>project.</em>')}</h2></div><div class="enter"><h3>${t('Ponto de partida','Starting point')}</h3><p>${p[9+en]}</p><h3>${t('Direção criativa','Creative direction')}</h3><p>${p[11+en]}</p></div></section>
+    <section class="identity">
+      <div class="wrap">
+        <div class="identity-head enter">
+          <div>${tag(t('Direção de arte','Art direction'))}<h2>${t('A <em>linguagem.</em>','Visual <em>language.</em>')}</h2></div>
+          <div><small>${t('Tipografia','Typography')}</small><h3>${design.display}</h3><p>${design.body}</p></div>
+        </div>
+        <p class="palette-tip enter">${t('Escolha uma cor para mudar o fundo do detalhe abaixo.','Choose a colour to change the background of the detail below.')}</p>
+        <div class="palette enter" aria-label="${t('Paleta de cores','Colour palette')}" role="group">
+          ${design.colors.map((color,i)=>`<button type="button" style="--paint:${color}" aria-pressed="${i===2}" aria-label="${t('Ver detalhe com fundo','Preview detail on')} ${color}"><i></i>${color}</button>`).join('')}
+        </div>
+        <div class="study enter">
+          <div class="proof">${crop(design.type)}</div>
+          <div>${tag(t('Detalhe da interface','Interface detail'))}<p>${design.detail[+en]}</p></div>
+        </div>
+      </div>
+    </section>
+    <div class="wrap">
+      <section class="case-contact">
+        <h2>${t('Seu site, <em>do seu jeito.</em>','Your site, <em>your way.</em>')}</h2>
+        <div><a class="pill dark" href="${wa}" ${external}>${t('Falar com Victor','Talk to Victor')} ${arrow}</a>${priceLink('websites')}</div>
+      </section>
+      <a class="next" href="${base}${next[0]}.html"><div>${tag(t('Próximo projeto','Next project'))}<h2>${next[1]} ${arrow}</h2></div><div class="peek" style="background:${next[6]}">${picture(next)}</div></a>
+    </div>
   </article>`
   const schema=home?[{'@type':'Organization',name:'VX Creative',url:domain,logo:domain+'/assets/branding/favicon-vx.svg',sameAs:['https://www.instagram.com/vxcreative_/']},{'@type':'FAQPage',mainEntity:questions.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}]:[{'@type':'CreativeWork',name:p[1],description,image:share,inLanguage:t('pt-BR','en'),url:domain+base+file,creator:{'@type':'Organization',name:'VX Creative'}}]
   return `<!doctype html>
@@ -285,6 +499,7 @@ ${home?`<div class="signature" aria-hidden="true">${mark}</div>
 <a href="#main" class="skip">${t('Pular para o conteúdo','Skip to content')}</a>
 <header><div class="wrap bar">${logo}
 <nav>${links}</nav>
+<button class="sound" type="button" hidden aria-pressed="false" aria-label="${t('Efeitos sonoros','Sound effects')}" data-on="${t('Desligar som','Mute sounds')}" data-off="${t('Ativar som','Enable sounds')}"><i></i><i></i><i></i><i></i><i></i></button>
 <div class="langs">${lang(false)}<span aria-hidden="true">/</span>${lang(true)}</div>
 <a class="pill blue" href="${wa}" ${external}>${contact} ${arrow}</a>
 <button aria-expanded="false" aria-controls="menu" class="burger" aria-label="Menu"><i></i><i></i></button>

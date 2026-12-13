@@ -10,18 +10,21 @@ out vec3 n;
 out vec3 pos;
 mat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
 vec3 turn(vec3 v){
-  v.xz=rot(.6+.26*sin(spin.x*.73)+spin.y)*v.xz;
-  v.yz=rot(-.56+.21*sin(spin.x*.81)+spin.z)*v.yz;
-  v.xy=rot(.05+.13*sin(spin.x*.64))*v.xy;
+  float shift=smoothstep(.0,.95,spread);
+  float fan=sin(shift*3.14159265);
+  v.xy=rot(layer*fan*.15)*v.xy;
+  v.xz=rot(mix(.48+.32*sin(spin.x*.73)+spin.y,1.46,shift))*v.xz;
+  v.yz=rot(mix(-.46+.21*sin(spin.x*.81)+spin.z,-.24,shift))*v.yz;
+  v.xy=rot(mix(.05+.13*sin(spin.x*.64),-1.4,shift))*v.xy;
   return v;
 }
 void main(){
   layer=float(gl_InstanceID)-5.;
   vec3 p=point;
-  p.z=p.z*.21+layer*(.133+spread*.081+.018*sin(spin.x*1.3));
+  p.z=p.z*.21+layer*(.133+spread*.15+.018*sin(spin.x*1.3));
   pos=turn(p);
   n=turn(normal);
-  gl_Position=vec4(pos.xy*.431,-pos.z*.2,1.-pos.z*.056);
+  gl_Position=vec4(pos.xy*(.431-.055*sin(spread*3.14159)),-pos.z*.2,1.-pos.z*.056);
 }`
 const fragment = `#version 300 es
 precision highp float;
@@ -46,7 +49,10 @@ void main(){
   blue+=vec3(.49,.65,1.)*(band(y,.69,.052)+band(x,-.68,.06));
   blue+=vec3(.13,.17,.26)*band(y,.39,.08);
   blue=mix(blue,vec3(.67,.82,1.),fresnel*.76);
+  blue+=vec3(.55,.68,.92)*(band(x,.79,.034)+.5*band(y,-.64,.018));
+  blue+=vec3(.1,.16,.5)*band(x,-.13,.21);
   blue*=.77+.23*step(4.9,layer);
+  blue+=vec3(.005,.016,.052)*sin(layer*3.);
   color=vec4(blue,1.);
 }`
 
@@ -128,11 +134,16 @@ function init(canvas,button){
   gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,indices,gl.STATIC_DRAW)
   const spin=gl.getUniformLocation(program,'spin')
   const spread=gl.getUniformLocation(program,'spread')
-  let phase=0,x=0,y=0,tx=0,ty=0,frame=0,last=0,visible=false,paused=false
+  let travel=-1,phase=0,x=0,y=0,tx=0,ty=0,frame=0,last=0,visible=false,paused=false
   const media=matchMedia('(prefers-reduced-motion: reduce)')
   function draw(){
     gl.uniform3f(spin,phase,x,y)
-    gl.uniform1f(spread,Math.min(1,scrollY/innerHeight))
+    const progress=Math.min(1,Math.max(0,scrollY/(innerHeight*.64)))
+    gl.uniform1f(spread,progress)
+    if(travel!==progress){
+      travel=progress
+      canvas.style.translate='0 '+Math.round(progress*Math.min(innerHeight*.18,canvas.width*.12))+'px'
+    }
     gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
     gl.drawElementsInstanced(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0,11)
     canvas.classList.add('live')
@@ -166,6 +177,7 @@ function init(canvas,button){
   media.addEventListener('change',()=>{paused=media.matches;sync()},options)
   const hero=canvas.closest('.hero')
   hero.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse')return
     tx=(e.clientX/innerWidth-.5)*.9;ty=(e.clientY/innerHeight-.5)*.68
   },options)
   hero.addEventListener('pointerleave',()=>{tx=ty=0},options)

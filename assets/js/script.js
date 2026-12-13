@@ -10,6 +10,39 @@ menu.addEventListener('click', event => {
 menu.addEventListener('close', () => toggle.setAttribute('aria-expanded','false'));
 matchMedia('(min-width:1061px)').onchange = () => menu.close();
 
+// Short, locally synthesised notes. No audio context until the user opts in.
+const sound=document.querySelector('.sound');
+let audio;
+function note(step=0){
+  if (!audio || sound.getAttribute('aria-pressed')!=='true') return;
+  if (audio.state==='suspended') audio.resume().catch(()=>{});
+  const now=audio.currentTime, gain=audio.createGain(), oscillator=audio.createOscillator();
+  oscillator.frequency.value=[294,370,440,494,554,659][step%6];
+  gain.gain.setValueAtTime(0,now);
+  gain.gain.linearRampToValueAtTime(.035,now+.014);
+  gain.gain.exponentialRampToValueAtTime(.0001,now+.28);
+  oscillator.connect(gain).connect(audio.destination);
+  oscillator.start(now);
+  oscillator.stop(now+.29);
+}
+if (window.AudioContext){
+  sound.hidden=false;
+  sound.title=sound.dataset.off;
+  sound.onclick=()=>{
+    const on=sound.getAttribute('aria-pressed')!=='true';
+    try {
+      if(on)audio??=new AudioContext();
+      sound.setAttribute('aria-pressed',String(on));
+      sound.title=on?sound.dataset.on:sound.dataset.off;
+      if(on)note(2);
+      else { audio?.close().catch(()=>{}); audio=undefined; }
+    } catch { sound.hidden=true; }
+  };
+  document.addEventListener('click',e=>{
+    if(e.target.closest('summary,.layout button,.preview-tools button,.burger,.palette button'))note(1);
+  });
+}
+
 const motion = matchMedia('(prefers-reduced-motion:no-preference)');
 if (motion.matches && 'IntersectionObserver' in window) {
   const reveal = new IntersectionObserver(entries => {
@@ -119,7 +152,9 @@ if (gallery) {
   else if(fromCase>=0) index=fromCase;
   const orbit=()=>gallery.className==='orbit';
   function show(i){
+    const previous=index;
     index=(i+total)%total;
+    if(index!==previous)note(index);
     const turn=orbit();
     reel.hidden=!turn;
     work.classList.toggle('cinema',turn);
@@ -294,6 +329,25 @@ if (gallery) {
   motion.addEventListener('change',resetPointer);
   fine.addEventListener('change',resetPointer);
 } else {
+  const scene=document.querySelector('.lab');
+  const proof=document.querySelector('.proof');
+  const colors=document.querySelectorAll('.palette button');
+  for(const swatch of colors)swatch.onclick=()=>{
+    proof.style.backgroundColor=swatch.style.getPropertyValue('--paint');
+    colors.forEach(button=>button.setAttribute('aria-pressed',String(button===swatch)));
+  };
+
+  // Only sample the pointer over the mockups. Keep tilt restrained on touch screens.
+  scene.addEventListener('pointermove',event=>{
+    if(event.pointerType!=='mouse'||!motion.matches)return;
+    const rect=scene.getBoundingClientRect();
+    scene.style.setProperty('--yaw',12-20*((event.clientX-rect.left)/rect.width)+'deg');
+    scene.style.setProperty('--tilt',12-16*((event.clientY-rect.top)/rect.height)+'deg');
+  });
+  scene.addEventListener('pointerleave',()=>{
+    scene.style.removeProperty('--yaw');
+    scene.style.removeProperty('--tilt');
+  });
   const viewer = document.querySelector('.viewer');
   const stage = viewer.querySelector('.preview-stage');
   viewer.querySelector('.close').onclick = () => viewer.close();
