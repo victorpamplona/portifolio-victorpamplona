@@ -16,7 +16,9 @@ const projects=[
     "A AS Beauty já tinha uma comunidade no Instagram. Faltava um lugar onde as pessoas pudessem comparar os tratamentos com calma antes de marcar uma consulta.",
     "AS Beauty already had an audience on Instagram. People needed a place to explore treatment options at their own pace before booking.",
     "Escolhemos a criomodelagem para abrir a página. A partir dali, o visitante pode explorar tratamentos faciais ou corporais. Cada procedimento tem sua própria página e um caminho direto para agendar.",
-    "We opened with cryomodeling, then gave visitors a choice between facial and body treatments. Each treatment has its own page with a direct route to book a consultation."
+    "We opened with cryomodeling, then gave visitors a choice between facial and body treatments. Each treatment has its own page with a direct route to book a consultation.",
+    "Como comparar tratamentos antes da consulta? Demos a cada procedimento sua própria página, com detalhes e acesso direto ao agendamento.",
+    "How do patients compare treatments before booking? Each procedure has its own page with details and a direct booking link."
   ],
   [
     "dra-siglena",
@@ -31,7 +33,9 @@ const projects=[
     "A Dra. Siglena já atendia uma base de clientes em Belém. Para quem chegava pela primeira vez, a escolha do procedimento e da unidade precisava ficar mais simples.",
     "Dr. Siglena had an established practice in Belém. New patients needed a simpler way to choose a treatment and find the right location.",
     "Iniciamos a conversa com um protótipo navegável. Junto com a profissional, refinamos a identidade do site e organizamos os procedimentos por área, com contato específico para cada unidade.",
-    "We started the conversation with a working prototype. Together we refined the visual direction, grouped treatments by area and added separate contact paths for each location."
+    "We started the conversation with a working prototype. Together we refined the visual direction, grouped treatments by area and added separate contact paths for each location.",
+    "Em qual unidade agendar? Agrupamos os procedimentos por área e criamos um contato específico para cada endereço.",
+    "Which clinic should I book with? We grouped treatments by area and gave each location its own contact link."
   ],
   [
     "marcelo-neto-advocacia",
@@ -46,7 +50,9 @@ const projects=[
     "Trabalhadores, aposentados e pescadores artesanais chegam com dúvidas diferentes. Muitos ainda não sabem o nome do benefício que procuram.",
     "Workers, retirees and small-scale fishers come with different questions. Many do not yet know the name of the benefit they need.",
     "Organizamos as informações por benefício, com explicações curtas e orientações sobre documentos. O visitante pode iniciar uma conversa pelo WhatsApp a partir do assunto que está lendo.",
-    "We grouped information by benefit, with brief explanations and guidance on documents. Visitors can start a WhatsApp conversation from the topic they are reading."
+    "We grouped information by benefit, with brief explanations and guidance on documents. Visitors can start a WhatsApp conversation from the topic they are reading.",
+    "Quem procura ajuda nem sempre sabe o nome do benefício. Reunimos orientações sobre documentos e um contato por assunto.",
+    "People seeking help may not know the name of their benefit. We paired document guidance with a contact link for each topic."
   ],
   [
     "vanessa-antunes",
@@ -61,7 +67,9 @@ const projects=[
     "O site precisava apresentar a experiência da advogada e ajudar o visitante a reconhecer sua própria situação em meio a termos previdenciários.",
     "The website needed to introduce the lawyer’s practice and help visitors recognise their situation amid unfamiliar legal terms.",
     "Demos destaque às áreas de atendimento e aproximamos cada orientação do canal de contato. A hierarquia dos títulos permite percorrer os temas sem precisar ler a página inteira.",
-    "We brought practice areas to the foreground and placed contact options next to relevant guidance. Clear headings help people scan the page for their question."
+    "We brought practice areas to the foreground and placed contact options next to relevant guidance. Clear headings help people scan the page for their question.",
+    "Como reconhecer o próprio caso em meio a termos jurídicos? Títulos diretos aproximam a dúvida do visitante da orientação da advogada.",
+    "How do you find your situation in legal jargon? Clear headings connect each question to the lawyer’s guidance."
   ],
   [
     "vitoria-pamplona",
@@ -76,7 +84,9 @@ const projects=[
     "As clientes escolhem pelo acabamento. A página precisava valorizar as fotografias e responder às dúvidas sobre os serviços e a localização do atendimento.",
     "Clients choose by looking at the details. The page needed to highlight the photography while making services and location easy to find.",
     "Combinamos a galeria com uma apresentação direta dos serviços. No celular, a cliente pode comparar técnicas, consultar o endereço e abrir o WhatsApp para reservar um horário.",
-    "We paired the gallery with a concise service guide. On a phone, clients can compare techniques, find the studio and open WhatsApp to book a time."
+    "We paired the gallery with a concise service guide. On a phone, clients can compare techniques, find the studio and open WhatsApp to book a time.",
+    "A escolha começa pelo acabamento. A galeria aproxima as fotos dos serviços e leva a cliente direto ao agendamento.",
+    "The finish comes first. The gallery connects close-up photography with services and a direct path to booking."
   ],
   [
     "cp-volei",
@@ -91,7 +101,9 @@ const projects=[
     "A escola de Belém precisava mostrar como são as aulas e orientar os responsáveis que estavam pesquisando turmas pela primeira vez.",
     "The school in Belém needed to show what training feels like and guide parents exploring classes for the first time.",
     "Usamos ritmo visual e contraste para apresentar a escola. As informações sobre as turmas levam ao convite para marcar uma aula experimental pelo WhatsApp.",
-    "Bold contrast and changes of pace introduce the school. Class information leads directly to an invitation to arrange a trial session on WhatsApp."
+    "Bold contrast and changes of pace introduce the school. Class information leads directly to an invitation to arrange a trial session on WhatsApp.",
+    "Como é treinar na escola? Fotos de quadra e informações sobre as turmas conduzem as famílias até a aula experimental.",
+    "What does training feel like? Court photography and class details guide families towards a trial session."
   ]
 ]
 
@@ -123,14 +135,16 @@ function page(en,index){
   }
   const num=i=>String(i+1).padStart(2,'0')
   const tag=text=>`<span class="tag">${text}</span>`
+  const pricing='https://vxcreative-lp.vercel.app/'
+  const priceLink=slug=>slug?`<a class="price-link" href="${pricing}#${slug}" ${external}>${t('Ver valores','Pricing (PT)')} ${arrow}</a>`:''
   const serviceLink=(name,topic)=>{
     const text=t(`Olá, Victor! Vi os serviços da VX Creative e gostaria de conversar sobre ${topic}.`,`Hi Victor! I saw VX Creative’s services and would like to discuss ${topic}.`)
     const label=t('Conversar no WhatsApp','Chat on WhatsApp')
     return `<a class="service-link" href="${whatsapp(text)}" ${external} aria-label="${label} — ${name}">${label} ${arrow}</a>`
   }
-  const rows=(arr,isService=false)=>arr.map(([q,a,topic],i)=>`<details name="${isService?'services':'questions'}"${isService&&!i?' open':''}>
+  const rows=(arr,isService=false)=>arr.map(([q,a,topic,slug],i)=>`<details name="${isService?'services':'questions'}"${isService&&!i?' open':''}>
     <summary><small>${num(i)}</small>${q}<i></i></summary>
-    <p>${a}${topic?serviceLink(q,topic):''}</p>
+    <p>${a}${topic?'<span class="service-actions">'+serviceLink(q,topic)+priceLink(slug)+'</span>':''}</p>
   </details>`).join('\n')
   const questions=[
     [t('Quanto custa um site?','How much does a website cost?'),t('O valor depende da quantidade de páginas, das interações e das integrações. Na primeira conversa, definimos o escopo para enviar uma proposta com valores e prazos.','Pricing depends on pages, interactions and integrations. Our first conversation defines the scope so we can send a proposal with a price and timeline.')],
@@ -140,35 +154,56 @@ function page(en,index){
     [t('E depois da publicação?','What happens after launch?'),t('As revisões fazem parte do desenvolvimento. Depois da entrega, podemos combinar manutenção ou novas páginas conforme o site evoluir.','Revisions are part of development. After handover, we can arrange maintenance or add pages as your website evolves.')]
   ]
   const services=[
-    [t('Sites institucionais','Company websites'),t('Apresentamos sua empresa, seus serviços e as pessoas por trás do trabalho. Cada página ajuda o visitante a decidir com quem falar e como começar.','We introduce your company, your services and the people behind the work. Each page helps visitors decide who to talk to and how to start.'),t('um site institucional para a minha empresa','a website for my company')],
-    ['Landing pages',t('Partimos de uma ação, como agendar uma consulta ou solicitar uma proposta. Organizamos os argumentos e as respostas às principais dúvidas em uma única página.','We start with one goal, such as booking a consultation or requesting a quote. We bring the offer and answers to key questions together on a single page.'),t('uma landing page para minha oferta','a landing page for my offer')],
+    [t('Sites institucionais','Company websites'),t('Apresentamos sua empresa, seus serviços e as pessoas por trás do trabalho. Cada página ajuda o visitante a decidir com quem falar e como começar.','We introduce your company, your services and the people behind the work. Each page helps visitors decide who to talk to and how to start.'),t('um site institucional para a minha empresa','a website for my company'),'websites'],
+    ['Landing pages',t('Partimos de uma ação, como agendar uma consulta ou solicitar uma proposta. Organizamos os argumentos e as respostas às principais dúvidas em uma única página.','We start with one goal, such as booking a consultation or requesting a quote. We bring the offer and answers to key questions together on a single page.'),t('uma landing page para minha oferta','a landing page for my offer'),'websites'],
     [t('Edição de vídeo e motion design','Video editing & motion design'),t('Editamos vídeos para redes sociais, campanhas e sites. Combinamos cortes, trilha e animações de texto e marca para dar ritmo a cada peça.','We edit videos for social media, campaigns and websites. We bring footage, sound, animated type and brand elements together to set the pace of each piece.'),t('edição de vídeo e motion design para a minha marca','video editing and motion design for my brand')],
-    [t('Tráfego pago','Paid media'),t('Planejamos e gerenciamos campanhas para atrair pessoas interessadas no que você oferece. Acompanhamos quais anúncios geram contatos e ajustamos o investimento com base nesses resultados.','We plan and manage ad campaigns to reach people interested in what you offer. We track which ads bring in enquiries and adjust spending based on those results.'),t('tráfego pago para o meu negócio','paid media campaigns for my business')]
+    [t('Tráfego pago','Paid media'),t('Planejamos e gerenciamos campanhas para atrair pessoas interessadas no que você oferece. Acompanhamos quais anúncios geram contatos e ajustamos o investimento com base nesses resultados.','We plan and manage ad campaigns to reach people interested in what you offer. We track which ads bring in enquiries and adjust spending based on those results.'),t('tráfego pago para o meu negócio','paid media campaigns for my business'),'trafego-pago'],
+    [t('Automação e sistemas','Automation & software'),t('Conectamos ferramentas e desenvolvemos sistemas sob medida para reduzir tarefas repetitivas, do cadastro de contatos ao acompanhamento de pedidos.','We connect tools and build custom software to reduce repetitive work, from recording leads to tracking orders.'),t('automação e sistemas','automation and software'),'tecnologia']
   ]
   const homepage=()=>`<section class="hero wrap">
     <div class="intro">
       ${tag(t('Estúdio independente de design web','Independent web design studio'))}
       <h1><span><b>${t('Sites com','Websites with')}</b></span> <span><em>${t('identidade.','character.')}</em></span></h1>
       <p>${t('A VX Creative une direção de arte e desenvolvimento para criar sites sob medida.','VX Creative brings art direction and development together to build bespoke websites.')}</p>
-      <a class="pill dark down" href="#projetos">${t('Explorar projetos','Explore work')} ${arrow}</a>
+      <div class="introActions"><a class="pill dark down" href="#projetos">${t('Explorar projetos','Explore work')} ${arrow}</a>
+        <a href="${pricing}#solucoes" class="price-link" ${external}>${t('Ver valores','Pricing (PT)')} ${arrow}</a></div>
     </div>
     <div class="art"><picture><source media="(max-width: 560px)" srcset="/assets/branding/orbit-640.webp"><img src="/assets/branding/orbit-hd.webp" width="1100" height="1100" fetchpriority="high" alt=""></picture><canvas aria-hidden="true"></canvas></div>
     <div class="baseline">
       <span class="location"><i></i>${t('Horário de Brasília','Brasília time')} <time></time></span>
-      <span class="edition">VX — ${t('Estudo de forma','Form study')} 01
+      <span class="edition">VX — ${t('Estudo de forma','Form study')} 02
       <button class="pause" hidden data-play="${t('Animar escultura','Play animation')}" data-pause="${t('Pausar escultura','Pause animation')}"><i></i></button></span>
     </div>
   </section>
-  <section id="projetos" class="work wrap">
-    <div class="sectionHead enter"><h2>${t('Projetos <em>selecionados</em>','Selected <em>work</em>')}<sup>06</sup></h2>
-    <div class="layout" hidden><button aria-pressed="true" data-layout="gallery">${t('Galeria','Gallery')}</button><button aria-pressed="false" data-layout="list">${t('Lista','List')}</button></div></div>
+  <div class="facts wrap">
+    <div><strong><b>15</b>+</strong><div>${t('Projetos desenvolvidos','Projects developed')}<span>${t('Inclui estudos e protótipos','Including concepts and prototypes')}</span></div></div>
+    <div><strong><b>${projects.length}</b></strong><div>${t('Projetos em destaque','Featured projects')}<span>${t('Com as decisões por trás de cada site','With the thinking behind each site')}</span></div></div>
+    <div><strong><b>4</b></strong><div>${t('Setores na seleção','Industries featured')}<span>${t('Estética, direito, beleza e esporte','Aesthetics, law, beauty and sports')}</span></div></div>
+  </div>
+  <section id="projetos" aria-label="${t('Projetos','Work')}"><div class="work wrap">
+    <div class="sectionHead"><h2>${t('Projetos <em>selecionados</em>','Selected <em>work</em>')}</h2>
+    <div class="layout" hidden><button aria-pressed="true" data-layout="orbit">${t('Órbita','Orbit')}</button><button aria-pressed="false" data-layout="gallery">${t('Galeria','Gallery')}</button><button aria-pressed="false" data-layout="list">${t('Lista','List')}</button></div></div>
     <div class="gallery">${projects.map((item,i)=>`<a class="project" style="--tone:${item[6]}" href="${base}${item[0]}.html">
-      <div class="caption"><small>${num(i)} / 06</small><h3>${item[1]}</h3><p>${item[4+en]}</p><span>${t('Ver projeto','View project')} ${arrow}</span></div>
+      <div class="caption"><small>${num(i)} / ${String(projects.length).padStart(2,'0')}</small><h3>${item[1]}</h3><p>${item[4+en]}</p><span>${t('Ver projeto','View project')} ${arrow}</span></div>
       <div class="shot">${picture(item)}</div>
     </a>`).join('\n')}</div>
-  </section>
+    <div class="reel" hidden>
+      <div class="drive">
+        <button aria-label="${t('Projeto anterior','Previous project')}">${arrow}</button>
+        <div>${projects.map((item,i)=>`<button aria-label="${item[1]}" aria-pressed="false">${num(i)}</button>`).join('')}</div>
+        <button aria-label="${t('Próximo projeto','Next project')}">${arrow}</button>
+      </div>
+      <div class="notes" aria-live="polite" aria-atomic="true">
+        ${projects.map((item,i)=>`<div hidden>
+          <div><small>${item[4+en]}</small><h3>${item[1]}</h3></div>
+          <p>${item[13+en]}</p>
+          <a class="pill" href="${base}${item[0]}.html">${t('Ver projeto','View project')} ${arrow}</a>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div></section>
   <section class="split wrap" id="servicos">
-    <div class="enter">${tag(t('Serviços','Services'))}<h2>${t('O que<br><em>fazemos.</em>','What<br><em>we do.</em>')}</h2><a class="plans" href="https://vxcreative-lp.vercel.app/#solucoes" ${external}>${t('Planos e investimento','Plans & pricing (PT)')} ${arrow}</a></div>
+    <div class="enter">${tag(t('Serviços','Services'))}<h2>${t('O que<br><em>fazemos.</em>','What<br><em>we do.</em>')}</h2><a class="plans" href="${pricing}#solucoes" ${external}>${t('Planos e investimento','Plans & pricing (PT)')} ${arrow}</a></div>
     <div class="rows enter">${rows(services,true)}</div>
   </section>
   <section class="studio" id="sobre"><div class="split wrap">
@@ -260,6 +295,7 @@ ${home?'':`<dialog class="viewer" aria-label="${p[1]}">
   <div class="preview-stage"></div>
   <a href="https://${p[3]}/" ${external}>${t('Abrir site em outra aba','Open site in a new tab')} ${arrow}</a>
 </dialog>`}
+<a class="quick" href="${wa}" ${external} hidden aria-label="${t('Conversar com Victor no WhatsApp','Chat with Victor on WhatsApp')}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"> <path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z" /> </svg><span>${t('Falar com Victor','Chat with Victor')}</span></a>
 <main id="main">${home?homepage():story()}</main>
 <footer id="contato"><div class="wrap"><div class="enter">${tag(t('Contato','Contact'))}<h2>${t('Vamos <em>conversar?</em>','Let’s <em>talk.</em>')}</h2>
 <div class="channels"><a class="pill" href="${wa}" ${external}>WhatsApp ${arrow}</a><a href="mailto:victorpamplona6@gmail.com">${t('Enviar e-mail','Send an email')} ${arrow}</a>${instagram}</div></div>

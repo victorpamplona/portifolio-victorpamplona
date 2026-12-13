@@ -32,22 +32,166 @@ function syncLanguageLinks(){
 syncLanguageLinks();
 window.addEventListener('hashchange',syncLanguageLinks);
 
+const mast = document.querySelector('header');
+const quick = document.querySelector('.quick');
+const footer = document.querySelector('footer');
+let compact=false, pastIntro=false, atEnd=false;
+const covered=new Set();
+function showContact(){ quick.hidden=!pastIntro||atEnd||covered.size>0; }
+function updateChrome(){
+  const next=scrollY>96;
+  if(next!==compact){
+    compact=next;
+    mast.classList.toggle('compact',compact);
+  }
+}
+updateChrome();
+window.addEventListener('scroll',updateChrome,{passive:true});
+if ('IntersectionObserver' in window){
+  const intro=document.querySelector('.hero, .storyhead');
+  const watch=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(entry.target===intro) pastIntro=entry.boundingClientRect.bottom<=0;
+      else atEnd=entry.isIntersecting;
+    }
+    showContact();
+  });
+  watch.observe(intro);
+  watch.observe(footer);
+  let collision;
+  function checkCorner(){
+    collision?.disconnect();
+    covered.clear();
+    showContact();
+    const {clientWidth:w,clientHeight:h}=document.documentElement;
+    collision=new IntersectionObserver(entries=>{
+      for(const {target,isIntersecting} of entries){
+        if(isIntersecting)covered.add(target);
+        else covered.delete(target);
+      }
+      showContact();
+    },{rootMargin:Math.min(0,85-h)+'px 0px 0px '+Math.min(0,85-w)+'px'});
+    document.querySelectorAll('main :is(p,summary,.next,h2,h3,.pill,.project,.drive,.preview-tools)').forEach(el=>collision.observe(el));
+  }
+  checkCorner();
+  window.addEventListener('resize',checkCorner);
+}
+
 const gallery = document.querySelector('.gallery');
 if (gallery) {
-  const layout = document.querySelector('.layout');
-  layout.hidden = false;
-  const buttons = [...layout.children];
-  for (const button of buttons) {
-    button.onclick = () => {
-      gallery.className = button.dataset.layout;
-      for (const choice of buttons) choice.setAttribute('aria-pressed',String(choice === button));
-      if (motion.matches) gallery.animate([{opacity:.2,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:360,easing:'ease-out'});
-    };
+  const facts=document.querySelector('.facts');
+  if (motion.matches && 'IntersectionObserver' in window){
+    const counters=[...facts.querySelectorAll('b')].map(el=>[el,Number(el.textContent)]);
+    const observer=new IntersectionObserver(([entry])=>{
+      if(!entry.isIntersecting)return;
+      observer.disconnect();
+      const start=performance.now();
+      const tick=time=>{
+        const t=Math.min(1,Math.max(0,(time-start)/1050));
+        for(const [el,end] of counters) el.textContent=Math.round(end*(1-(1-t)**3));
+        if(t<1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    },{threshold:.28});
+    observer.observe(facts);
   }
+
+  const layout=document.querySelector('.layout');
+  const reel=document.querySelector('.reel');
+  const cards=[...gallery.children];
+  const notes=[...document.querySelector('.notes').children];
+  const steps=[...document.querySelectorAll('.drive div button')];
+  const work=document.querySelector('#projetos');
+  const total=cards.length;
+  // Prepare all six images just before visitors reach the carousel.
+  if('IntersectionObserver' in window && !navigator.connection?.saveData){
+    const prepare=new IntersectionObserver(([entry])=>{
+      if(!entry.isIntersecting)return;
+      prepare.disconnect();
+      for(const img of gallery.querySelectorAll('img'))img.loading='eager';
+    },{rootMargin:'550px'});
+    prepare.observe(work);
+  }
+  let index=0;
+  const saved=history.state?.project;
+  const fromCase=cards.findIndex(card=>card.href.split('#')[0]===document.referrer);
+  if(Number.isInteger(saved)&&saved>=0&&saved<total) index=saved;
+  else if(fromCase>=0) index=fromCase;
+  const orbit=()=>gallery.className==='orbit';
+  function show(i){
+    index=(i+total)%total;
+    const turn=orbit();
+    reel.hidden=!turn;
+    work.classList.toggle('cinema',turn);
+    work.style.setProperty('--tint',cards[index].style.getPropertyValue('--tone'));
+    cards.forEach((card,n)=>{
+      const dist=(n-index+total)%total;
+      const pos=dist>total/2?dist-total:dist;
+      card.dataset.pos=pos;
+      card.tabIndex=turn&&pos!==0?-1:0;
+      if(turn&&pos!==0)card.setAttribute('aria-hidden','true');
+      else card.removeAttribute('aria-hidden');
+      steps[n].setAttribute('aria-pressed',String(n===index));
+      notes[n].hidden=n!==index;
+    });
+  }
+  function setLayout(name){
+    gallery.className=name;
+    for(const button of layout.children)button.setAttribute('aria-pressed', String(button.dataset.layout===name));
+    show(index);
+  }
+  layout.hidden=false;
+  for(const button of layout.children)button.onclick=()=>setLayout(button.dataset.layout);
+  setLayout(history.state?.layout==='list'?'list':history.state?.layout==='gallery'?'gallery':'orbit');
+  const advance=delta=>show(index+delta);
+  document.querySelector('.drive>button:first-child').onclick=()=>advance(-1);
+  document.querySelector('.drive>button:last-child').onclick=()=>advance(1);
+  steps.forEach((step,i)=>step.onclick=()=>show(i));
+  work.addEventListener('keydown',event=>{
+    if(!orbit()||!['ArrowLeft','ArrowRight'].includes(event.key))return;
+    event.preventDefault();
+    advance(event.key==='ArrowLeft'?-1:1);
+    if(gallery.contains(event.target)) cards[index].focus({preventScroll:true});
+    else if(steps.includes(event.target)) steps[index].focus({preventScroll:true});
+  });
+  let drag=null, suppress=false;
+  gallery.ondragstart=e=>{if(orbit())e.preventDefault()};
+  gallery.onpointerdown=e=>{
+    if(!orbit()||!e.isPrimary||e.button!==0)return;
+    suppress=false;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY};
+  };
+  gallery.onpointermove=e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    const dx=e.clientX-drag.x;
+    if(!suppress && Math.abs(dx)>9 && Math.abs(dx)>Math.abs(e.clientY-drag.y)){
+      gallery.setPointerCapture(e.pointerId);
+      suppress=true;
+    }
+    if(suppress && motion.matches)gallery.style.translate=Math.max(-90,Math.min(90,dx*.45))+'px';
+  };
+  function release(e){
+    if(!drag||e.pointerId!==drag.id)return;
+    const dx=e.clientX-drag.x;
+    drag=null;
+    gallery.style.translate='';
+    if(suppress&&e.type==='pointerup'&&Math.abs(dx)>34)advance(dx<0?1:-1);
+  }
+  gallery.onpointerup=gallery.onpointercancel=release;
+  gallery.onlostpointercapture=e=>{if(e.target===gallery)release(e)};
+  gallery.onpointerleave=e=>{if(!suppress)release(e)};
+  work.addEventListener('click',event=>{
+    const link=event.target.closest('.project,.notes a');
+    if(!link)return;
+    if(suppress&&event.detail&&gallery.contains(link)){event.preventDefault();suppress=false;return}
+    const i=cards.indexOf(link);
+    if(orbit()&&i>=0&&i!==index){event.preventDefault();show(i);return}
+    history.replaceState({...history.state,project:i<0?index:i,layout:gallery.className},'');
+  });
   if (matchMedia('(hover:hover) and (pointer:fine)').matches){
     for (const card of gallery.children){
       card.onpointermove = event => {
-        if (!motion.matches || gallery.className === 'list') return;
+        if (!motion.matches || gallery.className !== 'gallery') return;
         const rect = card.getBoundingClientRect();
         card.style.setProperty('--rx', (0.5 - (event.clientY-rect.top)/rect.height)*8+'deg');
         card.style.setProperty('--ry', ((event.clientX-rect.left)/rect.width-0.5)*10+'deg');
@@ -109,7 +253,7 @@ function shareCover(transition,other,leaving){
   const image = gallery
     ? [...gallery.children].find(link => link.pathname===path)?.querySelector('.shot')
     : path===document.querySelector('.back')?.pathname && document.querySelector('.story figure img');
-  if (!image || !image.getClientRects().length) return;
+  if (!image || !image.getClientRects().length || image.closest?.('[aria-hidden=true]')) return;
   image.style.viewTransitionName='cover';
   const clear=()=>image.style.removeProperty('view-transition-name');
   transition.finished.then(clear,clear);
@@ -132,7 +276,7 @@ if (gallery) {
   gallery.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse' || !motion.matches || !fine.matches) return;
     const shot = e.target.closest('.shot');
-    if (!shot) return resetPointer();
+    if (!shot || (gallery.className==='orbit' && shot.parentElement.dataset.pos!=='0')) return resetPointer();
     if (!shot.classList.contains('tracking')) {
       resetPointer();
       shot.classList.add('tracking');
