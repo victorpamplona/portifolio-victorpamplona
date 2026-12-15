@@ -284,9 +284,15 @@ const visuals={
   }
 }
 
-function page(en,index){
+const markets = {'pt-brl':'pt-BR','pt-eur':'pt-PT','en-usd':'en','en-gbp':'en-GB'}
+const lp = process.env.VERCEL_ENV==='preview' ? 'https://lp-trafego-git-vx-intl-vx11.vercel.app' : 'https://vxcreative-lp.vercel.app'
+
+function page(en,index,currency){
+  const language=en?'en':'pt', slug=language+'-'+currency
+  const canonical=markets[slug]?slug:(en?'en-usd':'pt-brl')
+  const locale=markets[canonical]
   const t=(pt,eng)=>en?eng:pt
-  const home=index<0, p=projects[index], base=en?'/en/':'/', file=home?'':p[0]+'.html'
+  const home=index<0, p=projects[index], base='/'+slug+'/', file=home?'':p[0]+'.html'
   const title=(home?t('Estúdio de design e desenvolvimento web','Web design and development studio'):t('Site de ','Website for ')+p[1])+' — VX Creative'
   const description=home
     ? t('Conheça os sites, landing pages e experiências digitais da VX Creative, estúdio independente de design e desenvolvimento web.','Explore custom websites, landing pages and digital experiences by VX Creative, an independent web design and development studio in Brazil.')
@@ -296,14 +302,14 @@ function page(en,index){
   const message=home
     ? t('Olá, Victor! Gostaria de conversar sobre um projeto com a VX Creative.','Hi Victor! I’d like to discuss a project with VX Creative.')
     : t(`Olá, Victor! Vi o projeto “${p[1]}” no portfólio da VX Creative. Podemos conversar sobre um site nesse estilo para o meu negócio?`,`Hi Victor! I saw the ${p[1]} project in the VX Creative portfolio. Could we discuss a similar website for my business?`)
-  const whatsapp=text=>'https://wa.me/5591981601528?text='+encodeURIComponent(text)
+  const whatsapp=text=>'https://wa.me/5591981601528?text='+encodeURIComponent(text+t(' Gostaria de receber a proposta em ',' Please quote in ')+currency.toUpperCase()+'.')
   const wa=whatsapp(message)
   const arrow='<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>'
   const logo=`<a href="${base}#topo" class="logo" aria-label="VX Creative"><img width="108" height="53" alt="" src="/assets/branding/vx-monograma-mono-branco.svg">Creative</a>`
   const contact=t('Iniciar projeto','Start a project')
   const nav=[['projetos',t('Projetos','Work')],['servicos',t('Serviços','Services')],['sobre',t('Estúdio','Studio')],['faq','FAQ']]
   const links=nav.map(([id,label])=>`<a href="${base}#${id}">${label}</a>`).join('\n')
-  const lang=(english)=>`<a aria-label="${english?'EN — English':'PT — Português'}" lang="${english?'en':'pt-BR'}" hreflang="${english?'en':'pt-BR'}" ${english===en?'aria-current="page"':''} href="${english?'/en/':'/'}${file}">${english?'EN':'PT'}</a>`
+  const picker=(name,label,values,selected)=>`<select name="${name}" aria-label="${label}">${values.map(value=>`<option value="${value}"${value===selected?' selected':''}>${value.toUpperCase()}</option>`).join('')}</select>`
   const external='target="_blank" rel="noopener noreferrer"'
   const instagram=`<a href="https://www.instagram.com/vxcreative_/" ${external}>Instagram ${arrow}</a>`
   const picture=(item,first=false)=>{
@@ -312,8 +318,8 @@ function page(en,index){
   }
   const num=i=>String(i+1).padStart(2,'0')
   const tag=text=>`<span class="tag">${text}</span>`
-  const pricing='https://vxcreative-lp.vercel.app/'
-  const priceLink=slug=>slug?`<a class="price-link" href="${pricing}#${slug}" ${external}>${t('Ver valores','Pricing (PT)')} ${arrow}</a>`:''
+  const pricing=lp+base
+  const priceLink=slug=>slug?`<a class="price-link" href="${pricing}#${slug}" ${external}>${t('Ver valores','Pricing')} ${arrow}</a>`:''
   const serviceLink=(name,topic)=>{
     const text=t(`Olá, Victor! Vi os serviços da VX Creative e gostaria de conversar sobre ${topic}.`,`Hi Victor! I saw VX Creative’s services and would like to discuss ${topic}.`)
     const label=t('Conversar no WhatsApp','Chat on WhatsApp')
@@ -343,7 +349,7 @@ function page(en,index){
       <h1><span><b>${t('Sites com','Websites with')}</b></span> <span><em>${t('identidade.','character.')}</em></span></h1>
       <p>${t('A VX Creative une direção de arte e desenvolvimento para criar sites sob medida.','VX Creative brings art direction and development together to build bespoke websites.')}</p>
       <div class="introActions"><a class="pill dark down" href="#projetos">${t('Explorar projetos','Explore work')} ${arrow}</a>
-        <a href="${pricing}#solucoes" class="price-link" ${external}>${t('Ver valores','Pricing (PT)')} ${arrow}</a></div>
+        <a href="${pricing}#solucoes" class="price-link" ${external}>${t('Ver valores','Pricing')} ${arrow}</a></div>
     </div>
     <div class="art"><picture><source media="(max-width: 560px)" srcset="/assets/branding/orbit-640.webp"><img src="/assets/branding/orbit-hd.webp" width="1100" height="1100" fetchpriority="high" alt=""></picture><canvas aria-hidden="true"></canvas></div>
     <div class="baseline">
@@ -380,7 +386,7 @@ function page(en,index){
     </div>
   </div></section>
   <section class="split wrap" id="servicos">
-    <div class="enter">${tag(t('Serviços','Services'))}<h2>${t('O que<br><em>fazemos.</em>','What<br><em>we do.</em>')}</h2><a class="plans" href="${pricing}#solucoes" ${external}>${t('Planos e investimento','Plans & pricing (PT)')} ${arrow}</a></div>
+    <div class="enter">${tag(t('Serviços','Services'))}<h2>${t('O que<br><em>fazemos.</em>','What<br><em>we do.</em>')}</h2><a class="plans" href="${pricing}#solucoes" ${external}>${t('Planos e investimento','Plans & pricing')} ${arrow}</a></div>
     <div class="rows enter">${rows(services,true)}</div>
   </section>
   <section class="studio" id="sobre"><div class="split wrap">
@@ -443,24 +449,22 @@ function page(en,index){
       <a class="next" href="${base}${next[0]}.html"><div>${tag(t('Próximo projeto','Next project'))}<h2>${next[1]} ${arrow}</h2></div><div class="peek" style="background:${next[6]}">${picture(next)}</div></a>
     </div>
   </article>`
-  const schema=home?[{'@type':'Organization',name:'VX Creative',url:domain,logo:domain+'/assets/branding/favicon-vx.svg',sameAs:['https://www.instagram.com/vxcreative_/']},{'@type':'FAQPage',mainEntity:questions.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}]:[{'@type':'CreativeWork',name:p[1],description,image:share,inLanguage:t('pt-BR','en'),url:domain+base+file,creator:{'@type':'Organization',name:'VX Creative'}}]
+  const schema=home?[{'@type':'Organization',name:'VX Creative',url:domain,logo:domain+'/assets/branding/favicon-vx.svg',sameAs:['https://www.instagram.com/vxcreative_/']},{'@type':'FAQPage',mainEntity:questions.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}]:[{'@type':'CreativeWork',name:p[1],description,image:share,inLanguage:locale,url:domain+base+file,creator:{'@type':'Organization',name:'VX Creative'}}]
   return `<!doctype html>
-<html lang="${t('pt-BR','en')}">
+<html lang="${locale}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${description}">
-<link rel="canonical" href="${domain+base+file}">
-<link rel="alternate" hreflang="pt-BR" href="${domain}/${file}">
-<link rel="alternate" hreflang="en" href="${domain}/en/${file}">
-<link rel="alternate" hreflang="x-default" href="${domain}/${file}">
+<link rel="canonical" href="${domain}/${canonical}/${file}">
+${Object.entries({...markets,'en-usd-default':'x-default'}).map(([key,lang])=>`<link rel="alternate" hreflang="${lang}" href="${domain}/${key.replace('-default','')}/${file}">`).join('\n')}
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="${domain+base+file}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VX Creative">
-<meta property="og:locale" content="${t('pt_BR','en_US')}">
+<meta property="og:locale" content="${locale==='en'?'en_US':locale.replace('-','_')}">
 <meta property="og:locale:alternate" content="${t('en_US','pt_BR')}">
 <meta property="og:image" content="${share}">
 <meta property="og:image:type" content="image/jpeg">
@@ -500,7 +504,7 @@ ${home?`<div class="signature" aria-hidden="true">${mark}</div>
 <header><div class="wrap bar">${logo}
 <nav>${links}</nav>
 <button class="sound" type="button" hidden aria-pressed="false" aria-label="${t('Efeitos sonoros','Sound effects')}" data-on="${t('Desligar som','Mute sounds')}" data-off="${t('Ativar som','Enable sounds')}"><i></i><i></i><i></i><i></i><i></i></button>
-<div class="langs">${lang(false)}<span aria-hidden="true">/</span>${lang(true)}</div>
+<div class="langs">${picker('lang',t('Idioma','Language'),['pt','en'],language)}${picker('currency',t('Moeda','Currency'),['brl','usd','eur','gbp'],currency)}</div>
 <a class="pill blue" href="${wa}" ${external}>${contact} ${arrow}</a>
 <button aria-expanded="false" aria-controls="menu" class="burger" aria-label="Menu"><i></i><i></i></button>
 </div></header>
@@ -518,16 +522,19 @@ ${home?'':`<dialog class="viewer" aria-label="${p[1]}">
 </body></html>\n`
 }
 
-mkdirSync('dist/en',{recursive:true})
+mkdirSync('dist',{recursive:true})
 cpSync('assets','dist/assets',{recursive:true})
 if(existsSync('robots.txt')) cpSync('robots.txt','dist/robots.txt')
 const urls=[]
-for(const en of [false,true]){
+for(const en of [false,true]) for(const currency of ['brl','usd','eur','gbp']){
+  const slug=(en?'en-':'pt-')+currency, dir=slug+'/'
+  mkdirSync('dist/'+dir,{recursive:true})
   for(let index=-1;index<projects.length;index++){
-    const dir=en?'en/':''
     const file=index===-1?'index.html':projects[index][0]+'.html'
-    writeFileSync('dist/'+dir+file,page(en,index))
-    urls.push(domain+'/'+dir+(index===-1?'':file))
+    const html=page(en,index,currency)
+    writeFileSync('dist/'+dir+file,html)
+    if(slug==='en-usd') writeFileSync('dist/'+file,html)
+    if(markets[slug]) urls.push(domain+'/'+dir+(index===-1?'':file))
   }
 }
 writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(url=>'  <url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>\n')

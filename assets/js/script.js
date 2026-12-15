@@ -58,12 +58,28 @@ if (motion.matches && 'IntersectionObserver' in window) {
   });
 }
 
-// Keep the same section when switching language.
-function syncLanguageLinks(){
-  document.querySelectorAll('.langs a').forEach(link => link.hash = location.hash);
+const locales = document.querySelector('.langs');
+locales.addEventListener('change', () => {
+  const slug = locales.querySelector('[name=lang]').value+'-'+locales.querySelector('[name=currency]').value;
+  document.cookie = 'vx_pref='+slug+'; Path=/; Max-Age=15552000; SameSite=Lax; Secure';
+  const next = new URL(location.href);
+  next.pathname = '/'+slug+'/'+next.pathname.split('/').pop();
+  location.assign(next);
+});
+function carryCampaign(){
+  const params = new URLSearchParams(location.search)
+  if (!params.size) return
+  for (const link of document.querySelectorAll('a[href*="vercel.app/"]')) {
+    const url = new URL(link.href)
+    if (!url.hostname.startsWith('vxcreative') && !url.hostname.includes('-git-vx-intl-')) continue
+    for (const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']) {
+      const value = params.get(key)
+      if (value) url.searchParams.set(key, value.slice(0, 128))
+    }
+    link.href = url.href
+  }
 }
-syncLanguageLinks();
-window.addEventListener('hashchange',syncLanguageLinks);
+carryCampaign();
 
 const mast = document.querySelector('header');
 const quick = document.querySelector('.quick');

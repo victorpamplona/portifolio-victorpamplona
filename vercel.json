@@ -1,4 +1,5 @@
 {
   "buildCommand": "node build.mjs",
+  "trailingSlash": true,
   "outputDirectory": "dist"
 }
