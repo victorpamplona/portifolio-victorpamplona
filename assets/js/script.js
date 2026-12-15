@@ -69,9 +69,9 @@ locales.addEventListener('change', () => {
 function carryCampaign(){
   const params = new URLSearchParams(location.search)
   if (!params.size) return
-  for (const link of document.querySelectorAll('a[href*="vercel.app/"]')) {
+  for (const link of document.querySelectorAll('a[href*="vercel.app/"], a[href^="/"]:not([href^="//"])')) {
     const url = new URL(link.href)
-    if (!url.hostname.startsWith('vxcreative') && !url.hostname.includes('-git-vx-intl-')) continue
+    if (url.origin !== location.origin && !url.hostname.startsWith('vxcreative') && !url.hostname.includes('-git-vx-intl-')) continue
     for (const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']) {
       const value = params.get(key)
       if (value) url.searchParams.set(key, value.slice(0, 128))

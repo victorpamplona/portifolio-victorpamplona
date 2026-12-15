@@ -291,7 +291,7 @@ function page(en,index,currency){
   const language=en?'en':'pt', slug=language+'-'+currency
   const canonical=markets[slug]?slug:(en?'en-usd':'pt-brl')
   const locale=markets[canonical]
-  const t=(pt,eng)=>en?eng:pt
+  const t=(pt,eng,ptPT)=>en?eng:locale==='pt-PT' && ptPT?ptPT:pt
   const home=index<0, p=projects[index], base='/'+slug+'/', file=home?'':p[0]+'.html'
   const title=(home?t('Estúdio de design e desenvolvimento web','Web design and development studio'):t('Site de ','Website for ')+p[1])+' — VX Creative'
   const description=home
@@ -330,18 +330,18 @@ function page(en,index,currency){
     <p>${a}${topic?'<span class="service-actions">'+serviceLink(q,topic)+priceLink(slug)+'</span>':''}</p>
   </details>`).join('\n')
   const questions=[
-    [t('Quanto custa um site?','How much does a website cost?'),t('O valor depende da quantidade de páginas, das interações e das integrações. Na primeira conversa, definimos o escopo para enviar uma proposta com valores e prazos.','Pricing depends on pages, interactions and integrations. Our first conversation defines the scope so we can send a proposal with a price and timeline.')],
-    [t('Quanto tempo leva?','How long does it take?'),t('Reservamos em geral de 5 a 7 dias para o design e o desenvolvimento. O prazo total inclui planejamento, revisão e publicação. Combinamos as datas antes de começar.','We typically set aside 5–7 days for design and development. The full schedule includes planning, review and launch. We agree on dates before we start.')],
-    [t('Preciso ter fotos e textos prontos?','Do I need final images and copy?'),t('Podemos começar com o que você já tem. No planejamento, listamos os materiais que faltam e combinamos quem vai preparar cada um.','We can start with what you have. During planning we list what’s missing and agree on who will prepare each item.')],
-    [t('Como vocês trabalham mobile e SEO?','How do you handle mobile and SEO?'),t('Testamos a navegação em diferentes larguras de tela e cuidamos de títulos, descrições, estrutura e desempenho. O posicionamento nas buscas também depende do conteúdo e da concorrência.','We test navigation at different screen sizes and look after titles, descriptions, structure and performance. Rankings also depend on content and competition.')],
+    [t('Quanto custa um site?','How much does a website cost?'),t('O valor depende da quantidade de páginas, das interações e das integrações. Na primeira conversa, definimos o escopo para enviar uma proposta com valores e prazos.','Pricing depends on pages, interactions and integrations. Our first conversation defines the scope so we can send a proposal with a price and timeline.','O preço depende do número de páginas, das interações e das integrações. Na primeira conversa, definimos o que será necessário para apresentar uma proposta com preços e prazos.')],
+    [t('Quanto tempo leva?','How long does it take?'),t('Reservamos em geral de 5 a 7 dias para o design e o desenvolvimento. O prazo total inclui planejamento, revisão e publicação. Combinamos as datas antes de começar.','We typically set aside 5–7 days for design and development. The full schedule includes planning, review and launch. We agree on dates before we start.','Reservamos, em geral, 5 a 7 dias para o design e o desenvolvimento. O prazo total inclui planeamento, revisão e publicação. Acordamos as datas antes de começar.')],
+    [t('Preciso ter fotos e textos prontos?','Do I need final images and copy?'),t('Podemos começar com o que você já tem. No planejamento, listamos os materiais que faltam e combinamos quem vai preparar cada um.','We can start with what you have. During planning we list what’s missing and agree on who will prepare each item.','Podemos começar com o que já tem. Durante o planeamento, identificamos os materiais em falta e combinamos quem prepara cada um.')],
+    [t('Como vocês trabalham mobile e SEO?','How do you handle mobile and SEO?','Como tratam a versão móvel e o SEO?'),t('Testamos a navegação em diferentes larguras de tela e cuidamos de títulos, descrições, estrutura e desempenho. O posicionamento nas buscas também depende do conteúdo e da concorrência.','We test navigation at different screen sizes and look after titles, descriptions, structure and performance. Rankings also depend on content and competition.','Testamos a navegação em ecrãs de diferentes dimensões e cuidamos dos títulos, descrições, estrutura e desempenho. A posição nos motores de pesquisa depende também do conteúdo e da concorrência.')],
     [t('E depois da publicação?','What happens after launch?'),t('As revisões fazem parte do desenvolvimento. Depois da entrega, podemos combinar manutenção ou novas páginas conforme o site evoluir.','Revisions are part of development. After handover, we can arrange maintenance or add pages as your website evolves.')]
   ]
   const services=[
-    [t('Sites institucionais','Company websites'),t('Apresentamos sua empresa, seus serviços e as pessoas por trás do trabalho. Cada página ajuda o visitante a decidir com quem falar e como começar.','We introduce your company, your services and the people behind the work. Each page helps visitors decide who to talk to and how to start.'),t('um site institucional para a minha empresa','a website for my company'),'websites'],
+    [t('Sites institucionais','Company websites'),t('Apresentamos sua empresa, seus serviços e as pessoas por trás do trabalho. Cada página ajuda o visitante a decidir com quem falar e como começar.','We introduce your company, your services and the people behind the work. Each page helps visitors decide who to talk to and how to start.','Apresentamos a sua empresa, os seus serviços e as pessoas por trás do trabalho. Cada página ajuda o visitante a decidir com quem falar e como começar.'),t('um site institucional para a minha empresa','a website for my company'),'websites'],
     ['Landing pages',t('Partimos de uma ação, como agendar uma consulta ou solicitar uma proposta. Organizamos os argumentos e as respostas às principais dúvidas em uma única página.','We start with one goal, such as booking a consultation or requesting a quote. We bring the offer and answers to key questions together on a single page.'),t('uma landing page para minha oferta','a landing page for my offer'),'landing-page'],
     [t('Edição de vídeo e motion design','Video editing & motion design'),t('Editamos vídeos para redes sociais, campanhas e sites. Combinamos cortes, trilha e animações de texto e marca para dar ritmo a cada peça.','We edit videos for social media, campaigns and websites. We bring footage, sound, animated type and brand elements together to set the pace of each piece.'),t('edição de vídeo e motion design para a minha marca','video editing and motion design for my brand')],
-    [t('Tráfego pago','Paid media'),t('Planejamos e gerenciamos campanhas para atrair pessoas interessadas no que você oferece. Acompanhamos quais anúncios geram contatos e ajustamos o investimento com base nesses resultados.','We plan and manage ad campaigns to reach people interested in what you offer. We track which ads bring in enquiries and adjust spending based on those results.'),t('tráfego pago para o meu negócio','paid media campaigns for my business'),'trafego-pago'],
-    [t('Automação e sistemas','Automation & software'),t('Conectamos ferramentas e desenvolvemos sistemas sob medida para reduzir tarefas repetitivas, do cadastro de contatos ao acompanhamento de pedidos.','We connect tools and build custom software to reduce repetitive work, from recording leads to tracking orders.'),t('automação e sistemas','automation and software'),'tecnologia']
+    [t('Tráfego pago','Paid media'),t('Planejamos e gerenciamos campanhas para atrair pessoas interessadas no que você oferece. Acompanhamos quais anúncios geram contatos e ajustamos o investimento com base nesses resultados.','We plan and manage ad campaigns to reach people interested in what you offer. We track which ads bring in enquiries and adjust spending based on those results.','Planeamos e gerimos campanhas para atrair pessoas interessadas nos seus serviços. Acompanhamos os anúncios que geram contactos e ajustamos o investimento com base nos resultados.'),t('tráfego pago para o meu negócio','paid media campaigns for my business'),'trafego-pago'],
+    [t('Automação e sistemas','Automation & software'),t('Conectamos ferramentas e desenvolvemos sistemas sob medida para reduzir tarefas repetitivas, do cadastro de contatos ao acompanhamento de pedidos.','We connect tools and build custom software to reduce repetitive work, from recording leads to tracking orders.','Ligamos ferramentas e desenvolvemos sistemas à medida para reduzir tarefas repetitivas, do registo de contactos ao acompanhamento de pedidos.'),t('automação e sistemas','automation and software'),'tecnologia']
   ]
   const homepage=()=>`<section class="hero wrap">
     <div class="intro">
@@ -386,14 +386,14 @@ function page(en,index,currency){
     </div>
   </div></section>
   <section class="split wrap" id="servicos">
-    <div class="enter">${tag(t('Serviços','Services'))}<h2>${t('O que<br><em>fazemos.</em>','What<br><em>we do.</em>')}</h2><a class="plans" href="${pricing}#solucoes" ${external}>${t('Planos e investimento','Plans & pricing')} ${arrow}</a></div>
+    <div class="enter">${tag(t('Serviços','Services'))}<h2>${t('O que<br><em>fazemos.</em>','What<br><em>we do.</em>')}</h2><a class="plans" href="${pricing}#solucoes" ${external}>${t('Planos e investimento','Plans & pricing','Planos e preços')} ${arrow}</a></div>
     <div class="rows enter">${rows(services,true)}</div>
   </section>
   <section class="studio" id="sobre"><div class="split wrap">
     <figure class="enter"><img loading="lazy" src="/assets/images/profile/victor-pamplona.webp" alt="Victor Pamplona" width="960" height="1200"><figcaption>Victor Pamplona <span>${t('Fundador','Founder')}</span></figcaption></figure>
     <div class="enter">${tag(t('O estúdio','The studio'))}<h2>${t('Por trás<br>da <em>VX.</em>','Behind<br>the <em>studio.</em>')}</h2>
-    <p>${t('Sou Victor Pamplona. Criei a VX Creative para trabalhar de perto com quem está construindo uma marca. Conduzo cada projeto da primeira conversa à publicação.','I’m Victor Pamplona. I started VX Creative to work closely with people building a brand. I lead every project from our first conversation to launch.')}</p>
-    <p>${t('Começamos pelo que seu cliente precisa encontrar. Desenho a estrutura, apresento uma versão navegável e, com seu feedback, refino os detalhes antes de colocar o site no ar.','We start with what your customers need to find. I map the pages, share a working prototype and use your feedback to refine the details before launch.')}</p>
+    <p>${t('Sou Victor Pamplona. Criei a VX Creative para trabalhar de perto com quem está construindo uma marca. Conduzo cada projeto da primeira conversa à publicação.','I’m Victor Pamplona. I started VX Creative to work closely with people building a brand. I lead every project from our first conversation to launch.','Sou o Victor Pamplona. Criei a VX Creative para trabalhar de perto com quem está a construir uma marca. Acompanho cada projeto da primeira conversa à publicação.')}</p>
+    <p>${t('Começamos pelo que seu cliente precisa encontrar. Desenho a estrutura, apresento uma versão navegável e, com seu feedback, refino os detalhes antes de colocar o site no ar.','We start with what your customers need to find. I map the pages, share a working prototype and use your feedback to refine the details before launch.','Começamos pelo que o seu cliente precisa de encontrar. Desenho a estrutura, apresento uma versão navegável e ajusto os detalhes consigo antes da publicação.')}</p>
     ${instagram}</div></div>
   </section>
   <section class="split wrap" id="faq"><div class="enter">${tag('FAQ')}<h2>${t('Dúvidas<br><em>frequentes.</em>','Common<br><em>questions.</em>')}</h2></div><div class="rows enter">${rows(questions)}</div></section>`
@@ -443,7 +443,7 @@ function page(en,index,currency){
     </section>
     <div class="wrap">
       <section class="case-contact">
-        <h2>${t('Seu site, <em>do seu jeito.</em>','Your site, <em>your way.</em>')}</h2>
+        <h2>${t('Seu site, <em>do seu jeito.</em>','Your site, <em>your way.</em>','O seu site, <em>à sua medida.</em>')}</h2>
         <div><a class="pill dark" href="${wa}" ${external}>${t('Falar com Victor','Talk to Victor')} ${arrow}</a>${priceLink('websites')}</div>
       </section>
       <a class="next" href="${base}${next[0]}.html"><div>${tag(t('Próximo projeto','Next project'))}<h2>${next[1]} ${arrow}</h2></div><div class="peek" style="background:${next[6]}">${picture(next)}</div></a>
@@ -458,7 +458,8 @@ function page(en,index,currency){
 <title>${title}</title>
 <meta name="description" content="${description}">
 <link rel="canonical" href="${domain}/${canonical}/${file}">
-${Object.entries({...markets,'en-usd-default':'x-default'}).map(([key,lang])=>`<link rel="alternate" hreflang="${lang}" href="${domain}/${key.replace('-default','')}/${file}">`).join('\n')}
+${Object.entries(markets).map(([key,lang])=>`<link rel="alternate" hreflang="${lang}" href="${domain}/${key}/${file}">`).join('\n')}
+<link rel="alternate" hreflang="x-default" href="${domain}/en-usd/${file}">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="${domain+base+file}">
@@ -500,7 +501,7 @@ ${home?`<div class="signature" aria-hidden="true">${mark}</div>
     sessionStorage.setItem('vx-intro','1');
   } catch {}
 </script>`:''}
-<a href="#main" class="skip">${t('Pular para o conteúdo','Skip to content')}</a>
+<a href="#main" class="skip">${t('Pular para o conteúdo','Skip to content','Saltar para o conteúdo')}</a>
 <header><div class="wrap bar">${logo}
 <nav>${links}</nav>
 <button class="sound" type="button" hidden aria-pressed="false" aria-label="${t('Efeitos sonoros','Sound effects')}" data-on="${t('Desligar som','Mute sounds')}" data-off="${t('Ativar som','Enable sounds')}"><i></i><i></i><i></i><i></i><i></i></button>
@@ -516,7 +517,7 @@ ${home?'':`<dialog class="viewer" aria-label="${p[1]}">
 </dialog>`}
 <a class="quick" href="${wa}" ${external} hidden aria-label="${t('Conversar com Victor no WhatsApp','Chat with Victor on WhatsApp')}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"> <path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z" /> </svg><span>${t('Falar com Victor','Chat with Victor')}</span></a>
 <main id="main">${home?homepage():story()}</main>
-<footer id="contato"><div class="wrap"><div class="enter">${tag(t('Contato','Contact'))}<h2>${t('Vamos <em>conversar?</em>','Let’s <em>talk.</em>')}</h2>
+<footer id="contato"><div class="wrap"><div class="enter">${tag(t('Contato','Contact','Contacto'))}<h2>${t('Vamos <em>conversar?</em>','Let’s <em>talk.</em>')}</h2>
 <div class="channels"><a class="pill" href="${wa}" ${external}>WhatsApp ${arrow}</a><a href="mailto:victorpamplona6@gmail.com">${t('Enviar e-mail','Send an email')} ${arrow}</a>${instagram}</div></div>
 <div class="bottom">${logo}<small>© ${new Date().getFullYear()} VX Creative</small><a href="#topo">${t('Voltar ao topo','Back to top')} ${arrow}</a></div></div></footer>
 </body></html>\n`
